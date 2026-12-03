@@ -587,6 +587,16 @@ function custom_box_public_canonical($canonical) {
             $term_link = get_term_link($term);
 
             if (!is_wp_error($term_link)) {
+                $paged = (int) get_query_var('paged');
+                if ($paged > 1) {
+                    global $wp_rewrite;
+                    if (!$wp_rewrite->using_permalinks()) {
+                        return add_query_arg('paged', $paged, $term_link);
+                    }
+
+                    return user_trailingslashit(trailingslashit($term_link) . $wp_rewrite->pagination_base . '/' . $paged, 'paged');
+                }
+
                 return $term_link;
             }
         }
