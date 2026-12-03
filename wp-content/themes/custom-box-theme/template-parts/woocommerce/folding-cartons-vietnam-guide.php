@@ -6,7 +6,7 @@
 defined('ABSPATH') || exit;
 
 $data = custom_box_folding_cartons_vietnam_category_data();
-$quote_url = home_url('/custom-packaging-boxes-manufacturer/#quote');
+$quote_url = home_url('/custom-packaging-boxes-manufacturer/#factory-quote');
 ?>
 
 <section class="corrugated-mailer-guide folding-carton-vietnam-guide" aria-labelledby="folding-carton-vietnam-guide-title">
@@ -39,18 +39,14 @@ $quote_url = home_url('/custom-packaging-boxes-manufacturer/#quote');
             </div>
             <aside class="corrugated-mailer-rfq-card" aria-labelledby="folding-carton-rfq-title">
                 <h2 id="folding-carton-rfq-title">Send Your Folding Carton Brief</h2>
+                <p>Use one line per inside size and artwork version so the factory can quote each SKU and show where quantities can share a dieline.</p>
                 <ol>
-                    <li>Contact email, product and final packed dimensions</li>
-                    <li>Product weight and fragile features</li>
-                    <li>Quantity for each size, SKU and artwork</li>
-                    <li>Manual or automated filling method</li>
-                    <li>Preferred carton style and opening</li>
-                    <li>Print colors, finishes and window needs</li>
-                    <li>Barcode and required label panels</li>
-                    <li>Destination rules and required documents</li>
-                    <li>Shipping term, packing and approval date</li>
+                    <li>Product dimensions and packed weight, plus the target inside carton size if known</li>
+                    <li>Quantity, print artwork and barcode or label requirements for each SKU</li>
+                    <li>Hand packing or machine filling, preferred closure and any insert or window</li>
+                    <li>Receiving ZIP code, target date and any case pack or pallet requirements</li>
                 </ol>
-                <a class="btn-primary" href="<?php echo esc_url($quote_url); ?>">Request a Folding Carton Quote</a>
+                <a class="btn-primary" href="<?php echo esc_url($quote_url); ?>">Send Your Brief to the Factory</a>
             </aside>
         </div>
 
