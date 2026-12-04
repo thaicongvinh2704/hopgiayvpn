@@ -8,9 +8,9 @@ const url =
   "http://localhost/hopgiayvpn/products/corrugated-mailer-boxes/";
 const screenshotDirectory = process.env.CATEGORY_QA_SCREENSHOT_DIR || "";
 const expectedTitle =
-  "Custom Corrugated Mailer Boxes | Vietnam Manufacturer";
+  "Custom Corrugated Mailer Box Manufacturer in Vietnam";
 const expectedDescription =
-  "Custom corrugated mailer boxes made to size with E- or B-flute, inside/outside printing and inserts. Compare options and request a factory quote.";
+  "Source custom corrugated mailer boxes from VPN in Ho Chi Minh City, Vietnam. Compare E- and B-flute, print and inserts, then request a structural sample.";
 const viewports = [
   { name: "desktop", width: 1440, height: 900 },
   { name: "mobile", width: 390, height: 844 },
@@ -52,6 +52,12 @@ try {
       scrollTo(0, 0);
     });
 
+    const workshopImage = page.locator("#mailer-manufacturing img");
+    if (await workshopImage.count()) {
+      await workshopImage.scrollIntoViewIfNeeded();
+      await workshopImage.evaluate((image) => image.decode().catch(() => {}));
+    }
+
     const metrics = await page.evaluate(
       ({ expectedTitleValue, expectedDescriptionValue }) => {
         const jsonLdBlocks = Array.from(
@@ -80,6 +86,11 @@ try {
 
         const heroImage = document.querySelector(
           ".product-category-hero-image img",
+        );
+        const workshop = document.getElementById("mailer-manufacturing");
+        const workshopImage = workshop?.querySelector("img");
+        const shippingLink = workshop?.querySelector(
+          'a[href$="/product/custom-corrugated-shipping-boxes/"]',
         );
         const visibleImages = Array.from(
           document.querySelectorAll("main img"),
@@ -117,6 +128,8 @@ try {
           ).length,
           genericFaqCount: document.querySelectorAll("#home-faq-title").length,
           heroAlt: heroImage?.alt || "",
+          workshopImageLoaded: Boolean(workshopImage?.naturalWidth),
+          shippingBoxLink: shippingLink?.href || "",
           horizontalOverflow:
             document.documentElement.scrollWidth >
             document.documentElement.clientWidth + 1,
@@ -146,6 +159,8 @@ try {
       failures.push("single canonical H1");
     }
     if (metrics.guideCount !== 1) failures.push("buyer guide");
+    if (!metrics.workshopImageLoaded) failures.push("workshop image");
+    if (!metrics.shippingBoxLink) failures.push("FEFCO 0201 product link");
     if (metrics.faqCount !== 6 || metrics.genericFaqCount !== 0) {
       failures.push("category-specific FAQ");
     }

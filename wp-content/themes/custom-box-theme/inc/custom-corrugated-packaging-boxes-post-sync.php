@@ -7,7 +7,7 @@ defined('ABSPATH') || exit;
 
 final class Custom_Box_Corrugated_Packaging_Boxes_Post_Sync
 {
-    public const VERSION = '2026-09-08-custom-corrugated-packaging-boxes-v1';
+    public const VERSION = '2026-12-04-custom-corrugated-packaging-boxes-v2';
     public const VERSION_OPTION = 'custom_box_corrugated_packaging_boxes_sync_version';
     public const NOTICE_OPTION = 'custom_box_corrugated_packaging_boxes_sync_notice';
     public const MISSING_IMAGES_OPTION = 'custom_box_corrugated_packaging_boxes_missing_images';
@@ -111,6 +111,12 @@ final class Custom_Box_Corrugated_Packaging_Boxes_Post_Sync
         }
 
         $post = self::find_post();
+        if ($post && in_array($post->post_status, array('draft', 'publish', 'private'), true)
+            && false !== strpos((string) $post->post_content, '<!-- stable-post-image:slot_1 -->')
+            && false === strpos((string) $post->post_content, 'IMAGE_SLOT_')) {
+            self::sync_existing_article($post);
+            return;
+        }
         if (self::VERSION === get_option(self::VERSION_OPTION) && $post && self::is_complete((int) $post->ID)) {
             return;
         }
@@ -139,6 +145,81 @@ final class Custom_Box_Corrugated_Packaging_Boxes_Post_Sync
             (array) get_option(self::MISSING_SLOTS_OPTION, array()),
             (array) get_option(self::FAILURES_OPTION, array())
         )));
+    }
+
+    private static function sync_existing_article(WP_Post $post): void
+    {
+        $content = self::repair_article_content((string) $post->post_content);
+        if (is_wp_error($content)) {
+            self::set_failure_notice($content->get_error_message());
+            return;
+        }
+
+        if ($content !== $post->post_content) {
+            $updated = wp_update_post(array('ID' => $post->ID, 'post_content' => wp_slash($content)), true);
+            if (is_wp_error($updated)) {
+                self::set_failure_notice($updated->get_error_message());
+                return;
+            }
+            do_action('litespeed_purge_post', $post->ID);
+        } elseif (self::VERSION === get_option(self::VERSION_OPTION)) {
+            return;
+        }
+
+        update_option(self::VERSION_OPTION, self::VERSION, false);
+        update_option(self::NOTICE_OPTION, array(
+            'success' => true,
+            'message' => 'Corrugated packaging guide updated: five image URLs and the FEFCO 0201 product link verified.',
+        ), false);
+    }
+
+    private static function repair_article_content(string $content)
+    {
+        $uploads = wp_get_upload_dir();
+        if (!empty($uploads['error']) || empty($uploads['baseurl'])) {
+            return new WP_Error('corrugated_uploads_unavailable', 'The corrugated guide could not resolve the media library URL.');
+        }
+        $carton = get_page_by_path('custom-corrugated-shipping-boxes', OBJECT, 'product');
+        $carton_url = $carton && 'publish' === $carton->post_status ? get_permalink($carton) : false;
+        if (!$carton_url) {
+            return new WP_Error('corrugated_carton_unavailable', 'The FEFCO 0201 product must be published before linking it from the corrugated guide.');
+        }
+
+        $inline_images = self::images();
+        unset($inline_images['featured']);
+        $filenames = array_column($inline_images, 'base');
+        $found = array();
+        $tags = new WP_HTML_Tag_Processor($content);
+        while ($tags->next_tag('IMG')) {
+            $src = $tags->get_attribute('src');
+            $path = is_string($src) ? wp_parse_url($src, PHP_URL_PATH) : null;
+            if (!$path || !in_array(pathinfo($path, PATHINFO_FILENAME), $filenames, true)) {
+                continue;
+            }
+            $file = wp_basename($path);
+            $found[] = pathinfo($file, PATHINFO_FILENAME);
+            $target = trailingslashit($uploads['baseurl']) . self::IMAGE_DIRECTORY . $file;
+            if ($src !== $target) {
+                $tags->set_attribute('src', $target);
+            }
+        }
+        if (array_diff($filenames, $found)) {
+            return new WP_Error('corrugated_article_images_missing', 'The corrugated guide did not contain all five expected inline images.');
+        }
+
+        $content = $tags->get_updated_html();
+        if (false !== strpos($content, 'href="' . esc_url($carton_url) . '"')) {
+            return $content;
+        }
+        $marker = '<!-- stable-post-image:slot_1 -->';
+        $position = strpos($content, $marker);
+        if (false === $position) {
+            return new WP_Error('corrugated_article_anchor_missing', 'The corrugated guide image marker could not be found for the FEFCO 0201 link.');
+        }
+
+        $link = '<p>For a shipping or master carton with four flaps, see VPN’s <a href="' . esc_url($carton_url)
+            . '">FEFCO 0201 corrugated shipping box</a> for board selection, internal dimensions and closure checks.</p>';
+        return substr_replace($content, $link . "\n", $position, 0);
     }
 
     private static function set_failure_notice(string $message): void
@@ -270,7 +351,13 @@ final class Custom_Box_Corrugated_Packaging_Boxes_Post_Sync
         }
 
         if ($post && $content !== (string) $post->post_content) {
-            wp_update_post(array('ID' => $post_id, 'post_content' => $content));
+            if (!$missing_images && !$missing_slots) {
+                $repaired = self::repair_article_content($content);
+                if (is_string($repaired)) {
+                    $content = $repaired;
+                }
+            }
+            wp_update_post(array('ID' => $post_id, 'post_content' => wp_slash($content)));
         }
         update_option(self::MISSING_IMAGES_OPTION, array_values(array_unique($missing_images)), false);
         update_option(self::MISSING_SLOTS_OPTION, array_values(array_unique($missing_slots)), false);

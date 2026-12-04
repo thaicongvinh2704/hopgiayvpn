@@ -10,11 +10,11 @@ function custom_box_corrugated_mailer_boxes_category_data(): array {
         'slug'            => 'corrugated-mailer-boxes',
         'term_name'       => 'Corrugated Mailer Boxes',
         'archive_title'   => 'Custom Corrugated Mailer Boxes',
-        'seo_title'       => 'Custom Corrugated Mailer Boxes | Vietnam Manufacturer',
-        'seo_description' => 'Custom corrugated mailer boxes made to size with E- or B-flute, inside/outside printing and inserts. Compare options and request a factory quote.',
-        'focus_keyword'   => 'custom corrugated mailer boxes',
-        'hero_eyebrow'    => 'Custom Printed Shipping Packaging',
-        'hero_description' => 'Custom corrugated mailer boxes are one-piece, foldable shipping boxes made from fluted board. VPN develops the dimensions, flute, print and inserts around your product, delivery route and unboxing requirements.',
+        'seo_title'       => 'Custom Corrugated Mailer Box Manufacturer in Vietnam',
+        'seo_description' => 'Source custom corrugated mailer boxes from VPN in Ho Chi Minh City, Vietnam. Compare E- and B-flute, print and inserts, then request a structural sample.',
+        'focus_keyword'   => 'custom corrugated mailer box manufacturer in Vietnam',
+        'hero_eyebrow'    => 'Made to Order in Ho Chi Minh City, Vietnam',
+        'hero_description' => 'VPN Paper Box Manufacturer develops custom corrugated mailer boxes for ecommerce, retail and subscription brands. Specify the packed product and delivery route so we can scope board, inside and outside print, inserts and a structural sample for your bulk order.',
         'hero_alt'        => 'Custom printed corrugated mailer box with kraft exterior and orange interior',
         'primary_cta'     => array(
             'label' => 'Request a Custom Quote',
@@ -47,7 +47,7 @@ function custom_box_corrugated_mailer_boxes_category_data(): array {
             ),
             array(
                 'question' => 'What are the MOQ and lead time for custom mailer boxes?',
-                'answer'   => 'MOQ and lead time are project-specific. Size, board, printing, finishes, tooling, sample approvals, quantity and destination all affect the production plan. Request a written quote and timeline after the structural and artwork requirements are defined.',
+                'answer'   => 'VPN’s general minimum for custom packaging is 1,000 units. Confirm the minimum per mailer size and artwork, sample timing and production lead time in the written quotation. Board, print, tooling, approvals and destination affect the production plan.',
             ),
         ),
     );
@@ -114,7 +114,7 @@ function custom_box_sync_corrugated_mailer_boxes_category(): void {
     }
 
     $data = custom_box_corrugated_mailer_boxes_category_data();
-    $version = '2026-09-10.1';
+    $version = '2026-12-04.1';
     $version_option = 'custom_box_corrugated_mailer_category_sync_version';
     $term = get_term_by('slug', $data['slug'], 'product_cat');
     $failures = array();
@@ -164,6 +164,7 @@ function custom_box_sync_corrugated_mailer_boxes_category(): void {
 
     if (custom_box_corrugated_mailer_boxes_category_is_complete($term, $failures)) {
         update_option($version_option, $version, false);
+        do_action('litespeed_purge_url', custom_box_corrugated_mailer_boxes_category_url());
         custom_box_set_corrugated_mailer_boxes_category_notice(
             'success',
             array(),

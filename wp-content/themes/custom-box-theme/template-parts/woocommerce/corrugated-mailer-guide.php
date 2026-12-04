@@ -31,6 +31,26 @@ $quote_url = home_url('/custom-packaging-boxes-manufacturer/#quote');
             </div>
         </div>
 
+        <div class="corrugated-mailer-guide-grid corrugated-mailer-guide-grid-secondary" id="mailer-manufacturing">
+            <div>
+                <h2>Order Custom Mailer Boxes From VPN in Vietnam</h2>
+                <p>VPN’s paper packaging workshop in Ho Chi Minh City carries out printing, die-cutting and finishing. For a corrugated mailer order, ask the team to confirm the board construction, which steps are handled at the workshop and how the sample will be approved.</p>
+                <p>For a compact ecommerce kit, start with a one-piece E-flute mailer and a fitted insert if the product can move. Send the packed weight and inside dimensions so the team can check the closure with your product before artwork and bulk production are approved.</p>
+                <p>Need a taped four-flap carton for bulk packing or dispatch? Compare the <a href="<?php echo esc_url(home_url('/product/custom-corrugated-shipping-boxes/')); ?>">FEFCO 0201 corrugated shipping box</a>. See <a href="<?php echo esc_url(home_url('/about/')); ?>">VPN’s workshop and production process</a> before sending your brief.</p>
+            </div>
+            <figure>
+                <img
+                    src="<?php echo esc_url(get_theme_file_uri('assets/images/factory-20261009/vpn-factory-die-cutting-20261009.webp')); ?>"
+                    alt="Die-cutting equipment on the VPN paper packaging workshop floor in Ho Chi Minh City"
+                    width="1280"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                >
+                <figcaption>Die-cutting equipment at VPN’s Ho Chi Minh City packaging workshop.</figcaption>
+            </figure>
+        </div>
+
         <div class="corrugated-mailer-guide-grid">
             <div>
                 <h2>What Is a Corrugated Mailer Box?</h2>
