@@ -2,6 +2,12 @@
 /** Pizza category introduction; the manufacturer landing keeps its own layout. */
 defined('ABSPATH') || exit;
 $pizza_assets = get_template_directory_uri() . '/assets/images/pizza-box-landing/';
+$gallery_assets = get_template_directory_uri() . '/assets/images/pizza-category-20261110/';
+$pizza_views = array(
+    'closed' => array('Closed kraft pizza box with red printed lid', 'Show closed pizza box'),
+    'open' => array('The same kraft pizza box open, showing the interior', 'Show open pizza box'),
+    'angle' => array('The same printed kraft pizza box from a lower angle', 'Show angled pizza box'),
+);
 $pizza_quote = home_url('/custom-pizza-boxes-manufacturer/#vpb-quote');
 ?>
 <section class="vpc-hero" aria-labelledby="vpc-title">
@@ -19,16 +25,18 @@ $pizza_quote = home_url('/custom-pizza-boxes-manufacturer/#vpb-quote');
             <div class="vpc-hero-media">
                 <div class="vpc-gallery" data-pizza-gallery role="region" aria-roledescription="carousel" aria-label="Kraft pizza box views">
                     <div class="vpc-gallery-track" data-pizza-track tabindex="0" aria-label="Swipe, drag or use arrow keys to view the pizza box">
-                        <?php foreach (array('closed' => 'Closed kraft pizza box with red printed lid', 'open' => 'The same kraft pizza box open, showing the interior', 'angle' => 'The same printed kraft pizza box from a lower angle') as $view => $alt) : $first_view = 'closed' === $view; ?>
-                        <div class="vpc-gallery-slide" data-pizza-slide aria-hidden="<?php echo $first_view ? 'false' : 'true'; ?>">
-                            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/pizza-category-20261110/kraft-pizza-' . $view . '-960.webp'); ?>" srcset="<?php echo esc_url(get_template_directory_uri() . '/assets/images/pizza-category-20261110/kraft-pizza-' . $view . '-480.webp'); ?> 480w, <?php echo esc_url(get_template_directory_uri() . '/assets/images/pizza-category-20261110/kraft-pizza-' . $view . '-960.webp'); ?> 960w" sizes="(min-width: 1000px) 560px, (min-width: 721px) 46vw, calc(100vw - 36px)" width="960" height="640" alt="<?php echo esc_attr($alt); ?>" loading="<?php echo $first_view ? 'eager' : 'lazy'; ?>"<?php echo $first_view ? ' fetchpriority="high"' : ''; ?> decoding="async" draggable="false">
+                        <?php foreach ($pizza_views as $view => $labels) : $first_view = 'closed' === $view; ?>
+                        <div class="vpc-gallery-slide" data-pizza-slide>
+                            <img src="<?php echo esc_url($gallery_assets . 'kraft-pizza-' . $view . '-960.webp'); ?>" srcset="<?php echo esc_url($gallery_assets . 'kraft-pizza-' . $view . '-480.webp'); ?> 480w, <?php echo esc_url($gallery_assets . 'kraft-pizza-' . $view . '-960.webp'); ?> 960w" sizes="(min-width: 1240px) 570px, (min-width: 861px) 46vw, calc(100vw - 40px)" width="960" height="640" alt="<?php echo esc_attr($labels[0]); ?>" loading="<?php echo $first_view ? 'eager' : 'lazy'; ?>"<?php echo $first_view ? ' fetchpriority="high"' : ''; ?> decoding="async" draggable="false">
                         </div>
                         <?php endforeach; ?>
                     </div>
                     <div class="vpc-gallery-controls" role="group" aria-label="Choose a pizza box view" data-pizza-controls hidden>
-                        <button type="button" data-pizza-select="0" aria-label="Show closed pizza box" aria-pressed="true"><span></span></button>
-                        <button type="button" data-pizza-select="1" aria-label="Show open pizza box" aria-pressed="false"><span></span></button>
-                        <button type="button" data-pizza-select="2" aria-label="Show angled pizza box" aria-pressed="false"><span></span></button>
+                        <?php foreach (array_keys($pizza_views) as $view_index => $view) : ?>
+                            <button type="button" data-pizza-select="<?php echo esc_attr($view_index); ?>" aria-label="<?php echo esc_attr($pizza_views[$view][1]); ?>" aria-pressed="<?php echo 0 === $view_index ? 'true' : 'false'; ?>">
+                                <img src="<?php echo esc_url($gallery_assets . 'kraft-pizza-' . $view . '-480.webp'); ?>" width="72" height="48" alt="" loading="lazy" decoding="async">
+                            </button>
+                        <?php endforeach; ?>
                     </div>
                     <p class="vpc-gallery-note">One kraft pizza box, three views · Design illustration</p>
                 </div>
