@@ -32,6 +32,14 @@ while (have_posts()) :
         'current_page_url' => get_permalink($product_id),
         'form_panel_id' => 'quote-form-panel',
     ) : array();
+    $quote_context = apply_filters('custom_box_product_quote_context', array(
+        'url' => $product_quote_url,
+        'sample_url' => $product_sample_url,
+        'form_args' => $buying_quote_args,
+    ), $product_id);
+    $product_quote_url = $quote_context['url'];
+    $product_sample_url = $quote_context['sample_url'];
+    $buying_quote_args = $quote_context['form_args'];
     $image_id = $product ? $product->get_image_id() : 0;
     $gallery_ids = $product ? $product->get_gallery_image_ids() : array();
     $gallery_ids = array_unique(array_merge($image_id ? array($image_id) : array(), $gallery_ids));
