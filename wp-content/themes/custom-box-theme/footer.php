@@ -178,8 +178,10 @@ $footer_social_links = array(
 </footer>
 
 <?php if (!$footer_is_paper_bags_landing && !is_page_template('page-contact.php') && !is_page('contact')) : ?>
+    <?php $mobile_quote_url = is_tax('product_cat', 'paper-bags-with-logo')
+        ? custom_box_custom_paper_bags_url() . '#quote' : home_url('/contact/#quote'); ?>
     <nav class="mobile-conversion-bar" aria-label="<?php esc_attr_e('Quick contact actions', 'custom-box-theme'); ?>" data-mobile-conversion-bar>
-        <a class="mobile-conversion-bar__quote" href="<?php echo esc_url(home_url('/contact/#quote')); ?>">
+        <a class="mobile-conversion-bar__quote" href="<?php echo esc_url($mobile_quote_url); ?>">
             <i class="far fa-comment" aria-hidden="true"></i>
             <span><?php esc_html_e('Request Quote', 'custom-box-theme'); ?></span>
         </a>

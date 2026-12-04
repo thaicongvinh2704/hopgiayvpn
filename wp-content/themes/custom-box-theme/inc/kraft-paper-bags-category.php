@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 require_once __DIR__ . '/kraft-bakery-landing.php';
 
 add_action('wp_enqueue_scripts', static function () {
-    if (!vpn_kraft_is_category() || (int) get_query_var('paged') > 1) { return; }
+    if ((!vpn_kraft_is_category() && !is_tax('product_cat', 'paper-bags-with-logo')) || is_paged()) { return; }
     $file = '/assets/css/kraft-paper-bags-workshop.css';
     wp_enqueue_style('vpn-kraft-workshop', get_template_directory_uri() . $file, array(), (string) filemtime(get_template_directory() . $file));
 }, 35);

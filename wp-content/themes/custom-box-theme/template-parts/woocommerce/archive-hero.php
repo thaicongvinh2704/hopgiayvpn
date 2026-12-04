@@ -132,6 +132,9 @@ $hero_image_dimensions = $hero_image_id ? array() : $get_local_image_dimensions(
                 <p class="product-eyebrow"><?php echo esc_html($archive_eyebrow); ?></p>
                 <h1><?php echo esc_html($archive_title); ?></h1>
                 <p><?php echo esc_html(wp_strip_all_tags($archive_description)); ?></p>
+                <?php if (is_tax('product_cat', 'paper-bags-with-logo') && !is_paged()) : ?>
+                    <p><a class="paper-bags-workshop-link" href="#kraft-workshop">See the workshop and sample checks</a></p>
+                <?php endif; ?>
                 <div class="product-category-hero-actions">
                     <a class="btn-primary" href="<?php echo esc_url(!empty($archive_primary_cta['url']) ? $archive_primary_cta['url'] : ($is_products_hub ? '#category-hub' : home_url('/contact/#quote'))); ?>"><?php echo esc_html(!empty($archive_primary_cta['label']) ? $archive_primary_cta['label'] : ($is_products_hub ? __('Explore Categories', 'custom-box-theme') : __('Get Your Box', 'custom-box-theme'))); ?></a>
                     <a class="btn-outline" href="<?php echo esc_url(!empty($archive_secondary_cta['url']) ? $archive_secondary_cta['url'] : home_url('/contact/#quote')); ?>"><?php echo esc_html(!empty($archive_secondary_cta['label']) ? $archive_secondary_cta['label'] : ($is_products_hub ? __('Request Free Quote', 'custom-box-theme') : __('Request Free Sample', 'custom-box-theme'))); ?></a>

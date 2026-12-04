@@ -229,6 +229,24 @@ if (function_exists('vpn_bakery_is_category') && vpn_bakery_is_category($current
     $archive_hero_alt = $bakery['hero_alt'];
     $custom_category_guide = 'bakery-bread-paper-bags-guide';
 }
+if ($current_term instanceof WP_Term
+    && 'product_cat' === $current_term->taxonomy
+    && 'paper-bags-with-logo' === $current_term->slug) {
+    $archive_primary_cta = array('label' => 'Request a Paper Bag Quote', 'url' => custom_box_custom_paper_bags_url() . '#quote');
+    $custom_category_guide = 'paper-bags-with-logo-guide';
+    $comparison_url = '#compare-printed-paper-bags';
+    if (is_paged()) {
+        $catalog_url = get_term_link($current_term);
+        $comparison_url = (is_wp_error($catalog_url) ? home_url('/products/paper-bags-with-logo/') : $catalog_url) . $comparison_url;
+    } else {
+        $archive_title = 'Custom Paper Bags with Logo';
+        $archive_eyebrow = 'Made in Vietnam · Bulk orders';
+        $archive_description = 'VPN Paper Box manufactures custom printed paper bags in Ho Chi Minh City, Vietnam, for retailers, importers and distributors. Compare handle styles and choose the paper, size and logo print for your bulk order.';
+        $archive_hero_proof_points = array('General MOQ 1,000 bags', 'Custom samples in 7–15 days', 'Production in 7–45 days after sample approval');
+    }
+    $archive_secondary_cta = array('label' => 'Compare Bag Styles', 'url' => $comparison_url);
+}
+
 $sidebar_categories = array();
 $child_categories = array();
 $landing_categories = array();
@@ -352,7 +370,11 @@ $archive_context = compact(
         <?php get_template_part('template-parts/home/faq'); ?>
     <?php endif; ?>
     <?php if ('pizza-boxes-guide' === $custom_category_guide) { get_template_part('template-parts/woocommerce/related-categories', null, $archive_context); } ?>
-    <?php if (!in_array($custom_category_guide, array('bakery-bread-paper-bags-guide', 'pizza-boxes-guide'), true) || 1 !== max(1, (int) get_query_var('paged'), (int) get_query_var('page'))) { get_template_part('template-parts/home/footer-cta'); } ?>
+    <?php if ('paper-bags-with-logo-guide' !== $custom_category_guide
+        && (!in_array($custom_category_guide, array('bakery-bread-paper-bags-guide', 'pizza-boxes-guide'), true)
+            || 1 !== max(1, (int) get_query_var('paged'), (int) get_query_var('page')))) {
+        get_template_part('template-parts/home/footer-cta');
+    } ?>
 </main>
 
 <?php get_footer(); ?>

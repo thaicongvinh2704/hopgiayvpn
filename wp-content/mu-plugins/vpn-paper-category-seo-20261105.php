@@ -89,7 +89,7 @@ add_action('admin_init', static function () {
     }
 }, 95);
 
-/** Later filters must respect the saved fields, rather than reinstate old theme defaults. */
+/** Resolve categories with saved metadata from this release. */
 function vpn_paper_category_seo_current_20261105(): ?WP_Term {
     if (is_admin() || !function_exists('is_product_category') || !is_product_category()) { return null; }
     $term = get_queried_object();
@@ -103,6 +103,10 @@ function vpn_paper_category_seo_current_20261105(): ?WP_Term {
 }
 
 function vpn_paper_category_seo_title_20261105($value) {
+    // The first catalog page addresses manufacturer searches. Later pages keep the catalog title.
+    if (is_tax('product_cat', 'paper-bags-with-logo') && !is_paged()) {
+        return 'Custom Paper Bag Manufacturer in Vietnam | VPN';
+    }
     $term = vpn_paper_category_seo_current_20261105();
     if (!$term) { return $value; }
     $saved = (string) get_term_meta($term->term_id, 'rank_math_title', true);
@@ -118,6 +122,9 @@ function vpn_paper_category_seo_title_20261105($value) {
 }
 
 function vpn_paper_category_seo_description_20261105($value) {
+    if (is_tax('product_cat', 'paper-bags-with-logo') && !is_paged()) {
+        return 'VPN makes custom printed paper bags in Ho Chi Minh City, Vietnam. Compare handles, review sample options and request a wholesale quote.';
+    }
     $term = vpn_paper_category_seo_current_20261105();
     if (!$term) { return $value; }
     $saved = (string) get_term_meta($term->term_id, 'rank_math_description', true);
@@ -131,6 +138,15 @@ foreach (['pre_get_document_title','rank_math/frontend/title','rank_math/opengra
 foreach (['rank_math/frontend/description','rank_math/opengraph/facebook/description','rank_math/opengraph/twitter/description'] as $hook) {
     add_filter($hook, 'vpn_paper_category_seo_description_20261105', 90);
 }
+
+add_action('wp', static function () {
+    if (!is_tax('product_cat', 'paper-bags-with-logo') || is_paged()) { return; }
+
+    add_filter('rank_math/opengraph/facebook/og_title', 'vpn_paper_category_seo_title_20261105', 90);
+    add_filter('rank_math/opengraph/twitter/twitter_title', 'vpn_paper_category_seo_title_20261105', 90);
+    add_filter('rank_math/opengraph/facebook/og_description', 'vpn_paper_category_seo_description_20261105', 90);
+    add_filter('rank_math/opengraph/twitter/twitter_description', 'vpn_paper_category_seo_description_20261105', 90);
+});
 
 /** Each product archive page has distinct products and needs its own clean canonical URL. */
 function vpn_paper_bag_pagination_canonical_20261105($canonical) {
@@ -154,3 +170,36 @@ function vpn_paper_bag_pagination_canonical_20261105($canonical) {
 foreach (['rank_math/frontend/canonical', 'get_canonical_url', 'rank_math/opengraph/facebook/og_url'] as $hook) {
     add_filter($hook, 'vpn_paper_bag_pagination_canonical_20261105', 90);
 }
+
+/** Connect the bag strength guide to the collection at the end of its sample testing section. */
+add_filter('the_content', static function ($content) {
+    if (!is_singular('post') || !in_the_loop() || !is_main_query()
+        || get_the_ID() !== get_queried_object_id()
+        || 'how-to-make-paper-bags-stronger' !== get_post_field('post_name', get_the_ID())) {
+        return $content;
+    }
+
+    $catalog_url = home_url('/products/paper-bags-with-logo/');
+    $catalog_path = untrailingslashit((string) wp_parse_url($catalog_url, PHP_URL_PATH));
+    $links = new WP_HTML_Tag_Processor($content);
+    while ($links->next_tag('A')) {
+        $href = $links->get_attribute('href');
+        if (is_string($href) && untrailingslashit((string) wp_parse_url($href, PHP_URL_PATH)) === $catalog_path) {
+            $host = wp_parse_url($href, PHP_URL_HOST);
+            if (!$host || $host === wp_parse_url($catalog_url, PHP_URL_HOST)) { return $content; }
+        }
+    }
+
+    preg_match_all('/<h2\b[^>]*>[\s\S]*?<\/h2\s*>/i', $content, $sections, PREG_OFFSET_CAPTURE);
+    foreach ($sections[0] as $index => $section) {
+        $heading = trim(html_entity_decode(wp_strip_all_tags($section[0]), ENT_QUOTES, 'UTF-8'));
+        if ('How to Test Paper Bag Strength Before Bulk Production' !== $heading) { continue; }
+
+        $offset = $sections[0][$index + 1][1] ?? strlen($content);
+        $paragraph = '<p class="vpn-contextual-money-link">The sample should reflect the paper, handles and reinforcement intended for production. Compare the handle styles in our <a href="'
+            . esc_url($catalog_url) . '">custom paper bags with logo collection</a> before you request a sample to test with your product.</p>';
+        return substr_replace($content, "\n" . $paragraph . "\n", $offset, 0);
+    }
+
+    return $content;
+}, 30);

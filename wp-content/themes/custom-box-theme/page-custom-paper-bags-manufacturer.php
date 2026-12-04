@@ -25,8 +25,8 @@ get_header();
         <div class="cpb-shell cpb-hero-grid">
             <div class="cpb-hero-copy">
                 <p class="cpb-eyebrow">Made in Vietnam · For brands worldwide</p>
-                <h1 id="cpb-title">Custom paper bag<br><span>manufacturer in Vietnam.</span></h1>
-                <p class="cpb-hero-lead">We manufacture custom printed paper bags for importers, distributors, retail chains and brands. Order wholesale bags with your logo, custom sizes and handles, with design support for your product.</p>
+                <h1 id="cpb-title">Custom paper bag <br><span>quotes from VPN.</span></h1>
+                <p class="cpb-hero-lead">Tell us the bag style, size, quantity and delivery destination for your order. Our team in Ho Chi Minh City, Vietnam, reviews your artwork, sampling and production requirements before quoting.</p>
                 <div class="cpb-hero-facts"><span><strong>1,000 pcs</strong> general MOQ</span><span><strong>Custom design</strong> support available</span></div>
                 <div class="cpb-hero-actions">
                     <a class="cpb-button cpb-cta" href="#quote" data-track="paper_bag_quote_cta"><span class="cpb-cta-label">Get my paper bag quote</span><span class="cpb-cta-arrow" aria-hidden="true">→</span></a>
@@ -84,6 +84,7 @@ get_header();
         </div>
     </section>
     <nav class="cpb-jump" aria-label="Explore paper bags"><div class="cpb-shell"><a href="#styles">Choose a bag</a><?php if ($christmas_products) : ?><a href="#christmas-bags">Christmas bags</a><?php endif; ?><a href="#ordering">MOQ &amp; samples</a><a href="#shipping">International orders</a><a href="#quality">Quality checks</a><a href="#faq">FAQs</a></div></nav>
+    <?php get_template_part('template-parts/woocommerce/paper-bag-retail-approval'); ?>
     <?php get_template_part('template-parts/woocommerce/paper-bag-workshop'); ?>
     <section class="cpb-section" id="styles"><div class="cpb-shell">
         <div class="cpb-section-heading"><div><p class="cpb-eyebrow">Our paper bag collection</p><h2>Explore custom paper bag products</h2></div><p>Browse kraft, shopping, gift and bakery bags from our product catalog. View a product or choose it for your quote.</p></div>

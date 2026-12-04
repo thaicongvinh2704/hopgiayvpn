@@ -325,11 +325,11 @@ function custom_box_custom_paper_bags_language_attributes($attributes) {
 add_filter('language_attributes', 'custom_box_custom_paper_bags_language_attributes', 30);
 
 function custom_box_custom_paper_bags_title() {
-    return 'Custom Paper Bag Manufacturer | Wholesale Logo Bags | VPN';
+    return 'Custom Paper Bag Quotes and Workshop | VPN';
 }
 
 function custom_box_custom_paper_bags_description() {
-    return 'Custom paper bag manufacturer and supplier in Vietnam for international brands. Wholesale bags with your logo. MOQ 1,000. Request a quote.';
+    return 'Request a quote for custom printed paper bags from VPN. Share your size, artwork, quantity and delivery destination to discuss sampling and production.';
 }
 
 function custom_box_custom_paper_bags_document_title($title) {

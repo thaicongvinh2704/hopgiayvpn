@@ -30,11 +30,21 @@
     color: var(--color-primary, #2a6a92);
 }
 
+.product-archive-hero .paper-bags-workshop-link {
+    color: var(--color-primary, #2a6a92);
+    font-weight: 600;
+    text-underline-offset: .18em;
+}
+
 /* Corrugated mailer category: sourceable buyer guidance and decision content. */
 .corrugated-mailer-guide {
     background: #fff;
     color: var(--color-ink, #123243);
     padding: 58px 0 72px;
+}
+
+#compare-printed-paper-bags {
+    scroll-margin-top: 80px;
 }
 
 .corrugated-mailer-guide .product-eyebrow {
