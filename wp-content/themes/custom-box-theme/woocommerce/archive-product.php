@@ -104,6 +104,7 @@ $archive_primary_cta = array();
 $archive_secondary_cta = array();
 $archive_hero_proof_points = array();
 $archive_hero_alt = '';
+$archive_hero_image_id = 0;
 $custom_category_guide = '';
 
 if (
@@ -147,6 +148,7 @@ if (
     $archive_eyebrow = $folding_carton_data['hero_eyebrow'];
     $archive_primary_cta = $folding_carton_data['primary_cta'];
     $archive_secondary_cta = $folding_carton_data['secondary_cta'];
+    $archive_hero_proof_points = $folding_carton_data['hero_proof_points'] ?? array();
     $archive_hero_alt = $folding_carton_data['hero_alt'];
     $custom_category_guide = 'folding-cartons-vietnam-guide';
 } elseif (
@@ -161,6 +163,7 @@ if (
     $archive_eyebrow = $rigid_box_data['hero_eyebrow'];
     $archive_primary_cta = $rigid_box_data['primary_cta'];
     $archive_secondary_cta = $rigid_box_data['secondary_cta'];
+    $archive_hero_proof_points = $rigid_box_data['hero_proof_points'] ?? array();
     $archive_hero_alt = $rigid_box_data['hero_alt'];
     $custom_category_guide = 'rigid-box-manufacturer-vietnam-guide';
 } elseif (
@@ -247,6 +250,24 @@ if ($current_term instanceof WP_Term
     $archive_secondary_cta = array('label' => 'Compare Bag Styles', 'url' => $comparison_url);
 }
 
+if ($current_term instanceof WP_Term && 'product_cat' === $current_term->taxonomy
+    && 'bakery-packaging-boxes' === $current_term->slug
+    && 1 === max(1, (int) get_query_var('paged'), (int) get_query_var('page'))
+    && function_exists('vpn_bakery_box_category_data')) {
+    $bakery_box = vpn_bakery_box_category_data();
+    $archive_title = $bakery_box['heading'];
+    $archive_description = $bakery_box['intro'];
+    $archive_eyebrow = $bakery_box['eyebrow'];
+    $archive_primary_cta = array('label' => $bakery_box['cta_label'], 'url' => home_url($bakery_box['quote_path']));
+    $archive_secondary_cta = array('label' => 'Compare Bakery Box Formats', 'url' => '#' . $bakery_box['anchor']);
+    $archive_hero_proof_points = $bakery_box['proof_points'];
+    $bakery_reference = get_page_by_path($bakery_box['hero_product'], OBJECT, 'product');
+    if ($bakery_reference && 'publish' === $bakery_reference->post_status) {
+        $archive_hero_image_id = (int) get_post_thumbnail_id($bakery_reference);
+        $archive_hero_alt = $archive_hero_image_id ? $bakery_box['hero_alt'] : '';
+    }
+}
+
 $sidebar_categories = array();
 $child_categories = array();
 $landing_categories = array();
@@ -299,10 +320,16 @@ $buying_profile = function_exists('vpn_packaging_current_buying_page') ? vpn_pac
 if (isset($buying_profile['guide'])) {
     $archive_title = $buying_profile['heading'];
     $archive_description = $buying_profile['intro'];
-    $archive_primary_cta = array('label' => 'Request a Quote', 'url' => home_url('/contact/#quote'));
+    $archive_eyebrow = $buying_profile['eyebrow'] ?? $archive_eyebrow;
+    $archive_hero_alt = $buying_profile['hero_alt'] ?? $archive_hero_alt;
+    $archive_primary_cta = array('label' => $buying_profile['cta_label'] ?? 'Request a Quote', 'url' => home_url('/contact/#quote'));
     $archive_secondary_cta = array('label' => 'Compare Box Styles', 'url' => '#' . $buying_profile['anchor']);
+    $archive_hero_proof_points = $buying_profile['proof_points'] ?? $archive_hero_proof_points;
     $custom_category_guide = $buying_profile['guide'];
 }
+
+$archive_workshop_url = custom_box_factory_gallery_context() ? '#manufacturing-workshop' : '';
+$archive_quote_url = $archive_workshop_url ? ($archive_primary_cta['url'] ?? '') : '';
 
 $archive_context = compact(
     'current_term',
@@ -313,6 +340,8 @@ $archive_context = compact(
     'archive_secondary_cta',
     'archive_hero_proof_points',
     'archive_hero_alt',
+    'archive_hero_image_id',
+    'archive_workshop_url',
     'custom_category_guide',
     'buying_profile',
     'sidebar_categories',
@@ -370,6 +399,7 @@ $archive_context = compact(
         <?php get_template_part('template-parts/home/faq'); ?>
     <?php endif; ?>
     <?php if ('pizza-boxes-guide' === $custom_category_guide) { get_template_part('template-parts/woocommerce/related-categories', null, $archive_context); } ?>
+    <?php custom_box_render_factory_gallery($archive_quote_url); ?>
     <?php if ('paper-bags-with-logo-guide' !== $custom_category_guide
         && (!in_array($custom_category_guide, array('bakery-bread-paper-bags-guide', 'pizza-boxes-guide'), true)
             || 1 !== max(1, (int) get_query_var('paged'), (int) get_query_var('page')))) {
@@ -377,4 +407,4 @@ $archive_context = compact(
     } ?>
 </main>
 
-<?php get_footer(); ?>
+<?php get_footer(null, array('archive_quote_url' => $archive_quote_url)); ?>

@@ -6,10 +6,10 @@
 defined('ABSPATH') || exit;
 
 $data = custom_box_rigid_box_manufacturer_vietnam_category_data();
-$quote_url = home_url('/custom-packaging-boxes-manufacturer/#quote');
+$quote_url = $data['primary_cta']['url'];
 ?>
 
-<section class="corrugated-mailer-guide rigid-box-manufacturer-vietnam-guide" aria-labelledby="rigid-box-manufacturer-vietnam-guide-title">
+<section class="corrugated-mailer-guide rigid-box-manufacturer-vietnam-guide" id="rigid-box-manufacturer-vietnam-guide" aria-labelledby="rigid-box-manufacturer-vietnam-guide-title">
     <div class="container">
         <div class="corrugated-mailer-guide-intro">
             <p class="product-eyebrow">Vietnam Rigid Box Buyer Guide</p>

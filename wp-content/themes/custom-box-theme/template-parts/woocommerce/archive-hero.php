@@ -13,17 +13,25 @@ $archive_primary_cta = !empty($args['archive_primary_cta']) && is_array($args['a
 $archive_secondary_cta = !empty($args['archive_secondary_cta']) && is_array($args['archive_secondary_cta']) ? $args['archive_secondary_cta'] : array();
 $archive_hero_proof_points = !empty($args['archive_hero_proof_points']) && is_array($args['archive_hero_proof_points']) ? $args['archive_hero_proof_points'] : array();
 $archive_hero_alt = !empty($args['archive_hero_alt']) ? $args['archive_hero_alt'] : '';
+$archive_workshop_url = $args['archive_workshop_url'] ?? '';
 $products_url = function_exists('custom_box_get_products_url') ? custom_box_get_products_url() : home_url('/products/');
 $is_products_hub = function_exists('is_shop') && is_shop();
 $current_group = $current_term && !is_wp_error($current_term) && function_exists('custom_box_get_packaging_group_for_term')
     ? custom_box_get_packaging_group_for_term($current_term)
     : null;
-$hero_image_id = 0;
-$hero_image_url = $current_term && !is_wp_error($current_term) && function_exists('custom_box_get_product_category_card_image_url')
-    ? custom_box_get_product_category_card_image_url($current_term, 'large')
-    : '';
+$hero_image_id = (int) ($args['archive_hero_image_id'] ?? 0);
+$hero_image_url = $hero_image_id ? wp_get_attachment_image_url($hero_image_id, 'large') : '';
+if (!$hero_image_url) {
+    if ($hero_image_id) {
+        $archive_hero_alt = '';
+        $hero_image_id = 0;
+    }
+    $hero_image_url = $current_term && !is_wp_error($current_term) && function_exists('custom_box_get_product_category_card_image_url')
+        ? custom_box_get_product_category_card_image_url($current_term, 'large')
+        : '';
+}
 
-if ($current_term && !is_wp_error($current_term) && 'product_cat' === $current_term->taxonomy) {
+if (!$hero_image_id && $current_term && !is_wp_error($current_term) && 'product_cat' === $current_term->taxonomy) {
     $hero_image_id = (int) get_term_meta($current_term->term_id, 'thumbnail_id', true);
 
     if (!$hero_image_id) {
@@ -108,6 +116,7 @@ $get_local_image_dimensions = static function ($image_url) {
     return array(640, 480);
 };
 $hero_image_dimensions = $hero_image_id ? array() : $get_local_image_dimensions($hero_image_url);
+
 ?>
 
 <section class="product-archive-hero product-category-landing-hero <?php echo $is_products_hub ? 'product-hub-hero' : ''; ?>">
@@ -145,6 +154,9 @@ $hero_image_dimensions = $hero_image_id ? array() : $get_local_image_dimensions(
                             <li><i class="fas fa-check-circle" aria-hidden="true"></i><?php echo esc_html($proof_point); ?></li>
                         <?php endforeach; ?>
                     </ul>
+                <?php endif; ?>
+                <?php if ($archive_workshop_url) : ?>
+                    <p><a href="<?php echo esc_url($archive_workshop_url); ?>">See our paper-packaging workshop <span aria-hidden="true">&darr;</span></a></p>
                 <?php endif; ?>
             </div>
             <div class="product-category-hero-image">

@@ -6,10 +6,10 @@
 defined('ABSPATH') || exit;
 
 $data = custom_box_folding_cartons_vietnam_category_data();
-$quote_url = home_url('/custom-packaging-boxes-manufacturer/#factory-quote');
+$quote_url = $data['primary_cta']['url'];
 ?>
 
-<section class="corrugated-mailer-guide folding-carton-vietnam-guide" aria-labelledby="folding-carton-vietnam-guide-title">
+<section class="corrugated-mailer-guide folding-carton-vietnam-guide" id="folding-carton-vietnam-guide" aria-labelledby="folding-carton-vietnam-guide-title">
     <div class="container">
         <div class="corrugated-mailer-guide-intro">
             <p class="product-eyebrow">Vietnam Folding Carton Buyer Guide</p>

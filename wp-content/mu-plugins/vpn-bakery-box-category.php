@@ -6,21 +6,44 @@
 
 defined('ABSPATH') || exit;
 
+function vpn_bakery_box_category_data(): array {
+    return [
+        'title' => 'Custom Bakery Boxes with Windows & Inserts | VPN',
+        'description' => 'Source custom bakery boxes from Vietnam. Compare window pastry boxes, slide-out trays and mooncake boxes with inserts, then request a bulk quote.',
+        'heading' => 'Custom Bakery Boxes',
+        'intro' => 'VPN manufactures custom bakery boxes in Ho Chi Minh City, Vietnam for bakeries, foodservice distributors and retail brands. Choose a box around the finished pastry, how staff load it and how customers will carry it.',
+        'eyebrow' => 'Made in Vietnam · Custom printed packaging',
+        'proof_points' => ['Sized to the baked goods', 'Window and insert options', 'Loaded sample approval'],
+        'hero_product' => 'custom-kraft-bakery-box-with-window',
+        'hero_alt' => 'Open kraft bakery box with a window lid and assorted pastries',
+        'anchor' => 'bakery-box-buyer',
+        'cta_label' => 'Request a Bakery Box Quote',
+        'quote_path' => '/custom-packaging-boxes-manufacturer/#factory-quote',
+    ];
+}
+
 add_action('template_redirect', static function () {
-    if (!function_exists('is_product_category') || !is_product_category('bakery-packaging-boxes') || is_paged()) {
+    if (!function_exists('is_product_category') || !is_product_category('bakery-packaging-boxes') || is_paged() || (int) get_query_var('page') > 1) {
         return;
     }
 
-    $title = 'Custom Bakery Boxes Wholesale from Vietnam | VPN';
-    $description = 'Source custom bakery boxes from Vietnam. Compare window pastry cartons, donut boxes and cupcake boxes with inserts. Send sizes and quantities for a quote.';
-    foreach (array('pre_get_document_title', 'rank_math/frontend/title', 'rank_math/opengraph/facebook/title', 'rank_math/opengraph/twitter/title') as $hook) {
+    $profile = vpn_bakery_box_category_data();
+    $title = $profile['title'];
+    $description = $profile['description'];
+    foreach (array('pre_get_document_title', 'rank_math/frontend/title', 'rank_math/opengraph/facebook/og_title', 'rank_math/opengraph/twitter/twitter_title') as $hook) {
         add_filter($hook, static function () use ($title) { return $title; }, 99);
     }
-    foreach (array('rank_math/frontend/description', 'rank_math/opengraph/facebook/description', 'rank_math/opengraph/twitter/description') as $hook) {
+    foreach (array('rank_math/frontend/description', 'rank_math/opengraph/facebook/og_description', 'rank_math/opengraph/twitter/twitter_description') as $hook) {
         add_filter($hook, static function () use ($description) { return $description; }, 99);
     }
+    add_filter('rank_math/json_ld', static function (array $entities) use ($profile): array {
+        if (isset($entities['WebPage']['name'])) {
+            $entities['WebPage']['name'] = $profile['heading'];
+        }
+        return $entities;
+    }, 99);
 
-    add_action('get_template_part_template-parts/woocommerce/product-list', static function () {
+    add_action('get_template_part_template-parts/woocommerce/product-list', static function () use ($profile) {
         $formats = [
             [
                 'Window pastry and croissant boxes',
@@ -28,18 +51,18 @@ add_action('template_redirect', static function () {
                 'Send the layout of the pastries or the outside size of the filled tray. Leave room between the tallest pastry and the window when the lid is closed.',
             ],
             [
-                'Four-cupcake boxes with inserts',
-                '/product/custom-cupcake-boxes-with-inserts/',
-                'Send the liner base and rim diameters, the tallest frosting height and the spacing you need. Approve the insert fit with your real liners.',
+                'Kraft pastry drawer box with insert',
+                '/product/custom-kraft-pastry-drawer-box-with-insert/',
+                'Choose a pull-out tray for a pastry assortment. Check that the loaded tray clears the sleeve and that each pastry can be lifted out without catching on the insert.',
             ],
             [
-                'Six-donut boxes',
-                '/product/custom-six-donut-boxes/',
-                'Send the maximum donut diameter across the toppings and the height of the finished product. Check the two-row layout and lid clearance with six donuts loaded.',
+                'Mooncake gift box with insert',
+                '/product/custom-luxury-mooncake-gift-box-with-insert/',
+                'Use a fitted insert for a gift set. Send the sizes of the individually wrapped mooncakes and check the fit and lift-out with the complete assortment.',
             ],
         ];
         ?>
-        <section id="bakery-box-buyer" class="container" aria-labelledby="bakery-box-buyer-title">
+        <section id="<?php echo esc_attr($profile['anchor']); ?>" class="container" aria-labelledby="bakery-box-buyer-title">
             <style>
                 #bakery-box-buyer{padding-block:1.25rem 2rem}
                 #bakery-box-buyer .vpn-bakery-formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:1rem;margin:1rem 0}
@@ -49,7 +72,7 @@ add_action('template_redirect', static function () {
                 #bakery-box-buyer a{text-decoration:underline;text-underline-offset:3px}
             </style>
             <h2 id="bakery-box-buyer-title">Choose a bakery box before requesting a wholesale quote</h2>
-            <p>VPN makes custom bakery boxes in Vietnam for bakery chains, foodservice distributors and packaging buyers. Start with how your team loads the box and how the baked goods fit inside it. Use one line per size, print design and order quantity.</p>
+            <p>Choose a window for counter display, a slide-out tray for an assortment or a fitted gift insert when each piece needs its own position.</p>
             <div class="vpn-bakery-formats">
                 <?php foreach ($formats as [$label, $path, $fit]) : ?>
                     <article>
@@ -59,9 +82,10 @@ add_action('template_redirect', static function () {
                 <?php endforeach; ?>
             </div>
             <h3>What to confirm on the sample and case pack</h3>
-            <p>Ask for a sample that your staff can load, close and stack with the real product. Tell us if the paperboard will touch food directly or if a separate liner or tray will sit between them. Confirm the materials for that use before signature.</p>
+            <p>For a six-donut box, check both rows with the largest finished donuts and leave room above the toppings. For a cupcake insert, send the liner base and rim diameters and the tallest frosting height. Use your finished baked goods when checking fit and closing the sample.</p>
+            <p>Tell us whether the paperboard will touch food directly or a separate liner or tray will sit between them. Confirm the materials for that use before approving the sample.</p>
             <p>For pricing by size, send inside dimensions (L × W × H), units per box, artwork, quantities and the delivery ZIP code. If you need a retail multipack of empty boxes, include the number of flat boxes per sellable set and any labels. Ask for pieces per master carton and packed carton dimensions before comparing landed costs.</p>
-            <p><a class="btn btn-primary" href="<?php echo esc_url(home_url('/custom-packaging-boxes-manufacturer/#factory-quote')); ?>">Request a wholesale bakery box quote</a></p>
+            <p><a class="btn btn-primary" href="<?php echo esc_url(home_url($profile['quote_path'])); ?>">Request a wholesale bakery box quote</a></p>
             <p><a href="<?php echo esc_url(home_url('/about/')); ?>">See the VPN workshop and sampling process</a> · <a href="<?php echo esc_url(home_url('/products/custom-bakery-bread-paper-bags/')); ?>">Compare bakery paper bags</a></p>
         </section>
         <?php

@@ -82,7 +82,7 @@ function vpn_drawer_meta_value($value, string $field) {
         $value = $data[$field];
         if ('title' === $field) {
             $paged = max(1, (int) get_query_var('paged'), (int) get_query_var('page'));
-            if ($paged > 1) { $value = str_replace(' | Vietnam', ' - Page ' . $paged . ' | Vietnam', $value); }
+            if ($paged > 1) { $value = sprintf('Custom Drawer Box Packaging - Page %d | Vietnam Manufacturer | VPN', $paged); }
         }
     } elseif (is_singular('product')) {
         $profile = vpn_drawer_product_profile();
@@ -95,6 +95,12 @@ foreach (array('pre_get_document_title', 'rank_math/frontend/title', 'rank_math/
 }
 foreach (array('rank_math/frontend/description', 'rank_math/opengraph/facebook/description', 'rank_math/opengraph/twitter/description') as $hook) {
     add_filter($hook, static fn($value) => vpn_drawer_meta_value($value, 'description'), 80);
+}
+foreach (array('rank_math/opengraph/facebook/og_title', 'rank_math/opengraph/twitter/twitter_title') as $hook) {
+    add_filter($hook, static fn($value) => vpn_drawer_is_category() ? vpn_drawer_meta_value($value, 'title') : $value, 80);
+}
+foreach (array('rank_math/opengraph/facebook/og_description', 'rank_math/opengraph/twitter/twitter_description') as $hook) {
+    add_filter($hook, static fn($value) => vpn_drawer_is_category() ? vpn_drawer_meta_value($value, 'description') : $value, 80);
 }
 add_filter('rank_math/json_ld', static function ($data) {
     if (!vpn_drawer_is_category()) { return $data; }

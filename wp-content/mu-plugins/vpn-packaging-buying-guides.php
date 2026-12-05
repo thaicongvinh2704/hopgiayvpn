@@ -9,12 +9,16 @@ defined('ABSPATH') || exit;
 function vpn_packaging_buying_pages(): array {
     return [
         'bird-nest-packaging-boxes' => [
-            'heading' => "Custom Bird's Nest Packaging Boxes",
+            'heading' => "Custom Bird's Nest Gift Boxes",
+            'hero_alt' => 'Open blue bird’s nest gift box with a four-compartment upper tray and a pull-out drawer',
             'guide' => 'bird-nest-buying-guide',
             'anchor' => 'bird-nest-box-styles',
-            'title' => "Custom Bird's Nest Packaging Boxes | Vietnam Manufacturer",
-            'description' => "Order custom bird's nest gift boxes from Vietnam. Compare drawer and compartment styles for sealed jars, then send your sizes and quantity for a quote.",
-            'intro' => "VPN Packaging makes custom paper gift boxes in Vietnam for sealed bird's nest jars and bottled drinks. Compare a sliding drawer with a compartmented display, then specify the jar dimensions, count and artwork for a bulk quote.",
+            'eyebrow' => 'Made in Vietnam · Gift packaging for sealed jars',
+            'title' => 'Bird’s Nest Gift Box Manufacturer in Vietnam | VPN',
+            'description' => "Order custom bird's nest gift boxes from Vietnam. Compare drawer and compartment trays for sealed jars, then quote by jar size, count and filled weight.",
+            'intro' => "VPN Packaging manufactures bird's nest gift boxes in Ho Chi Minh City, Vietnam for brands and distributors. Choose a sliding drawer for a guided opening or a compartmented tray to display sealed jars and bottles together.",
+            'proof_points' => ['Inserts sized to sealed jars', 'Custom printed artwork', 'Loaded sample approval'],
+            'cta_label' => "Request a Bird's Nest Box Quote",
         ],
         'custom-blue-bird-nest-drawer-gift-box' => [
             'title' => "Custom Bird's Nest Drawer Gift Box | Made in Vietnam",
@@ -48,15 +52,20 @@ function vpn_packaging_buying_pages(): array {
         ],
         'perfume-packaging-boxes' => [
             'heading' => 'Custom Perfume Packaging Boxes',
+            'hero_alt' => 'Gold perfume bottle in a black presentation box with the lid removed',
             'guide' => 'packaging-buying-guide',
             'anchor' => 'perfume-box-styles',
-            'title' => 'Custom Perfume Packaging Boxes | Vietnam Manufacturer',
-            'description' => 'Order custom perfume packaging boxes from Vietnam. Compare a retail folding carton for one bottle with a rigid gift set box and fitted insert.',
-            'intro' => 'VPN Packaging manufactures custom paper perfume boxes in Vietnam. Choose a printed folding carton for an individual fragrance bottle or a rigid gift box with a fitted tray for a discovery or gift set. The filled bottle, cap and opening orientation determine how the box and insert are sized.',
-            'comparison' => 'Choose a perfume box for a single bottle or a set',
+            'eyebrow' => 'Made in Vietnam · Packaging for fragrance brands',
+            'title' => 'Custom Perfume Boxes & Gift Sets from Vietnam | VPN',
+            'description' => 'Source perfume boxes from Vietnam. Compare printed cartons and rigid fragrance sets, then quote a fitted insert around your filled bottles.',
+            'intro' => 'VPN Packaging manufactures custom perfume boxes in Ho Chi Minh City, Vietnam for fragrance brands and private-label buyers. Compare a retail carton, a discovery set tray and a hinged presentation box using the dimensions and weight of your filled bottles.',
+            'proof_points' => ['Single bottles and discovery sets', 'Fitted bottle inserts', 'Loaded sample approval'],
+            'cta_label' => 'Request a Perfume Box Quote',
+            'comparison' => 'Choose a perfume box for retail, discovery or gifting',
             'formats' => [
                 'custom-folding-carton-perfume-box' => ['Perfume folding carton', 'For a single bottle sold at retail or in repeat runs. Approve the bottom closure, bottle support and room for the cap with a filled bottle.'],
-                'custom-perfume-gift-set-box-with-insert' => ['Rigid perfume gift set box', 'For mini bottles, discovery sets or mixed-size fragrances. Map each cavity, label direction and finger clearance before approving the tray.'],
+                'custom-perfume-gift-set-box-with-insert' => ['Perfume discovery set box', 'For mini bottles or mixed-size fragrances. Map each cavity, label direction and finger clearance before approving the tray.'],
+                'custom-burgundy-magnetic-perfume-gift-box-velvet-insert' => ['Magnetic perfume gift box', 'For a single fragrance presented in a hinged rigid box. Check how the fitted insert supports the base and shoulders and whether the closed lid clears the cap.'],
             ],
             'sample_heading' => 'Check the fit with filled bottles',
             'sample' => 'Provide the widest body dimensions, total height including the cap, base profile and filled weight for every bottle in the set. Test the loaded sample with the lid or flaps closed. Check that the cap has clearance, each bottle can be lifted out and the intended label face remains visible.',
@@ -75,6 +84,27 @@ function vpn_packaging_buying_pages(): array {
             'intro' => 'VPN Packaging makes corrugated gift set mailer boxes in Vietnam for corporate gifts and campaign kits sent to recipients. Size the mailer around the complete set and agree how the insert or divider will restrain each item during handling.',
             'file' => 'gift-set-mailer.html',
             'reviewed_content' => '3dcb190c2c435ca295633a9e30c4fd4cec323437ce9e9d02dfa9784ec8ff1cf6',
+        ],
+        'cosmetic-paper-boxes' => [
+            'heading' => 'Custom Cosmetic Packaging Boxes',
+            'hero_alt' => 'Blue cosmetic drawer box with a ribbon pull, fitted insert and floral sleeve',
+            'guide' => 'packaging-buying-guide',
+            'anchor' => 'cosmetic-box-styles',
+            'eyebrow' => 'Made in Vietnam · Packaging for beauty brands',
+            'title' => 'Custom Cosmetic Box Manufacturer in Vietnam | VPN',
+            'description' => 'VPN makes cosmetic boxes in Vietnam. Compare retail cartons, drawer boxes and rigid skincare gift sets, then request a bulk quote by size and design.',
+            'intro' => 'VPN Packaging manufactures custom cosmetic boxes in Ho Chi Minh City, Vietnam for beauty brands and private-label buyers. Choose a printed carton for individual products, a sliding drawer to reveal a kit or a rigid box with an insert for a skincare set.',
+            'proof_points' => ['Custom sizes and printing', 'Inserts designed around the products', 'Sample approval before production'],
+            'cta_label' => 'Request a Cosmetic Box Quote',
+            'comparison' => 'Choose a cosmetic box for retail or a gift set',
+            'formats' => [
+                'custom-lip-balm-packaging-box' => ['Lip balm retail carton', 'For a single tube or coordinated multipack. Check the cap profile and tube movement, and reserve space for the variant name and barcode.'],
+                'custom-cosmetic-drawer-box-with-insert' => ['Cosmetic drawer box with insert', 'For an assortment opened by sliding a tray. Check finger clearance around each item and slide the loaded tray through the sleeve in the sample.'],
+                'custom-skincare-magnetic-closure-box' => ['Magnetic skincare gift box', 'For a presentation set with several jars, tubes or bottles. Confirm the insert layout and clearance under the lid, especially above pumps and caps.'],
+            ],
+            'sample_heading' => 'Approve the carton or insert with the filled containers',
+            'sample' => 'Measure the widest point and total height of each sealed container and include its filled weight. For a set, mark which labels should face up. Test the sample with every item in place and check that the artwork, barcode and finish are clear on the assembled box.',
+            'quote' => 'Send your container drawings or samples, quantity per size and artwork version, print and finish requirements, and delivery destination. Confirm the minimum order and sample schedule for each format in the quote.',
         ],
         'custom-folding-carton-perfume-box' => [
             'title' => 'Custom Perfume Folding Carton Boxes | Made in Vietnam',
@@ -112,8 +142,20 @@ function vpn_packaging_buying_title($title) {
 add_filter('rank_math/frontend/title', 'vpn_packaging_buying_title', 80);
 add_filter('pre_get_document_title', 'vpn_packaging_buying_title', 80);
 
-add_filter('rank_math/frontend/description', static function ($description) {
+function vpn_packaging_buying_description($description) {
     return vpn_packaging_current_buying_page()['description'] ?? $description;
+}
+add_filter('rank_math/frontend/description', 'vpn_packaging_buying_description', 80);
+
+add_action('template_redirect', static function () {
+    if (!is_tax('product_cat', ['cosmetic-paper-boxes', 'perfume-packaging-boxes', 'bird-nest-packaging-boxes']) || !vpn_packaging_current_buying_page()) {
+        return;
+    }
+
+    add_filter('rank_math/opengraph/facebook/og_title', 'vpn_packaging_buying_title', 80);
+    add_filter('rank_math/opengraph/twitter/twitter_title', 'vpn_packaging_buying_title', 80);
+    add_filter('rank_math/opengraph/facebook/og_description', 'vpn_packaging_buying_description', 80);
+    add_filter('rank_math/opengraph/twitter/twitter_description', 'vpn_packaging_buying_description', 80);
 }, 80);
 
 add_filter('woocommerce_short_description', static function (string $excerpt): string {
@@ -144,6 +186,9 @@ add_filter('the_content', static function (string $content): string {
 
 add_filter('rank_math/json_ld', static function (array $entities): array {
     $page = vpn_packaging_current_buying_page();
+    if (is_tax('product_cat', 'perfume-packaging-boxes') && isset($page['heading'], $entities['WebPage']['name'])) {
+        $entities['WebPage']['name'] = $page['heading'];
+    }
     if (empty($page['file'])) { return $entities; }
     foreach ($entities as &$entity) {
         if (is_array($entity) && array_intersect(['Product', 'WooCommerceProduct'], (array) ($entity['@type'] ?? []))) {

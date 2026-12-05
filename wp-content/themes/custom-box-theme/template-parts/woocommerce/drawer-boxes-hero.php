@@ -17,7 +17,7 @@ $first_page = 1 === max(1, (int) get_query_var('paged'), (int) get_query_var('pa
             <div class="vpn-drawer-hero-copy">
                 <p class="product-eyebrow">Made to order · Made in Vietnam</p>
                 <h1><?php echo esc_html($drawer['heading']); ?></h1>
-                <p class="vpn-drawer-hero-intro">A sliding reveal, made for your brand. Customize the sleeve, tray, insert and finish around your product.</p>
+                <p class="vpn-drawer-hero-intro"><?php echo esc_html($drawer['intro']); ?></p>
                 <div class="vpn-drawer-hero-actions">
                     <a class="btn-primary" href="<?php echo esc_url(vpn_drawer_quote_url()); ?>">Get a custom quote <span aria-hidden="true">↗</span></a>
                     <a class="vpn-drawer-hero-browse" href="<?php echo $first_page ? '#drawer-designs' : '#drawer-all-products'; ?>">Explore the designs <span aria-hidden="true">↓</span></a>
@@ -43,6 +43,9 @@ $first_page = 1 === max(1, (int) get_query_var('paged'), (int) get_query_var('pa
         <a href="#drawer-all-products">All designs</a>
         <?php if ($first_page) : ?>
             <a href="#drawer-guide">Customization</a><a href="#drawer-policy">Samples &amp; production</a><a href="#drawer-questions">FAQ</a>
+            <?php if (function_exists('custom_box_factory_gallery_context') && custom_box_factory_gallery_context()) : ?>
+                <a href="#manufacturing-workshop">Our workshop</a>
+            <?php endif; ?>
         <?php endif; ?>
         <a class="vpn-drawer-jump-quote" href="<?php echo esc_url(vpn_drawer_quote_url()); ?>">Request a quote <span aria-hidden="true">↗</span></a>
     </div>

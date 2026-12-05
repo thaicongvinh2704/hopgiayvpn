@@ -1,0 +1,56 @@
+{
+  "cutting": {
+    "file": "vpn-factory-paper-cutting-20261009.webp",
+    "media_id": 8404,
+    "media_filename": "VPN-Packaging-Workshop-—-Paper-cutting-equipment.webp",
+    "width": 1280,
+    "height": 960,
+    "caption": "Paper cutting equipment",
+    "alt": "Paper cutting machine and stacked sheets in the packaging workshop"
+  },
+  "die-cutting": {
+    "file": "vpn-factory-die-cutting-20261009.webp",
+    "media_id": 8405,
+    "media_filename": "VPN-Packaging-Workshop-—-Die-cutting-equipment.webp",
+    "width": 1280,
+    "height": 960,
+    "caption": "Die-cutting equipment",
+    "alt": "Die-cutting machine on the packaging workshop floor"
+  },
+  "laminating": {
+    "file": "vpn-factory-laminating-20261009.webp",
+    "media_id": 8406,
+    "media_filename": "VPN-Packaging-Workshop-—-Laminating-equipment.webp",
+    "width": 1280,
+    "height": 960,
+    "caption": "Laminating equipment",
+    "alt": "Paper laminating equipment with material rolls in the workshop"
+  },
+  "printing": {
+    "file": "vpn-factory-offset-printing-20261009.webp",
+    "media_id": 8407,
+    "media_filename": "VPN-Packaging-Workshop-—-Offset-printing-equipment.webp",
+    "width": 1280,
+    "height": 960,
+    "caption": "Offset printing equipment",
+    "alt": "Offset printing machine in the paper packaging workshop"
+  },
+  "finishing": {
+    "file": "vpn-factory-box-finishing-20261009.webp",
+    "media_id": 8409,
+    "media_filename": "VPN-Packaging-Workshop-—-Box-finishing-workstations.webp",
+    "width": 1280,
+    "height": 720,
+    "caption": "Box finishing workstations",
+    "alt": "Workers and red gift boxes at the box finishing workstations"
+  },
+  "storage": {
+    "file": "vpn-factory-carton-storage-20261009.webp",
+    "media_id": 8410,
+    "media_filename": "VPN-Packaging-Workshop-—-Carton-storage-area.webp",
+    "width": 1280,
+    "height": 960,
+    "caption": "Carton storage area",
+    "alt": "Stacked cartons on pallets in the packaging storage area"
+  }
+}

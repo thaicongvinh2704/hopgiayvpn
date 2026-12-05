@@ -10,19 +10,20 @@ function custom_box_folding_cartons_vietnam_category_data(): array {
         'slug'             => 'folding-carton-boxes',
         'term_name'        => 'Folding Carton Boxes',
         'archive_title'    => 'Custom Folding Cartons in Vietnam',
-        'seo_title'        => 'Custom Folding Cartons Vietnam | Packaging Manufacturer',
-        'seo_description'  => 'Source custom folding cartons in Vietnam for cosmetics, pharma, food and retail. Compare paperboard, structures, printing, samples and export packing.',
-        'focus_keyword'    => 'custom folding cartons vietnam',
-        'hero_eyebrow'     => 'Folding Carton Manufacturer in Vietnam',
-        'hero_description' => 'VPN manufactures made-to-order folding cartons in Ho Chi Minh City, Vietnam for retail, cosmetic, pharmaceutical, food and consumer-product applications. Structure, paperboard, printing and export packing are developed from an approved product brief.',
+        'seo_title'        => 'Custom Folding Carton Manufacturer in Vietnam | VPN',
+        'seo_description'  => 'VPN makes custom folding cartons in Vietnam. Compare tuck, auto-lock and window styles, then send sizes, artwork and quantities for a bulk quote.',
+        'focus_keyword'    => 'folding carton manufacturer in vietnam',
+        'hero_eyebrow'     => 'Made in Vietnam · Custom printed paperboard',
+        'hero_description' => 'VPN manufactures printed folding cartons in Ho Chi Minh City, Vietnam for cosmetics, supplements, food and retail products. Compare tuck-end, auto-lock and window styles, then approve a packed sample using your actual filling method.',
+        'hero_proof_points' => array('General MOQ of 1,000 cartons', 'Custom board, size and print', 'Sample approval before bulk production'),
         'hero_alt'         => 'Custom printed folding carton boxes manufactured in Vietnam',
         'primary_cta'      => array(
-            'label' => 'Request a Vietnam Factory Quote',
-            'url'   => home_url('/contact/#quote'),
+            'label' => 'Request a Folding Carton Quote',
+            'url'   => home_url('/custom-packaging-boxes-manufacturer/#factory-quote'),
         ),
         'secondary_cta'    => array(
-            'label' => 'Discuss a Carton Sample',
-            'url'   => home_url('/contact/#quote'),
+            'label' => 'Compare Carton Styles',
+            'url'   => (is_paged() ? custom_box_folding_cartons_vietnam_category_url() : '') . '#folding-carton-vietnam-guide',
         ),
         'faqs'             => array(
             array(
@@ -43,7 +44,7 @@ function custom_box_folding_cartons_vietnam_category_data(): array {
             ),
             array(
                 'question' => 'What are the MOQ and lead time for folding cartons from Vietnam?',
-                'answer'   => 'MOQ and lead time are project-specific. Carton size, paperboard, print method, finishes, tooling, number of artworks, packing, sample approvals and shipping destination all affect the production plan. Request a written quotation after the specification is defined.',
+                'answer'   => 'The general MOQ is 1,000 pieces. Sampling takes 7–15 days; production takes 7–45 days after sample approval. These timeframes depend on the order and exclude shipping. Sample fees depend on the design, with 50% refunded for orders over 5,000 pieces. Confirm the specification and schedule in your quotation.',
             ),
             array(
                 'question' => 'Can folding cartons be supplied for food, supplements or pharmaceutical products?',
@@ -114,7 +115,7 @@ function custom_box_sync_folding_cartons_vietnam_category(): void {
     }
 
     $data = custom_box_folding_cartons_vietnam_category_data();
-    $version = '2026-09-10.1';
+    $version = '2026-12-05.1';
     $version_option = 'custom_box_folding_cartons_vietnam_category_sync_version';
     $term = get_term_by('slug', $data['slug'], 'product_cat');
     $failures = array();
@@ -255,17 +256,18 @@ function custom_box_folding_cartons_vietnam_paged_canonical($canonical) {
         return $canonical;
     }
 
+    $url = custom_box_folding_cartons_vietnam_category_url();
     $paged = max(1, (int) get_query_var('paged'), (int) get_query_var('page'));
     if ($paged < 2) {
-        return custom_box_folding_cartons_vietnam_category_url();
+        return $url;
     }
 
-    $url = get_pagenum_link($paged);
-    if (!empty($_GET)) {
-        $url = remove_query_arg(array_map('sanitize_key', array_keys(wp_unslash($_GET))), $url);
+    global $wp_rewrite;
+    if (!$wp_rewrite->using_permalinks()) {
+        return add_query_arg('paged', $paged, $url);
     }
 
-    return $url;
+    return user_trailingslashit(trailingslashit($url) . $wp_rewrite->pagination_base . '/' . $paged, 'paged');
 }
 add_filter('rank_math/frontend/canonical', 'custom_box_folding_cartons_vietnam_paged_canonical', 41);
 add_filter('get_canonical_url', 'custom_box_folding_cartons_vietnam_paged_canonical', 41);

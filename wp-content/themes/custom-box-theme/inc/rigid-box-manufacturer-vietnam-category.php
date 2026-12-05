@@ -9,12 +9,13 @@ function custom_box_rigid_box_manufacturer_vietnam_category_data(): array {
     return array(
         'slug'             => 'rigid-boxes',
         'term_name'        => 'Rigid Boxes',
-        'archive_title'    => 'Rigid Box Manufacturer in Vietnam',
-        'seo_title'        => 'Rigid Box Manufacturer Vietnam | Custom Luxury Boxes',
-        'seo_description'  => 'Vietnam rigid box manufacturer for custom magnetic, drawer and lid-and-base boxes. Compare greyboard, wrapping, inserts, samples, MOQ and export packing.',
-        'focus_keyword'    => 'rigid box manufacturer vietnam',
-        'hero_eyebrow'     => 'Custom Rigid Box Factory in Vietnam',
-        'hero_description' => 'VPN manufactures made-to-order rigid setup boxes in Ho Chi Minh City, Vietnam for cosmetics, jewelry, gifts, electronics and premium retail products. Structure, wrapping, inserts, finishes and export packing are developed from an approved product brief.',
+        'archive_title'    => 'Custom Rigid Boxes from Vietnam',
+        'seo_title'        => 'Custom Rigid Box Manufacturer in Vietnam | VPN',
+        'seo_description'  => 'Source custom rigid boxes from VPN in Vietnam. Compare lid-and-base, magnetic and drawer formats, then approve wrapping, inserts and packing.',
+        'focus_keyword'    => 'rigid box manufacturer in vietnam',
+        'hero_eyebrow'     => 'Made in Vietnam · Custom wrapped packaging',
+        'hero_description' => 'VPN manufactures rigid boxes in Ho Chi Minh City, Vietnam for cosmetics, jewelry and premium gift sets. Compare lift-off lids, hinged magnetic closures and sliding trays. Check the wrapped corners and insert fit together on a packed sample.',
+        'hero_proof_points' => array('MOQ confirmed by structure', 'Custom wrap, finish and insert', 'Packed sample before bulk production'),
         'hero_alt'         => 'Custom navy rigid gift box manufactured in Vietnam with silver logo',
         'hero_image'       => array(
             'base'     => 'custom-rigid-gift-box-1',
@@ -25,11 +26,11 @@ function custom_box_rigid_box_manufacturer_vietnam_category_data(): array {
         ),
         'primary_cta'      => array(
             'label' => 'Request a Rigid Box Quote',
-            'url'   => home_url('/contact/#quote'),
+            'url'   => home_url('/custom-packaging-boxes-manufacturer/#factory-quote'),
         ),
         'secondary_cta'    => array(
-            'label' => 'Discuss a Rigid Box Sample',
-            'url'   => home_url('/contact/#quote'),
+            'label' => 'Compare Rigid Box Styles',
+            'url'   => (is_paged() ? custom_box_rigid_box_manufacturer_vietnam_category_url() : '') . '#rigid-box-manufacturer-vietnam-guide',
         ),
         'faqs'             => array(
             array(
@@ -215,7 +216,7 @@ function custom_box_sync_rigid_box_manufacturer_vietnam_category(): void {
     }
 
     $data = custom_box_rigid_box_manufacturer_vietnam_category_data();
-    $version = '2026-09-10.2';
+    $version = '2026-12-05.1';
     $version_option = 'custom_box_rigid_box_manufacturer_vietnam_category_sync_version';
     $term = get_term_by('slug', $data['slug'], 'product_cat');
     $failures = array();
@@ -361,20 +362,37 @@ function custom_box_rigid_box_manufacturer_vietnam_paged_canonical($canonical) {
         return $canonical;
     }
 
+    $url = custom_box_rigid_box_manufacturer_vietnam_category_url();
     $paged = max(1, (int) get_query_var('paged'), (int) get_query_var('page'));
     if ($paged < 2) {
-        return custom_box_rigid_box_manufacturer_vietnam_category_url();
+        return $url;
     }
 
-    $url = get_pagenum_link($paged);
-    if (!empty($_GET)) {
-        $url = remove_query_arg(array_map('sanitize_key', array_keys(wp_unslash($_GET))), $url);
+    global $wp_rewrite;
+    if (!$wp_rewrite->using_permalinks()) {
+        return add_query_arg('paged', $paged, $url);
     }
 
-    return $url;
+    return user_trailingslashit(trailingslashit($url) . $wp_rewrite->pagination_base . '/' . $paged, 'paged');
 }
 add_filter('rank_math/frontend/canonical', 'custom_box_rigid_box_manufacturer_vietnam_paged_canonical', 42);
 add_filter('get_canonical_url', 'custom_box_rigid_box_manufacturer_vietnam_paged_canonical', 42);
+
+add_action('template_redirect', static function () {
+    if (!custom_box_is_rigid_box_manufacturer_vietnam_category() || is_paged() || (int) get_query_var('page') > 1) {
+        return;
+    }
+
+    $data = custom_box_rigid_box_manufacturer_vietnam_category_data();
+    $title = static function () use ($data) { return $data['seo_title']; };
+    $description = static function () use ($data) { return $data['seo_description']; };
+    foreach (array('pre_get_document_title', 'rank_math/frontend/title', 'rank_math/opengraph/facebook/og_title', 'rank_math/opengraph/twitter/twitter_title') as $hook) {
+        add_filter($hook, $title, 80);
+    }
+    foreach (array('rank_math/frontend/description', 'rank_math/opengraph/facebook/og_description', 'rank_math/opengraph/twitter/twitter_description') as $hook) {
+        add_filter($hook, $description, 80);
+    }
+});
 
 function custom_box_rigid_box_manufacturer_vietnam_schema_entities(): array {
     if (!custom_box_is_rigid_box_manufacturer_vietnam_category()) {
