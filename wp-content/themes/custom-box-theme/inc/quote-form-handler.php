@@ -1340,7 +1340,7 @@ function custom_box_build_quote_email($quote_data) {
         $preference_label . ': ' . $quote_data['material_preference'],
         'Printing Option: ' . $quote_data['printing_option'],
         'Finishing Option: ' . $quote_data['finishing_option'],
-        'Quantity: ' . $quote_data['quantity'],
+        ('custom-nesting-gift-box-set' === $quote_data['quote_source'] ? 'Quantity (complete sets): ' : 'Quantity: ') . $quote_data['quantity'],
         'Requested Timeline: ' . $quote_data['production_timeline'],
         '',
         'Customer Information',

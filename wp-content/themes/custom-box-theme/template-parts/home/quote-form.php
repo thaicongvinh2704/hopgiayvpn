@@ -15,6 +15,14 @@ $quote_form_location = isset($quote_args['form_location']) ? sanitize_text_field
 $quote_current_page_url = isset($quote_args['current_page_url']) ? esc_url_raw($quote_args['current_page_url']) : '';
 $quote_require_privacy_consent = !empty($quote_args['require_privacy_consent']);
 $quote_is_paper_bag = 'paper_bags' === $quote_product_type;
+$quote_is_nesting_set = 'custom-nesting-gift-box-set' === $quote_source;
+$quote_quantity_label = $quote_is_nesting_set ? 'Estimated quantity in complete sets' : 'Estimated quantity';
+$quote_quantity_example = $quote_is_paper_bag ? 'For example: 1,000 bags' : 'For example: 1,000';
+$quote_size_help = 'Enter finished product dimensions if known. All size fields are optional.';
+if ($quote_is_nesting_set) {
+    $quote_quantity_example = 'For example: 1,000 sets';
+    $quote_size_help = 'Enter the largest finished box size below if known. List all five sizes in the additional message or attach a drawing.';
+}
 $quote_status = isset($_GET['quote_status']) ? sanitize_text_field(wp_unslash($_GET['quote_status'])) : '';
 $quote_messages = array(
     'success'      => 'Thank you. Your quote request has been sent successfully.',
@@ -210,7 +218,7 @@ $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[
 
                 <fieldset class="quote-fieldset">
                     <legend>Size and quantity</legend>
-                    <p class="quote-fieldset-help" id="<?php echo esc_attr($quote_id_prefix); ?>-size-help">Enter finished product dimensions if known. All size fields are optional.</p>
+                    <p class="quote-fieldset-help" id="<?php echo esc_attr($quote_id_prefix); ?>-size-help"><?php echo esc_html($quote_size_help); ?></p>
                     <div class="quote-dimension-grid" aria-describedby="<?php echo esc_attr($quote_id_prefix); ?>-size-help">
                         <div class="quote-field">
                             <label for="<?php echo esc_attr($quote_id_prefix); ?>-length"><?php echo $quote_is_paper_bag ? 'Width' : 'Length'; ?></label>
@@ -235,8 +243,8 @@ $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[
                         </div>
                     </div>
                     <div class="quote-field">
-                        <label for="<?php echo esc_attr($quote_id_prefix); ?>-quantity">Estimated quantity<?php if ($quote_is_paper_bag) : ?> <span class="required-marker" aria-hidden="true">*</span><?php endif; ?></label>
-                        <input id="<?php echo esc_attr($quote_id_prefix); ?>-quantity" type="number" name="quantity" min="1" step="1" inputmode="numeric" placeholder="<?php echo esc_attr($quote_is_paper_bag ? 'For example: 1,000 bags' : 'For example: 1,000'); ?>"<?php echo $quote_is_paper_bag ? ' required' : ''; ?>>
+                        <label for="<?php echo esc_attr($quote_id_prefix); ?>-quantity"><?php echo esc_html($quote_quantity_label); ?><?php if ($quote_is_paper_bag) : ?> <span class="required-marker" aria-hidden="true">*</span><?php endif; ?></label>
+                        <input id="<?php echo esc_attr($quote_id_prefix); ?>-quantity" type="number" name="quantity" min="1" step="1" inputmode="numeric" placeholder="<?php echo esc_attr($quote_quantity_example); ?>"<?php echo $quote_is_paper_bag ? ' required' : ''; ?>>
                     </div>
                 </fieldset>
 

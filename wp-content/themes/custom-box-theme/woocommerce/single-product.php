@@ -17,7 +17,8 @@ while (have_posts()) :
     $product_quote_url = $drawer_profile ? vpn_drawer_quote_url($drawer_profile['slug']) : home_url('/contact/#quote');
     $product_slug = $product ? $product->get_slug() : '';
     $is_vial_product = 'custom-vial-packaging-box' === $product_slug;
-    if ($is_vial_product || 'custom-pizza-packaging-box' === $product_slug) {
+    $is_nesting_gift_box_set = 'custom-nesting-gift-box-set' === $product_slug;
+    if ($is_vial_product || $is_nesting_gift_box_set || 'custom-pizza-packaging-box' === $product_slug) {
         $product_quote_url = '#quote';
     }
     $product_sample_url = $drawer_profile ? vpn_drawer_quote_url($drawer_profile['slug'], true) : home_url('/contact/#quote');
@@ -26,11 +27,11 @@ while (have_posts()) :
     if ($has_buying_guide) {
         $product_quote_url = '#quote-form-panel';
     }
-    $buying_quote_args = $has_buying_guide ? array(
+    $buying_quote_args = ($has_buying_guide || $is_nesting_gift_box_set) ? array(
         'quote_source' => $product_slug,
         'form_location' => 'product-detail',
         'current_page_url' => get_permalink($product_id),
-        'form_panel_id' => 'quote-form-panel',
+        'form_panel_id' => $has_buying_guide ? 'quote-form-panel' : '',
     ) : array();
     $quote_context = apply_filters('custom_box_product_quote_context', array(
         'url' => $product_quote_url,
@@ -335,7 +336,7 @@ while (have_posts()) :
         </div>
     </section>
 
-    <?php if (!empty($product_specs)) : ?>
+    <?php if (!empty($product_specs) && (!$is_nesting_gift_box_set || !str_contains($product_long_content_output, 'id="set-specifications"'))) : ?>
         <section class="product-specifications-section">
             <div class="container">
                 <details

@@ -10,6 +10,16 @@ function vpn_packaging_buying_pages(): array {
     $discovery_set_minimum = 'Reference MOQ: 1,000 boxes for this discovery set. Confirm the minimum per design in your written quotation.';
 
     return [
+        'custom-nesting-gift-boxes' => [
+            'heading' => 'Custom Nesting Gift Boxes',
+            'guide' => 'nesting-gift-boxes-guide',
+            'anchor' => 'nesting-box-set-guide',
+            'eyebrow' => 'Five-piece sets for wholesale and private label',
+            'hero_alt' => 'Five stacked botanical gift boxes with lift-off lids in sage and ivory',
+            'title' => 'Wholesale Custom Nesting Gift Boxes | Vietnam',
+            'description' => 'Explore five print options for a custom 5-piece nesting gift box set made in Vietnam, with lift-off lids, private-label artwork and bulk retail packing.',
+            'intro' => 'VPN Packaging makes custom nesting gift boxes in Ho Chi Minh City, Vietnam for retail chains, gift-wrap distributors and importers. The set includes five square rigid boxes with individual lift-off lids. Choose from five print styles and request a quote by number of complete sets.',
+        ],
         'bird-nest-packaging-boxes' => [
             'heading' => "Custom Bird's Nest Gift Boxes",
             'hero_alt' => 'Open blue bird’s nest gift box with a four-compartment upper tray and a pull-out drawer',
