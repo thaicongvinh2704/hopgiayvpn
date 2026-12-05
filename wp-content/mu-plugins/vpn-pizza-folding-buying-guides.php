@@ -38,7 +38,7 @@ add_action('template_redirect', static function () {
     });
 
     if ($guide_file !== '') {
-        $template = $guide_file === 'pizza-format-comparison.php' ? 'pizza-boxes-guide' : 'product-list';
+        $template = $guide_file === 'pizza-format-comparison.php' ? 'pizza-boxes-guide' : 'folding-cartons-vietnam-guide';
         add_action('get_template_part_template-parts/woocommerce/' . $template, static function () use ($directory, $guide_file) {
             require $directory . $guide_file;
         });

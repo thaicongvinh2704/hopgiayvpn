@@ -56,6 +56,13 @@ function vpn_buyer_seo_apply_20261130(): void {
         return $page['description'];
     }, PHP_INT_MAX);
 
+    if ('/products/folding-carton-boxes/' === $path) {
+        add_action('get_template_part_template-parts/woocommerce/folding-cartons-vietnam-guide', static function () use ($page) {
+            echo $page['panel']; // Versioned buyer copy from this plugin.
+        }, 5);
+        return;
+    }
+
     ob_start(static function ($markup) use ($page) {
         if (!preg_match('~<main\b[^>]*>~i', $markup, $main, PREG_OFFSET_CAPTURE)) {
             return $markup;

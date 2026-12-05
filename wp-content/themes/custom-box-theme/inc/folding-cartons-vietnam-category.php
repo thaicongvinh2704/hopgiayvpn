@@ -22,8 +22,8 @@ function custom_box_folding_cartons_vietnam_category_data(): array {
             'url'   => home_url('/custom-packaging-boxes-manufacturer/#factory-quote'),
         ),
         'secondary_cta'    => array(
-            'label' => 'Compare Carton Styles',
-            'url'   => (is_paged() ? custom_box_folding_cartons_vietnam_category_url() : '') . '#folding-carton-vietnam-guide',
+            'label' => 'Browse Carton Designs',
+            'url'   => '#folding-carton-products',
         ),
         'faqs'             => array(
             array(
@@ -76,6 +76,21 @@ function custom_box_folding_cartons_vietnam_category_url(): string {
 
     return !is_wp_error($url) && $url ? $url : home_url('/products/folding-carton-boxes/');
 }
+
+function custom_box_enqueue_folding_carton_category(): void {
+    if (!custom_box_is_folding_cartons_vietnam_category()) {
+        return;
+    }
+
+    $stylesheet = '/assets/css/folding-carton-category.css';
+    wp_enqueue_style(
+        'vpn-folding-carton-category',
+        get_template_directory_uri() . $stylesheet,
+        array('product-archive-fix-style'),
+        (string) filemtime(get_template_directory() . $stylesheet)
+    );
+}
+add_action('wp_enqueue_scripts', 'custom_box_enqueue_folding_carton_category', 40);
 
 function custom_box_folding_cartons_vietnam_category_is_complete($term, array &$failures = array()): bool {
     $data = custom_box_folding_cartons_vietnam_category_data();

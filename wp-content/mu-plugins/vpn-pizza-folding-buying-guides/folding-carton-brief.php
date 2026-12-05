@@ -1,19 +1,28 @@
 <?php
 defined('ABSPATH') || exit;
 
-$reference = get_page_by_path('custom-folding-carton-perfume-box', OBJECT, 'product');
+$reference = get_page_by_path('custom-lotion-bottle-packaging-box', OBJECT, 'product');
+$reference_image = $reference && 'publish' === $reference->post_status
+    ? get_the_post_thumbnail($reference, 'medium_large', array(
+        'alt' => 'Finished printed folding carton beside a lotion pump bottle',
+        'loading' => 'lazy',
+        'sizes' => '(max-width: 520px) calc(100vw - 72px), (max-width: 900px) 42vw, 250px',
+    ))
+    : '';
 ?>
 <section class="container vpn-buying-review" id="folding-carton-sample-approval" aria-labelledby="folding-carton-sample-approval-title">
     <h2 id="folding-carton-sample-approval-title">How Do You Check a Folding Carton Before Production?</h2>
     <p>Test fit with the largest version you plan to pack. If a different version is heavier, include it in the handling check. Agree on what passes before recording the sample and its artwork revision.</p>
     <div class="vpn-review-formats">
-        <article>
-            <h3>Example to review with your product</h3>
-            <p>For a single-bottle retail carton, measure the filled bottle at its widest point and include the cap. Check that the insert supports the bottle, the cap clears the closed flaps and the base stays shut when the packed carton is lifted.</p>
-            <?php if ($reference && 'publish' === $reference->post_status) : ?>
+        <article class="vpn-folding-review-example">
+            <div>
+                <h3>Example to review with your product</h3>
+                <p>For a single-bottle retail carton, measure the filled bottle at its widest point and include the cap. Check that the insert supports the bottle, the cap clears the closed flaps and the base stays shut when the packed carton is lifted.</p>
+            </div>
+            <?php if ($reference_image) : ?>
                 <figure>
-                    <?php echo get_the_post_thumbnail($reference, 'medium', array('alt' => 'Blue folding cartons shown closed and open around a capped perfume bottle', 'loading' => 'lazy')); ?>
-                    <figcaption>Catalog reference for a single-bottle carton. <a href="<?php echo esc_url(get_permalink($reference)); ?>">See the folding carton perfume box</a>.</figcaption>
+                    <?php echo $reference_image; // WordPress attachment markup. ?>
+                    <figcaption><a href="<?php echo esc_url(get_permalink($reference)); ?>">View the lotion bottle carton</a></figcaption>
                 </figure>
             <?php endif; ?>
         </article>

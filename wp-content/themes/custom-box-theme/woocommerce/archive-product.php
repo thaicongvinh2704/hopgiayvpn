@@ -95,6 +95,8 @@ if (!function_exists('custom_box_get_archive_sidebar_categories')) {
 get_header();
 
 $current_term = is_product_taxonomy() ? get_queried_object() : null;
+$archive_is_folding = function_exists('custom_box_is_folding_cartons_vietnam_category')
+    && custom_box_is_folding_cartons_vietnam_category($current_term);
 $archive_title = $current_term && !is_wp_error($current_term) ? $current_term->name : __('Custom Packaging Products', 'custom-box-theme');
 $archive_description = $current_term && !is_wp_error($current_term) && !empty($current_term->description)
     ? $current_term->description
@@ -136,15 +138,10 @@ if (
     $archive_secondary_cta = $corrugated_mailer_data['secondary_cta'];
     $archive_hero_alt = $corrugated_mailer_data['hero_alt'];
     $custom_category_guide = 'corrugated-mailer-guide';
-} elseif (
-    $current_term
-    && !is_wp_error($current_term)
-    && function_exists('custom_box_is_folding_cartons_vietnam_category')
-    && custom_box_is_folding_cartons_vietnam_category($current_term)
-) {
+} elseif ($archive_is_folding) {
     $folding_carton_data = custom_box_folding_cartons_vietnam_category_data();
     $archive_title = $folding_carton_data['archive_title'];
-    $archive_description = $folding_carton_data['hero_description'];
+    $archive_description = 'VPN makes printed folding cartons in Ho Chi Minh City for cosmetics, supplements, food and retail.';
     $archive_eyebrow = $folding_carton_data['hero_eyebrow'];
     $archive_primary_cta = $folding_carton_data['primary_cta'];
     $archive_secondary_cta = $folding_carton_data['secondary_cta'];
@@ -333,6 +330,7 @@ $archive_quote_url = $archive_workshop_url ? ($archive_primary_cta['url'] ?? '')
 
 $archive_context = compact(
     'current_term',
+    'archive_is_folding',
     'archive_title',
     'archive_description',
     'archive_eyebrow',
@@ -352,7 +350,7 @@ $archive_context = compact(
 );
 ?>
 
-<main class="product-archive-page">
+<main class="product-archive-page<?php echo $archive_is_folding ? ' vpn-folding-category' : ''; ?>">
     <?php
     $archive_hero_part = 'drawer-boxes-guide' === $custom_category_guide ? 'drawer-boxes-hero' : 'archive-hero';
     if ('pizza-boxes-guide' === $custom_category_guide && 1 === max(1, (int) get_query_var('paged'), (int) get_query_var('page'))) {
@@ -378,7 +376,9 @@ $archive_context = compact(
             <?php get_template_part('template-parts/woocommerce/drawer-boxes-models'); ?>
         <?php endif; ?>
         <?php get_template_part('template-parts/woocommerce/product-list', null, $archive_context); ?>
-        <?php if ($current_term && !is_wp_error($current_term) && 'pizza-boxes-guide' !== $custom_category_guide && empty($buying_profile['guide'])) : ?>
+        <?php if ($archive_is_folding) : ?>
+            <?php custom_box_render_factory_gallery($archive_quote_url); ?>
+        <?php elseif ($current_term && !is_wp_error($current_term) && 'pizza-boxes-guide' !== $custom_category_guide && empty($buying_profile['guide'])) : ?>
             <?php get_template_part('template-parts/woocommerce/related-categories', null, $archive_context); ?>
         <?php endif; ?>
         <?php if ($custom_category_guide && 1 === max(1, (int) get_query_var('paged'), (int) get_query_var('page'))) : ?>
@@ -390,7 +390,7 @@ $archive_context = compact(
             )));
             ?>
         <?php endif; ?>
-        <?php if (isset($buying_profile['guide'])) : ?>
+        <?php if ($archive_is_folding || isset($buying_profile['guide'])) : ?>
             <?php get_template_part('template-parts/woocommerce/related-categories', null, $archive_context); ?>
         <?php endif; ?>
     <?php endif; ?>
@@ -399,7 +399,7 @@ $archive_context = compact(
         <?php get_template_part('template-parts/home/faq'); ?>
     <?php endif; ?>
     <?php if ('pizza-boxes-guide' === $custom_category_guide) { get_template_part('template-parts/woocommerce/related-categories', null, $archive_context); } ?>
-    <?php custom_box_render_factory_gallery($archive_quote_url); ?>
+    <?php if (!$archive_is_folding) { custom_box_render_factory_gallery($archive_quote_url); } ?>
     <?php if ('paper-bags-with-logo-guide' !== $custom_category_guide
         && (!in_array($custom_category_guide, array('bakery-bread-paper-bags-guide', 'pizza-boxes-guide'), true)
             || 1 !== max(1, (int) get_query_var('paged'), (int) get_query_var('page')))) {

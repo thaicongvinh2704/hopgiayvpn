@@ -6,6 +6,7 @@
 defined('ABSPATH') || exit;
 
 $current_term = isset($args['current_term']) ? $args['current_term'] : null;
+$folding_listing = !empty($args['archive_is_folding']);
 $sidebar_categories = isset($args['sidebar_categories']) && is_array($args['sidebar_categories']) ? $args['sidebar_categories'] : array();
 $landing_root_link = isset($args['landing_root_link']) ? $args['landing_root_link'] : (function_exists('custom_box_get_products_url') ? custom_box_get_products_url() : home_url('/products/'));
 $product_fallback_image_url = get_template_directory_uri() . '/assets/images/Cardboard-Packaging.webp';
@@ -88,7 +89,12 @@ $product_query = new WP_Query($product_query_args);
 update_post_thumbnail_cache($product_query);
 ?>
 
-<section class="product-category-landing-section product-listing-category-section" <?php if ($drawer_listing) { echo 'id="drawer-all-products"'; } ?>>
+<section class="product-category-landing-section product-listing-category-section" <?php if ($folding_listing) { echo 'id="folding-carton-products" aria-labelledby="folding-carton-products-title"'; } elseif ($drawer_listing) { echo 'id="drawer-all-products"'; } ?>>
+    <?php if ($folding_listing) : ?>
+        <header class="container vpn-folding-catalog-heading">
+            <h2 id="folding-carton-products-title">Folding Carton Designs</h2>
+        </header>
+    <?php endif; ?>
     <?php if ($drawer_listing) : ?>
     <div class="container vpn-drawer-catalog-heading"><div><p class="product-eyebrow">The design collection</p><h2>Explore all drawer box designs</h2><p>Choose a reference, then make it your own.</p></div><span>Made to order · MOQ 1,000</span></div>
     <?php endif; ?>

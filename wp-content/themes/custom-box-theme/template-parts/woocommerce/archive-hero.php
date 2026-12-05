@@ -14,6 +14,8 @@ $archive_secondary_cta = !empty($args['archive_secondary_cta']) && is_array($arg
 $archive_hero_proof_points = !empty($args['archive_hero_proof_points']) && is_array($args['archive_hero_proof_points']) ? $args['archive_hero_proof_points'] : array();
 $archive_hero_alt = !empty($args['archive_hero_alt']) ? $args['archive_hero_alt'] : '';
 $archive_workshop_url = $args['archive_workshop_url'] ?? '';
+$archive_is_folding = !empty($args['archive_is_folding']);
+$workshop_preview = $archive_is_folding && $archive_workshop_url ? custom_box_factory_gallery_image('printing') : array();
 $products_url = function_exists('custom_box_get_products_url') ? custom_box_get_products_url() : home_url('/products/');
 $is_products_hub = function_exists('is_shop') && is_shop();
 $current_group = $current_term && !is_wp_error($current_term) && function_exists('custom_box_get_packaging_group_for_term')
@@ -155,7 +157,12 @@ $hero_image_dimensions = $hero_image_id ? array() : $get_local_image_dimensions(
                         <?php endforeach; ?>
                     </ul>
                 <?php endif; ?>
-                <?php if ($archive_workshop_url) : ?>
+                <?php if ($workshop_preview) : ?>
+                    <a class="vpn-folding-workshop-preview" href="<?php echo esc_url($archive_workshop_url); ?>" aria-label="See our workshop">
+                        <img src="<?php echo esc_url($workshop_preview['url']); ?>" alt="" width="54" height="36" loading="eager" decoding="async">
+                        <span><strong>See our workshop <span aria-hidden="true">&darr;</span></strong><small>Printing, laminating and die-cutting</small></span>
+                    </a>
+                <?php elseif ($archive_workshop_url) : ?>
                     <p><a href="<?php echo esc_url($archive_workshop_url); ?>">See our paper-packaging workshop <span aria-hidden="true">&darr;</span></a></p>
                 <?php endif; ?>
             </div>
