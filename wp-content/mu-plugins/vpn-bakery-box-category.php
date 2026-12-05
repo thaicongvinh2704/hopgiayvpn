@@ -44,6 +44,10 @@ add_action('template_redirect', static function () {
     }, 99);
 
     add_action('get_template_part_template-parts/woocommerce/product-list', static function () use ($profile) {
+        $food_packaging_guide = get_page_by_path('packaging-for-baked-goods', OBJECT, 'post');
+        $food_packaging_guide_url = $food_packaging_guide && 'publish' === $food_packaging_guide->post_status
+            ? get_permalink($food_packaging_guide)
+            : 'https://hopgiayvpn.com/packaging-for-baked-goods/';
         $formats = [
             [
                 'Window pastry and croissant boxes',
@@ -70,6 +74,8 @@ add_action('template_redirect', static function () {
                 #bakery-box-buyer h3{font-size:1.05rem;line-height:1.3;margin:0 0 .45rem}
                 #bakery-box-buyer p{margin:.55rem 0}
                 #bakery-box-buyer a{text-decoration:underline;text-underline-offset:3px}
+                #bakery-box-buyer .vpn-bakery-liner-options{list-style:disc;margin:.65rem 0 .9rem;padding-inline-start:1.25rem}
+                #bakery-box-buyer .vpn-bakery-liner-options li+li{margin-top:.5rem}
             </style>
             <h2 id="bakery-box-buyer-title">Choose a bakery box before requesting a wholesale quote</h2>
             <p>Choose a window for counter display, a slide-out tray for an assortment or a fitted gift insert when each piece needs its own position.</p>
@@ -81,9 +87,16 @@ add_action('template_redirect', static function () {
                     </article>
                 <?php endforeach; ?>
             </div>
+            <h3 id="bakery-liner-and-ventilation">When do bakery boxes need a liner or ventilation?</h3>
+            <p>Choose the liner or tray for the surface that touches the food. Decide on ventilation separately by checking how much steam the product releases between packing and handoff.</p>
+            <ul class="vpn-bakery-liner-options">
+                <li><strong>Warm or greasy pastries.</strong> Trial a grease-resistant liner specified for direct contact if oil can reach the board. If the pastry releases steam, compare a vented sample with the usual closure and check for grease marks, softened board and window fogging.</li>
+                <li><strong>Chilled or frosted cakes.</strong> Use a suitably sized cake board or tray. Check where the cake touches the board or liner, whether condensation softens the base, and whether the top decoration clears the lid or window when the box is lifted and stacked.</li>
+                <li><strong>Individually wrapped gifts.</strong> If the wraps stay closed through handling, they form the direct-contact layer. Choose dividers or an insert for fit and easy removal, and check whether movement or a torn wrap could expose food to the tray or carton.</li>
+            </ul>
+            <p>Test the samples with the same finished product, packing temperature, holding time and load. Compare grease, condensation, clearance and stacking before approval. For a quote, name the layer that touches the food and the destination market, and ask which documentation applies to that exact material and use. <a href="<?php echo esc_url($food_packaging_guide_url); ?>">See the four sample checks for baked goods</a>.</p>
             <h3>What to confirm on the sample and case pack</h3>
             <p>For a six-donut box, check both rows with the largest finished donuts and leave room above the toppings. For a cupcake insert, send the liner base and rim diameters and the tallest frosting height. Use your finished baked goods when checking fit and closing the sample.</p>
-            <p>Tell us whether the paperboard will touch food directly or a separate liner or tray will sit between them. Confirm the materials for that use before approving the sample.</p>
             <p>For pricing by size, send inside dimensions (L × W × H), units per box, artwork, quantities and the delivery ZIP code. If you need a retail multipack of empty boxes, include the number of flat boxes per sellable set and any labels. Ask for pieces per master carton and packed carton dimensions before comparing landed costs.</p>
             <p><a class="btn btn-primary" href="<?php echo esc_url(home_url($profile['quote_path'])); ?>">Request a wholesale bakery box quote</a></p>
             <p><a href="<?php echo esc_url(home_url('/about/')); ?>">See the VPN workshop and sampling process</a> · <a href="<?php echo esc_url(home_url('/products/custom-bakery-bread-paper-bags/')); ?>">Compare bakery paper bags</a></p>

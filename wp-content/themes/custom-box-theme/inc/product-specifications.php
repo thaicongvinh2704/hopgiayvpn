@@ -65,12 +65,10 @@ function custom_box_sanitize_product_specs($labels, $values) {
 
 function custom_box_get_product_specifications($product_id) {
     $specs = get_post_meta($product_id, '_custom_box_product_specs', true);
-
-    if (is_array($specs) && !empty($specs)) {
-        return $specs;
+    if (!is_array($specs) || empty($specs)) {
+        $specs = custom_box_product_spec_fallback_rows();
     }
-
-    return custom_box_product_spec_fallback_rows();
+    return apply_filters('custom_box_product_specifications', $specs, $product_id);
 }
 
 function custom_box_add_product_specs_meta_box() {

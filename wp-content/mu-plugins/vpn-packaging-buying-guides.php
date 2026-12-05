@@ -7,6 +7,8 @@
 defined('ABSPATH') || exit;
 
 function vpn_packaging_buying_pages(): array {
+    $discovery_set_minimum = 'Reference MOQ: 1,000 boxes for this discovery set. Confirm the minimum per design in your written quotation.';
+
     return [
         'bird-nest-packaging-boxes' => [
             'heading' => "Custom Bird's Nest Gift Boxes",
@@ -69,7 +71,7 @@ function vpn_packaging_buying_pages(): array {
             ],
             'sample_heading' => 'Check the fit with filled bottles',
             'sample' => 'Provide the widest body dimensions, total height including the cap, base profile and filled weight for every bottle in the set. Test the loaded sample with the lid or flaps closed. Check that the cap has clearance, each bottle can be lifted out and the intended label face remains visible.',
-            'quote' => 'Send the bottle drawings or samples, quantity by fragrance or set, artwork and delivery destination. The folding carton lists a minimum of 1,000 boxes. The rigid gift set minimum is confirmed for the project. Ask for sample fees and timing in the written quotation.',
+            'quote' => 'Send the bottle drawings or samples, quantities by fragrance or set design, artwork and delivery destination. The folding carton lists a minimum of 1,000 boxes. ' . $discovery_set_minimum . ' Ask whether quantities can be combined across designs and confirm sample fees and timing.',
         ],
         'custom-corporate-pr-kit-magnetic-box' => [
             'title' => 'Custom Magnetic PR Kit Boxes | Made in Vietnam',
@@ -118,6 +120,7 @@ function vpn_packaging_buying_pages(): array {
             'description' => 'Order rigid perfume gift set boxes from Vietnam. Send each bottle size, filled weight and the display layout to quote a fitted tray and hinged box.',
             'intro' => 'VPN Packaging makes rigid perfume gift set boxes in Vietnam with a hinged lid and fitted tray for mini bottles or mixed-size fragrance sets. Lay out the full set so each bottle is held in its assigned orientation and can be lifted out by hand.',
             'file' => 'perfume-gift-set.html',
+            'minimum_order_note' => $discovery_set_minimum,
             'reviewed_content' => '74f96a604ea8b38e9f58793b0d46043327c1ca7a0b88c2b1cc1844bfd47a8cea',
         ],
     ];
@@ -164,6 +167,20 @@ add_filter('woocommerce_short_description', static function (string $excerpt): s
     return '<p>' . esc_html($page['intro']) . '</p>';
 }, 9);
 
+add_filter('custom_box_product_specifications', static function (array $specs, int $product_id): array {
+    $page = vpn_packaging_current_buying_page();
+    if (!isset($page['minimum_order_note']) || $product_id !== get_queried_object_id()) {
+        return $specs;
+    }
+    foreach ($specs as $index => $row) {
+        if ('Minimum Order Quantity (MOQ)' === ($row['label'] ?? '') && 'Based on project requirements' === ($row['value'] ?? '')) {
+            $specs[$index]['value'] = $page['minimum_order_note'];
+            break;
+        }
+    }
+    return $specs;
+}, 10, 2);
+
 add_filter('the_content', static function (string $content): string {
     $page = vpn_packaging_current_buying_page();
     if (empty($page['file']) || !is_main_query() || !in_the_loop() || get_the_ID() !== get_queried_object_id()) {
@@ -174,12 +191,18 @@ add_filter('the_content', static function (string $content): string {
     $html = file_get_contents($path);
     if (!$html) { return $content; }
     $home = untrailingslashit(home_url('/'));
-    $html = str_replace('{{HOME}}', esc_url($home), $html);
+    $html = strtr($html, [
+        '{{HOME}}' => esc_url($home),
+        '{{MINIMUM_ORDER_NOTE}}' => esc_html($page['minimum_order_note'] ?? ''),
+    ]);
 
     // Replace the reviewed text only. A newer description or embedded media remains visible.
     $normalized = str_replace([$home, 'http://localhost/hopgiayvpn', 'https://hopgiayvpn.com', 'http://hopgiayvpn.com'], '{{HOME}}', $content);
     if (hash('sha256', trim(preg_replace('/\s+/', ' ', $normalized))) === $page['reviewed_content']) {
         return $html;
+    }
+    if (isset($page['minimum_order_note'])) {
+        $content = str_replace(' Minimum order: 1,000 units.', '', $content);
     }
     return $html . "\n\n" . $content;
 }, 8);

@@ -1,4 +1,33 @@
-<?php defined('ABSPATH') || exit; ?>
+<?php
+defined('ABSPATH') || exit;
+
+$reference = get_page_by_path('custom-folding-carton-perfume-box', OBJECT, 'product');
+?>
+<section class="container vpn-buying-review" id="folding-carton-sample-approval" aria-labelledby="folding-carton-sample-approval-title">
+    <h2 id="folding-carton-sample-approval-title">How Do You Check a Folding Carton Before Production?</h2>
+    <p>Test fit with the largest version you plan to pack. If a different version is heavier, include it in the handling check. Agree on what passes before recording the sample and its artwork revision.</p>
+    <div class="vpn-review-formats">
+        <article>
+            <h3>Example to review with your product</h3>
+            <p>For a single-bottle retail carton, measure the filled bottle at its widest point and include the cap. Check that the insert supports the bottle, the cap clears the closed flaps and the base stays shut when the packed carton is lifted.</p>
+            <?php if ($reference && 'publish' === $reference->post_status) : ?>
+                <figure>
+                    <?php echo get_the_post_thumbnail($reference, 'medium', array('alt' => 'Blue folding cartons shown closed and open around a capped perfume bottle', 'loading' => 'lazy')); ?>
+                    <figcaption>Catalog reference for a single-bottle carton. <a href="<?php echo esc_url(get_permalink($reference)); ?>">See the folding carton perfume box</a>.</figcaption>
+                </figure>
+            <?php endif; ?>
+        </article>
+        <article>
+            <h3>Checks to record on the sample</h3>
+            <ol>
+                <li><strong>Fit and closure.</strong> Measure the erected inside size, record the filled weight and check for product movement. Look for lifted tuck flaps, open seams and distortion at the base.</li>
+                <li><strong>Packing method.</strong> For hand packing, have the operator erect, load and close the sample. For machine packing, agree on a line trial and record the settings and any misfeeds or damaged flaps.</li>
+                <li><strong>Board and print.</strong> Log the selected board grade, caliper and grain direction. Fold the printed sample to check for cracking or scuffing and scan any required barcode on the assembled carton.</li>
+            </ol>
+            <p>Record the dieline and artwork revisions, the accepted sample and any changes needed before the first production run. <a href="<?php echo esc_url(home_url('/how-to-check-printed-packaging-samples-before-mass-production/')); ?>">Read the printed sample approval guide</a>.</p>
+        </article>
+    </div>
+</section>
 <section class="container vpn-buying-review" id="folding-carton-buyer-worksheet" aria-labelledby="folding-carton-buyer-worksheet-title">
     <h2 id="folding-carton-buyer-worksheet-title">Prepare a folding carton brief for several SKUs</h2>
     <p>Use one row for each sellable SKU, artwork version and order quantity. If two versions use the same product shape, mark them as candidates to share a structure. Ask the factory to confirm whether the drawing, board and creases can be shared before it prices the run.</p>
