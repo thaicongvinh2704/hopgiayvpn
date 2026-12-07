@@ -359,11 +359,11 @@ function custom_box_redirect_legacy_broken_urls() {
 add_action('init', 'custom_box_redirect_legacy_broken_urls', 1);
 
 function custom_box_get_packaging_money_page_title() {
-    return 'Custom Packaging Boxes Manufacturer & Supplier | VPN';
+    return 'Custom Packaging Manufacturer in Vietnam | VPN';
 }
 
 function custom_box_get_packaging_money_page_description() {
-    return 'Comparing packaging suppliers? VPN is a custom packaging boxes manufacturer in Vietnam for paper boxes and bags. MOQ 1,000. Request a quote.';
+    return 'Source custom rigid boxes, folding cartons and corrugated mailers from Vietnam. General MOQ starts at 1,000 units. Request a factory quote from VPN.';
 }
 
 function custom_box_get_paper_box_manufacturer_page_title() {

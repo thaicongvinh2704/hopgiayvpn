@@ -30,18 +30,6 @@ $quick_quote_messages = array(
     'rate_limited' => 'Too many requests were sent. Please wait a few minutes and try again.',
 );
 
-$buyer_groups = array(
-    'Cosmetic brands',
-    'Gift brands',
-    'Food & bakery businesses',
-    'Retail stores',
-    'Distributors',
-    'Wholesalers',
-    'Importers',
-    'Packaging agencies',
-    'Ecommerce brands',
-);
-
 $materials = array(
     array('Ivory Board', 'A smooth white paperboard for cosmetics, retail boxes, medicine packaging, and products that need clean full-color printing at a practical cost.'),
     array('Kraft Paper', 'A brown or white paper direction for sleeves, bags and selected retail or gift packaging. Confirm the grade, print appearance, barrier and any food-contact requirements for the intended use.'),
@@ -87,23 +75,13 @@ $process_steps = array(
     array('07', 'Coordinate Delivery', 'Support shipment discussion for importers, distributors, agencies, and B2B buyers.'),
 );
 
-$problems = array(
-    array('Unclear material selection', 'We compare ivory board, kraft, corrugated board, greyboard, and recycled options around product weight, print effect, and cost.'),
-    array('Wrong box structure', 'Our team helps match folding cartons, rigid boxes, inserts, sleeves, or mailers to your product dimensions and selling channel.'),
-    array('Color difference after mass production', 'Artwork checking, Pantone notes, printing method discussion, and sample review reduce avoidable color surprises.'),
-    array('Weak export packing', 'Carton packing, product arrangement, and box strength are reviewed before international delivery coordination.'),
-    array('Slow supplier communication', 'Factory-side communication helps buyers clarify samples, dielines, material choices, and order details with fewer handoffs.'),
-    array('Quotations that are hard to compare', 'State the same dimensions, material, quantity, finishing and freight scope in each brief so the quoted requirements can be compared.'),
-);
-
 $comparison_rows = vpn_packaging_supplier_comparison();
 
-$projects = array(
-    array('Rigid gift boxes', 'Compare magnetic, lid-and-base and drawer structures for gift presentation. Review board thickness, wrapping and inserts with the loaded product.', '/products/rigid-boxes/'),
-    array('Cosmetic folding cartons', 'Start with product size, retail label information and surface finish. Confirm carton creases, artwork placement and the assembly method.', '/products/cosmetic-paper-boxes/'),
-    array('Drawer packaging with inserts', 'Plan tray movement, sleeve clearance and the arrangement of bottles, watches or gift sets. Review removal space as well as cavity fit.', '/products/drawer-boxes/'),
-    array('Corrugated mailers', 'Share product weight, protective inserts and the intended shipping route. The mailer structure and outer packing are selected for the order.', '/products/corrugated-mailer-boxes/'),
-    array('Printed paper bags', 'Coordinate bag dimensions, handles and print with the boxed product. Review the paper and handle construction during sampling.', '/products/paper-bags-with-logo/'),
+$formats = array(
+    array('Rigid Boxes', 'For premium gifts and sets. Check lid fit and how the insert holds each item.', 'rigid-boxes', 'rigid-boxes.webp'),
+    array('Folding Cartons', 'For printed retail packs. Review the closure and how your team will load and assemble the carton.', 'folding-carton-boxes', 'folding-carton-boxes-v2.webp'),
+    array('Corrugated Mailer Boxes', 'For e-commerce and shipping. Choose the board and insert around the packed weight and delivery route.', 'corrugated-mailer-boxes', 'corrugated-mailer-boxes.webp'),
+    array('Paper Bags with Logo', 'For retail and gifting. Match the bag size and handles to the load and print.', 'paper-bags-with-logo', 'paper-bags-with-logo.webp'),
 );
 
 $faqs = vpn_packaging_supplier_faqs();
@@ -114,16 +92,22 @@ $faqs = vpn_packaging_supplier_faqs();
         <div class="container vpn-packaging-hero-grid">
             <div class="vpn-packaging-hero-copy">
                 <nav class="vpn-supplier-breadcrumb" aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a><span aria-hidden="true">/</span><span aria-current="page">Custom packaging manufacturer</span></nav>
-                <span class="vpn-packaging-eyebrow">VPN Paper Box Manufacturer</span>
-                <h1>Custom Packaging Boxes Manufacturer in Vietnam</h1>
-                <p>VPN is a custom packaging boxes manufacturer and supplier in Vietnam. We develop paper boxes, rigid boxes, folding cartons, drawer packaging and paper bags around your product, artwork and order requirements.</p>
-                <p class="vpn-supplier-hero-note">Comparing packaging suppliers? Start with the box structure, sample process and quotation scope. General MOQ: <strong>1,000 units.</strong></p>
+                <h1>Custom Packaging Manufacturer in Vietnam</h1>
+                <p>VPN Paper Box makes rigid boxes, folding cartons, corrugated mailers and printed paper bags in Ho Chi Minh City. Choose the structure, print and inserts for your product.</p>
                 <div class="vpn-packaging-actions">
                     <a class="btn-primary" href="<?php echo esc_url($quote_url); ?>">Request a Factory Quote</a>
                     <a class="btn-outline" href="#packaging-categories">View Packaging Categories</a>
                 </div>
+                <dl class="vpn-supplier-hero-facts">
+                    <div><dt>General starting MOQ</dt><dd>1,000 units</dd></div>
+                    <div><dt>Custom sample</dt><dd>7–15 days</dd></div>
+                    <div><dt>Production after approval</dt><dd>7–45 days</dd></div>
+                </dl>
+                <p class="vpn-supplier-hero-note">MOQ and timing depend on your design. Freight transit is separate.</p>
             </div>
             <aside class="vpn-packaging-quick-card" id="hero-quick-quote" aria-labelledby="hero-quick-quote-title">
+                <button class="vpn-supplier-quick-toggle" type="button" aria-controls="hero-quick-quote-body" aria-expanded="true" hidden>Get a Quick Quote</button>
+                <div class="vpn-supplier-quick-body" id="hero-quick-quote-body">
                 <div class="vpn-packaging-quick-card-head">
                     <h2 id="hero-quick-quote-title">Get a Quick Quote</h2>
                     <p>Leave your email and project details so sales can follow up with packaging options and a quotation.</p>
@@ -143,7 +127,13 @@ $faqs = vpn_packaging_supplier_faqs();
                     <input type="hidden" name="form_anchor" value="hero-quick-quote">
                     <input type="hidden" name="product_name" value="Custom packaging quick inquiry">
                     <input type="hidden" name="current_page_url" value="<?php echo esc_url($landing_url); ?>">
-                    <?php wp_nonce_field('custom_box_quote_form', 'custom_box_quote_nonce'); ?>
+                    <?php
+                    if (function_exists('custom_box_quote_form_nonce_field')) {
+                        custom_box_quote_form_nonce_field();
+                    } else {
+                        wp_nonce_field('custom_box_quote_form', 'custom_box_quote_nonce');
+                    }
+                    ?>
                     <?php custom_box_quote_form_anti_spam_fields('quote'); ?>
 
                     <div class="vpn-packaging-quick-fields">
@@ -208,6 +198,7 @@ $faqs = vpn_packaging_supplier_faqs();
                         <span>No obligation</span>
                     </p>
                 </form>
+                </div>
                 <script>
                     (function() {
                         var form = document.querySelector('.vpn-packaging-quick-form');
@@ -216,11 +207,30 @@ $faqs = vpn_packaging_supplier_faqs();
                         }
 
                         form.dataset.quickQuoteReady = '1';
+                        var card = form.closest('#hero-quick-quote');
+                        var toggle = card.querySelector('.vpn-supplier-quick-toggle');
+                        function setQuickQuoteOpen(open) {
+                            card.classList.toggle('is-expanded', open);
+                            toggle.setAttribute('aria-expanded', String(open));
+                        }
+                        function openQuickQuoteAtAnchor() {
+                            if (window.location.hash === '#hero-quick-quote') {
+                                setQuickQuoteOpen(true);
+                            }
+                        }
+                        card.dataset.quickCollapsible = '';
+                        setQuickQuoteOpen(!card.querySelector('.vpn-packaging-quick-message').hidden);
+                        openQuickQuoteAtAnchor();
+                        toggle.hidden = false;
+                        toggle.addEventListener('click', function() {
+                            setQuickQuoteOpen(toggle.getAttribute('aria-expanded') !== 'true');
+                        });
+                        window.addEventListener('hashchange', openQuickQuoteAtAnchor);
                         var iframeName = 'vpn_packaging_quick_quote_' + Date.now();
                         var iframe = document.createElement('iframe');
                         var submitted = false;
                         var button = form.querySelector('button[type="submit"]');
-                        var message = form.parentNode.querySelector('.vpn-packaging-quick-message');
+                        var message = card.querySelector('.vpn-packaging-quick-message');
 
                         iframe.name = iframeName;
                         iframe.hidden = true;
@@ -287,54 +297,107 @@ $faqs = vpn_packaging_supplier_faqs();
                     })();
                 </script>
             </aside>
-            <figure class="vpn-packaging-hero-media">
-                <a href="<?php echo esc_url($quote_url); ?>" aria-label="<?php esc_attr_e('Request a factory quote from VPN Paper Box', 'custom-box-theme'); ?>">
-                    <img src="<?php echo esc_url($theme_uri . '/assets/images/banner-landing-page.webp'); ?>" alt="Custom packaging boxes produced by VPN Paper Box in Vietnam" width="1774" height="887" decoding="async" fetchpriority="high">
-                </a>
-            </figure>
-            <div class="vpn-packaging-proof" aria-label="Factory proof points">
-                <span>MOQ 1,000 Units</span>
-                <span>OEM/ODM Packaging Production</span>
-                <span>Factory-Direct Support from Vietnam</span>
-                <span>Custom Printing &amp; Finishing</span>
+        </div>
+    </section>
+
+    <section class="vpn-packaging-section vpn-supplier-formats" id="packaging-categories" aria-labelledby="supplier-formats-title">
+        <div class="container">
+            <div class="vpn-packaging-section-head">
+                <h2 id="supplier-formats-title">Choose Your Custom Packaging</h2>
+                <p>Compare structures by how you will display, pack and ship your product.</p>
+            </div>
+            <div class="vpn-supplier-format-grid">
+                <?php foreach ($formats as $format) : ?>
+                    <a class="vpn-supplier-format-card" href="<?php echo esc_url(home_url('/products/' . $format[2] . '/')); ?>">
+                        <img src="<?php echo esc_url($theme_uri . '/assets/images/category-studio-20261010/' . $format[3]); ?>" alt="" loading="lazy" decoding="async">
+                        <div class="vpn-supplier-format-copy">
+                            <h3><?php echo esc_html($format[0]); ?></h3>
+                            <p><?php echo esc_html($format[1]); ?></p>
+                        </div>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+            <div class="vpn-supplier-resources">
+                <a href="<?php echo esc_url(home_url('/products/drawer-boxes/')); ?>">Drawer boxes with inserts <span aria-hidden="true">↗</span></a>
+                <a href="<?php echo esc_url($fallback_products_url); ?>">Browse all packaging categories <span aria-hidden="true">↗</span></a>
             </div>
         </div>
     </section>
 
     <nav class="vpn-supplier-jump" aria-label="Packaging supplier information">
-        <div class="container"><a href="#supplier-order-facts">Order essentials</a><a href="#packaging-categories">Packaging range</a><a href="#supplier-comparison">Choosing a supplier</a><a href="#supplier-business">About VPN</a><a href="#supplier-faq">FAQ</a><a href="#factory-quote">Request a quote ↗</a></div>
+        <div class="container"><a href="#supplier-order-facts">MOQ &amp; lead times</a><a href="#supplier-us-quote">US quotes</a><a href="#manufacturing-workshop">Workshop</a><a href="#supplier-comparison">Compare suppliers</a><a href="#supplier-faq">FAQ</a><a href="#factory-quote">Request a quote ↗</a></div>
     </nav>
 
     <section class="vpn-packaging-section vpn-supplier-essentials" id="supplier-order-facts" aria-labelledby="supplier-essentials-title">
         <div class="container">
-            <div class="vpn-packaging-section-head"><span class="vpn-packaging-eyebrow">Custom paper packaging from Vietnam</span><h2 id="supplier-essentials-title">What to know before you request a quote</h2><p>VPN supplies made-to-order packaging to brands, importers, distributors and agencies. Confirm the product fit, design and order scope together before approving production.</p></div>
+            <div class="vpn-packaging-section-head"><span class="vpn-packaging-eyebrow">Custom paper packaging from Vietnam</span><h2 id="supplier-essentials-title">What to know before you request a quote</h2><p>For bulk or repeat orders, send the packed product dimensions and weight, quantity by size or artwork, delivery destination and target date. If the order will ship in batches, include the proposed quantity for each batch.</p></div>
             <dl class="vpn-supplier-facts">
-                <div><dt>General minimum order</dt><dd><strong>1,000 units</strong><p>Send the quantity and packaging type for your project quotation.</p></dd></div>
-                <div><dt>Custom sample</dt><dd><strong>7–15 days</strong><p>Made to your design requirements; fee and timing depend on the order.</p></dd></div>
+                <div><dt>General minimum order</dt><dd><strong>1,000 units</strong><p>Share the box type and a quantity breakdown by size and artwork so we can confirm the minimum for your mix.</p></dd></div>
+                <div><dt>Custom sample</dt><dd><strong>7–15 days</strong><p>Check product fit, insert clearance, how the box opens or assembles, and how the printed finish looks. Sample fees and timing depend on the order.</p></dd></div>
                 <div><dt>Bulk production</dt><dd><strong>7–45 days</strong><p>After sample approval, depending on the order. Transit time is separate.</p></dd></div>
-                <div><dt>Design &amp; quality</dt><dd><strong>Support at each stage</strong><p>Design support is available. Quality is checked at each production stage.</p></dd></div>
+                <div><dt>Design &amp; quality</dt><dd><strong>Support at each stage</strong><p>Use the approved specification as the reference for production checks, including dimensions, print, closure and insert fit where applicable.</p></dd></div>
             </dl>
             <p class="vpn-supplier-refund"><strong>Sample-fee refund:</strong> orders <strong>over 5,000 pcs</strong> qualify for a refund of <strong>50% of the sample fee</strong>. Sample charges depend on the requested design.</p>
             <p class="vpn-supplier-order-note">Packing: cartons or shrink-wrapped bundles according to the order requirements. Share the destination and target date so production and freight can be discussed separately.</p>
         </div>
     </section>
 
-    <section class="vpn-packaging-section vpn-packaging-buyers">
-        <div class="container vpn-packaging-split">
-            <div>
-                <span class="vpn-packaging-eyebrow">Who We Support</span>
-                <h2>Custom Packaging Solutions for B2B Buyers</h2>
-                <p>VPN Paper Box works with brands and trade buyers that need reliable custom paper packaging, practical production advice, and export-ready packing from Vietnam.</p>
+    <section class="vpn-packaging-section" id="supplier-us-quote" aria-labelledby="supplier-us-quote-title">
+        <div class="container">
+            <div class="vpn-packaging-section-head">
+                <h2 id="supplier-us-quote-title">Request a Custom Packaging Quote for the US</h2>
+                <p>For delivery to the United States, include the receiving ZIP code and the date you need the packaging. We can review the packing plan and confirm the freight scope in the project quotation.</p>
             </div>
-            <div class="vpn-packaging-buyer-grid">
-                <?php foreach ($buyer_groups as $buyer_group) : ?>
-                    <span><?php echo esc_html($buyer_group); ?></span>
-                <?php endforeach; ?>
+            <div class="vpn-supplier-rfq-grid">
+                <article>
+                    <h3>What to send for each SKU</h3>
+                    <ul>
+                        <li>Product dimensions with units, filled weight and how it will be packed or displayed.</li>
+                        <li>Box style or reference photo, quantity by size and artwork, and any insert or finish requirements.</li>
+                        <li>Delivery ZIP code and target arrival date. Include any case, pallet or receiving limits.</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3>What to confirm in the quote</h3>
+                    <ul>
+                        <li>Minimum quantity for each version, and whether compatible sizes or designs can share tooling.</li>
+                        <li>Per-unit cost and any separate charges for tooling, the sample, outer packing and freight.</li>
+                        <li>Units per master carton, estimated carton size and weight, and the agreed delivery terms. Keep production and transit estimates separate.</li>
+                    </ul>
+                </article>
+            </div>
+            <div class="vpn-supplier-resources">
+                <a href="<?php echo esc_url($quote_url); ?>">Send your specifications for a quote <span aria-hidden="true">↗</span></a>
+                <a href="https://www.linkedin.com/posts/vpn-advertising-co_vpnpackaging-paperpackaging-custompackaging-activity-7509453892318019584-dYx0">See VPN’s pallet packing for a US-bound order <span aria-hidden="true">↗</span></a>
             </div>
         </div>
     </section>
 
-    <?php get_template_part('template-parts/home/packaging-category-groups'); ?>
+    <?php vpn_packaging_supplier_factory_gallery(); ?>
+
+    <section class="vpn-packaging-section vpn-packaging-muted" id="supplier-sample-approval" aria-labelledby="supplier-sample-title">
+        <div class="container vpn-supplier-sample">
+            <?php $finishing_photo = vpn_packaging_supplier_factory_image('finishing'); ?>
+            <?php if ($finishing_photo) : ?>
+                <figure>
+                    <?php echo $finishing_photo['html']; // Image markup provided by the factory asset catalog. ?>
+                    <figcaption>Gift boxes at the finishing workstations in the VPN workshop.</figcaption>
+                </figure>
+            <?php endif; ?>
+            <div>
+                <h2 id="supplier-sample-title">What to Approve Before Bulk Production</h2>
+                <ul>
+                    <li><strong>Fit and closure.</strong> Load your product into the sample. Check that it lifts out easily, the insert holds it in place and the lid or flaps close freely.</li>
+                    <li><strong>Print and finish.</strong> Check the artwork revision, color reference and finish on the chosen material. Inspect logo placement, printed folds and corners.</li>
+                    <li><strong>Packing.</strong> Confirm how the finished boxes will arrive, including whether they ship flat or assembled and how many will go in each outer carton.</li>
+                </ul>
+                <div class="vpn-supplier-resources">
+                    <a href="<?php echo esc_url(home_url('/paper-box-quality-control-checklist/')); ?>">Read the paper box QC checklist <span aria-hidden="true">↗</span></a>
+                    <a href="https://www.youtube.com/watch?v=nD0iRaJHgLQ">Watch the VPN factory tour <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <section class="vpn-packaging-section vpn-packaging-muted">
         <div class="container">
@@ -417,23 +480,6 @@ $faqs = vpn_packaging_supplier_faqs();
         </div>
     </section>
 
-    <section class="vpn-packaging-section vpn-packaging-muted">
-        <div class="container">
-            <div class="vpn-packaging-section-head">
-                <span class="vpn-packaging-eyebrow">Buyer Risk Reduction</span>
-                <h2>Common Problems We Help B2B Buyers Avoid</h2>
-            </div>
-            <div class="vpn-packaging-problem-grid">
-                <?php foreach ($problems as $problem) : ?>
-                    <article>
-                        <h3><?php echo esc_html($problem[0]); ?></h3>
-                        <p><?php echo esc_html($problem[1]); ?></p>
-                    </article>
-                <?php endforeach; ?>
-            </div>
-        </div>
-    </section>
-
     <section class="vpn-packaging-section" id="supplier-comparison" aria-labelledby="supplier-comparison-title">
         <div class="container">
             <div class="vpn-packaging-section-head">
@@ -441,7 +487,7 @@ $faqs = vpn_packaging_supplier_faqs();
                 <h2 id="supplier-comparison-title">What to compare when choosing packaging suppliers</h2>
                 <p>A manufacturer produces packaging; a supplier provides it and may manufacture, source or distribute it. VPN manufactures and supplies custom paper packaging in Vietnam. Compare the actual specification, approval process and included charges when assessing your options.</p>
             </div>
-            <div class="vpn-packaging-table-wrap">
+            <div class="vpn-packaging-table-wrap" tabindex="0" role="region" aria-label="Packaging supplier comparison table">
                 <table class="vpn-packaging-table">
                     <caption>Use the same product brief and quantity when comparing packaging quotations.</caption>
                     <thead>
@@ -467,9 +513,12 @@ $faqs = vpn_packaging_supplier_faqs();
     </section>
 
     <section class="vpn-packaging-section vpn-packaging-quote" id="factory-quote">
+        <div class="container vpn-supplier-quote-note">
+            <p>Use the project notes for quantities by SKU, the delivery ZIP code and the date you need the packaging. Add artwork or a reference when available.</p>
+        </div>
         <?php
         $box_category = isset($_GET['box_category']) && is_string($_GET['box_category']) ? sanitize_key(wp_unslash($_GET['box_category'])) : '';
-        $quote_profile = vpn_category_buying_profile($box_category);
+        $quote_profile = function_exists('vpn_category_buying_profile') ? vpn_category_buying_profile($box_category) : array();
         $quote_product = $quote_profile ? $quote_profile['heading'] : 'Custom paper packaging enquiry';
         get_template_part('template-parts/home/quote-form', null, array(
             'product_value' => $quote_product,
@@ -480,30 +529,10 @@ $faqs = vpn_packaging_supplier_faqs();
         ?>
     </section>
 
-    <section class="vpn-packaging-section">
-        <div class="container">
-            <div class="vpn-packaging-section-head">
-                <span class="vpn-packaging-eyebrow">Use Cases</span>
-                <h2>Find the packaging structure for your product</h2>
-                <p>These are starting directions for a custom design. Choose a structure to explore, then confirm dimensions, material, insert and finish for your order.</p>
-            </div>
-            <div class="vpn-packaging-project-grid">
-                <?php foreach ($projects as $project) : ?>
-                    <article>
-                        <h3><?php echo esc_html($project[0]); ?></h3>
-                        <p><?php echo esc_html($project[1]); ?></p>
-                        <a href="<?php echo esc_url(home_url($project[2])); ?>">Explore <?php echo esc_html(strtolower($project[0])); ?> ↗</a>
-                    </article>
-                <?php endforeach; ?>
-            </div>
-        </div>
-    </section>
-
     <section class="vpn-packaging-section vpn-packaging-muted" id="supplier-faq" aria-labelledby="supplier-faq-title">
         <div class="container">
             <div class="vpn-packaging-section-head">
-                <span class="vpn-packaging-eyebrow">FAQ</span>
-                <h2 id="supplier-faq-title">Custom packaging manufacturer &amp; supplier FAQ</h2>
+                <h2 id="supplier-faq-title">Custom Packaging FAQs</h2>
             </div>
             <div class="vpn-packaging-faq-grid">
                 <?php foreach ($faqs as $faq) : ?>
@@ -516,12 +545,10 @@ $faqs = vpn_packaging_supplier_faqs();
         </div>
     </section>
 
-    <?php vpn_packaging_supplier_factory_gallery(); ?>
-
     <section class="vpn-packaging-section vpn-supplier-business" id="supplier-business" aria-labelledby="supplier-business-title">
         <div class="container vpn-packaging-split">
-            <div><span class="vpn-packaging-eyebrow">Who you are contacting</span><h2 id="supplier-business-title">VPN Paper Box in Vietnam</h2><p>Custom paper packaging manufacturing and supply for B2B projects. Discuss your product, sample requirements and order with the VPN team.</p><p>Order information updated <time datetime="2026-10-15">15 October 2026</time>. Your final specification, fees, production schedule and freight scope are confirmed in the project quotation.</p><a href="<?php echo esc_url(home_url('/about/')); ?>">About VPN and our production capabilities ↗</a></div>
-            <div class="vpn-supplier-contact"><dl><div><dt>Company</dt><dd>VPN Paper Box · Công ty TNHH Quảng Cáo VPN</dd></div><div><dt>Manufacturing location</dt><dd>1032 An Phu Tay, Hamlet 4, Hung Long Commune, Binh Chanh District, Ho Chi Minh City, Vietnam</dd></div><div><dt>Email</dt><dd><a href="mailto:sales.vpn@hopgiayvpn.com">sales.vpn@hopgiayvpn.com</a></dd></div><div><dt>Phone</dt><dd><a href="tel:+84933102653">+84 933 102 653</a></dd></div></dl><a href="<?php echo esc_url($contact_url); ?>">Contact VPN for your packaging project ↗</a></div>
+            <div><h2 id="supplier-business-title">VPN Paper Box in Vietnam</h2><p>Speak with the VPN team about your product, sample requirements and order. Your final specification, fees, production schedule and freight scope are confirmed in the project quotation.</p><a href="<?php echo esc_url(home_url('/about/')); ?>">About VPN and our production capabilities ↗</a></div>
+            <div class="vpn-supplier-contact"><dl><div><dt>Company</dt><dd>VPN Paper Box · Công ty TNHH Quảng Cáo VPN</dd></div><div><dt>Business registration number</dt><dd><a href="https://www.yellowpages.com.vn/listings/1188005790/vpn-advertising-paper-packaging-vpn-advertising-company-limited.html">0316787217 <span aria-hidden="true">↗</span></a></dd></div><div><dt>Manufacturing location</dt><dd>1032 An Phu Tay, Hamlet 4, Hung Long Commune, Binh Chanh District, Ho Chi Minh City, Vietnam</dd></div><div><dt>Email</dt><dd><a href="mailto:sales.vpn@hopgiayvpn.com">sales.vpn@hopgiayvpn.com</a></dd></div><div><dt>Phone</dt><dd><a href="tel:+84933102653">+84 933 102 653</a></dd></div></dl><a href="<?php echo esc_url($contact_url); ?>">Contact VPN for your packaging project ↗</a></div>
         </div>
     </section>
 
@@ -537,4 +564,4 @@ $faqs = vpn_packaging_supplier_faqs();
 
 </main>
 
-<?php get_footer(); ?>
+<?php get_footer(null, array('archive_quote_url' => $quote_url)); ?>

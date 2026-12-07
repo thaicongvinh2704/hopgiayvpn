@@ -18,16 +18,16 @@ function vpn_packaging_supplier_comparison(): array {
 }
 function vpn_packaging_supplier_faqs(): array {
     return array(
-        array('Is VPN a packaging manufacturer or a supplier?', 'VPN manufactures and supplies custom paper packaging in Vietnam. The range includes rigid boxes, folding cartons, drawer boxes, corrugated mailers and paper bags, with size, inserts, printing and finishing developed for each order.'),
-        array('What should I compare when choosing packaging suppliers?', 'Compare product fit, structure, material, quotation scope, the sample approval process, production schedule, quality checks and packing. Use the same brief and quantity when comparing quotations so the specifications and included charges can be assessed together.'),
-        array('What is the minimum order quantity?', 'The general minimum order is 1,000 units. Share the packaging type, dimensions, quantity and delivery country so the project specification and quotation can be reviewed.'),
-        array('Can you make any box size or design?', 'VPN makes packaging to your requested design and specifications. Share the product dimensions, layout, reference style and preferred finish. The structure and product fit are confirmed during sampling; design support is available.'),
-        array('How much does a custom sample cost?', 'Custom samples are made to the requested design. The sample fee depends on the design requirements. Orders over 5,000 pcs qualify for a refund of 50% of the sample fee.'),
-        array('How long do samples and production take?', 'Sampling takes 7–15 days depending on the order. Production takes 7–45 days after sample approval, depending on the order. Transit time is separate; provide your receiving country and target date for the project schedule.'),
-        array('How do you check quality and pack the boxes?', 'Quality is checked at each production stage. Finished boxes are packed in cartons or shrink-wrapped bundles according to the order requirements. Confirm the product-specific checks and packing method with the approved specification.'),
-        array('Can you print our logo and brand colors?', 'Custom logo printing, CMYK artwork, Pantone color references and finishes such as foil, embossing, debossing, spot UV and lamination can be discussed. Confirm the selected materials, color reference and finish on the sample and artwork proof.'),
-        array('Do you supply international buyers?', 'VPN supports international B2B packaging enquiries from brands, importers, distributors and agencies. Production is based in Vietnam. Share the delivery country so packing, freight scope and the delivery schedule can be discussed for your order.'),
-        array('What if I do not know the box specifications yet?', 'Send your email, product type, approximate quantity, destination and a reference image or description. Add product dimensions when available. Sales can discuss structure, insert and design options before the final specification is approved.'),
+        array('What is the MOQ for custom packaging?', 'The general starting MOQ is 1,000 units. Confirm the minimum for your box structure, dimensions, print and finish. Share the quantities for each size and artwork version so we can review the order mix.'),
+        array('How much do custom boxes cost?', 'Price depends on the box size, board, structure, printing, finish, inserts and quantity. Send your specifications for a quote and ask for the unit price, tooling, sample, outer packing and freight as separate lines where applicable.'),
+        array('How long do samples and production take?', 'A custom sample takes 7–15 days depending on the design. Bulk production takes 7–45 days after sample approval, depending on the order. Confirm freight transit separately.'),
+        array('Can VPN quote delivery to the US?', 'Yes. Share the receiving ZIP code, target arrival date and any carton or pallet requirements. Confirm the packing method, freight scope and transit estimate in the quotation.'),
+        array('Can I approve a sample before ordering in bulk?', 'Yes. Use your actual product to review fit, closure and insert support. Check the artwork and finish on the specified material before approving the sample for production.'),
+        array('Can I split the order across SKUs or designs?', 'Send each size, artwork version and quantity on its own line. We can review which versions may share tooling and confirm minimums for the proposed order mix.'),
+        array('What if I have not chosen a box style yet?', 'Share the product dimensions, filled weight and how it will be sold, packed or shipped. A folding carton is a starting point for retail, a rigid box for gift presentation and a corrugated mailer for parcel shipping.'),
+        array('How much does a custom sample cost?', 'Sample fees depend on the design. Orders over 5,000 units qualify for a refund of 50% of the sample fee. Confirm the amount and schedule for your sample in the quote.'),
+        array('How does VPN check quality and pack the order?', 'Quality is checked at each production stage against the agreed specification. Agree the checks that apply to your pack, such as print, dimensions, closure or insert fit, and confirm the use of cartons or shrink-wrapped bundles.'),
+        array('Where does VPN manufacture custom packaging?', 'VPN Paper Box manufactures custom paper packaging in Ho Chi Minh City, Vietnam. Our workshop gallery shows the equipment and workstations used for cutting, printing and box finishing.'),
     );
 }
 function vpn_packaging_supplier_factory_image(string $key): array {
@@ -41,8 +41,17 @@ function vpn_packaging_supplier_factory_image(string $key): array {
     return $image;
 }
 function vpn_packaging_supplier_factory_gallery(): void {
-    $images=array();foreach(array('printing','cutting','die-cutting','laminating','finishing','storage') as $key){$image=vpn_packaging_supplier_factory_image($key);if($image){$images[]=$image;}}
-    $context=array('title'=>'Printing, Cutting and Box Finishing','description'=>'Explore the equipment, finishing workstations and carton storage used in our packaging workshop. Share your product dimensions, artwork and delivery destination so we can discuss the right construction and production steps for your order.');
+    $images = array();
+    foreach (array('workshop', 'entrance', 'printing', 'cutting', 'die-cutting', 'laminating', 'finishing', 'storage') as $key) {
+        $image = vpn_packaging_supplier_factory_image($key);
+        if ($image) {
+            $images[] = $image;
+        }
+    }
+    $context = array(
+        'title' => 'Inside the VPN Packaging Workshop in Ho Chi Minh City',
+        'description' => 'See the production floor, offset press, cutting and laminating equipment, finishing workstations and carton storage.',
+    );
     get_template_part('template-parts/packaging-supplier-factory',null,array('context'=>$context,'images'=>$images));
 }
 add_action('wp_enqueue_scripts', static function () {
@@ -61,9 +70,9 @@ add_filter('rank_math/json_ld', static function ($data) {
         if(in_array('WebPage',$types,true)){
             $data[$key]['about']=array('@id'=>home_url('/#organization'));
             $data[$key]['publisher']=array('@id'=>home_url('/#organization'));
-            $data[$key]['dateModified']='2026-10-15';
+            $data[$key]['dateModified']='2026-12-07';
         }
     }
-    $data['schema-vpnPackagingSupplier']=$organization;
+    $data['vpn-packaging-supplier']=$organization;
     return $data;
 },90);
