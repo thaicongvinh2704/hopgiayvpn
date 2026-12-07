@@ -7,32 +7,31 @@
 
             <!-- Eyebrow -->
             <span class="hero-eyebrow">
-                In-house Production
+                VPN Paper Box
             </span>
 
             <!-- Headline -->
             <h1 id="home-hero-title" data-home-hero-title>
-                VPN Paper Box Manufacturer <br>
-                <span class="highlight">Custom Paper Boxes Factory</span>
+                Paper Box Manufacturer <br>
+                <span class="highlight">in Vietnam</span>
             </h1>
 
             <!-- Subtext -->
             <p data-home-hero-value-proposition>
-                VPN Paper Box Manufacturer is a Vietnam-based custom paper box manufacturer specializing in rigid boxes, gift boxes, cosmetic packaging, and factory-direct packaging solutions for global brands and wholesalers.
+                VPN Paper Box is a custom paper box manufacturer in Vietnam. Our Ho Chi Minh City factory makes printed folding cartons for retail brands and corrugated pizza boxes for foodservice buyers, from the first sample through final packing.
             </p>
 
             <!-- Features -->
             <ul class="hero-features" data-home-proof-list>
-                <li>Free Design Support</li>
-                <li>Fast, Reliable Shipping</li>
-                <li>Production Capacity: Over 10 Million Products / Month</li>
-                <li>Built for Global B2B Paper Box Projects</li>
+                <li>Minimum order: <strong>1,000 pieces</strong></li>
+                <li>Sampling: <strong>7–15 days</strong></li>
+                <li>Production: <strong>7–45 days after sample approval</strong></li>
             </ul>
 
             <!-- CTA -->
             <div class="hero-buttons" data-home-hero-actions>
-                <a href="<?php echo esc_url(home_url('/contact/#quote')); ?>" class="btn-primary" data-primary-quote-action>Get Instant Quote</a>
-                <a href="<?php echo esc_url(home_url('/contact/#quote')); ?>" class="btn-outline" data-secondary-sample-action>Request Custom Sample</a>
+                <a href="#quote" class="btn-primary" data-primary-quote-action>Request a Factory Quote</a>
+                <a href="#home-sample-approval" class="btn-outline" data-secondary-sample-action>See the Sample Process</a>
             </div>
 
         </div>

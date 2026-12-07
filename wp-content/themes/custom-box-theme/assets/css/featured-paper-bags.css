@@ -163,6 +163,7 @@
     }
 
     .featured-paper-bags-dots {
+        flex-wrap: wrap;
         gap: 2px;
         margin-top: 14px;
     }

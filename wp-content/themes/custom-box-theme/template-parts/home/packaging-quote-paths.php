@@ -8,6 +8,7 @@ $packaging_paths = array(
     'Folding cartons'   => '/products/folding-carton-boxes/',
     'Handleless bags'   => '/product/custom-brown-kraft-grocery-bags/',
     'Bakery paper bags' => '/products/custom-bakery-bread-paper-bags/',
+    'Custom paper bag manufacturing' => '/custom-paper-bags-manufacturer/',
 );
 ?>
 

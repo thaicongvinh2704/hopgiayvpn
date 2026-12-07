@@ -232,7 +232,7 @@ $catalog_context = array(
         ),
         array(
             'title' => 'Food Packaging Boxes',
-            'description' => 'Food-grade paper packaging boxes for bakery, confectionery, beverage, and retail food products.',
+            'description' => 'Paper boxes for bakery, confectionery, beverage and retail food products. Share the food-contact conditions and destination market so we can review materials for your order.',
             'image' => vpn_catalog_category_image(array('bakery-food-packaging-boxes', 'custom-cake-packaging-boxes', 'pizza-packaging-boxes', 'custom-chocolate-gift-boxes'), $theme_uri . '/assets/images/Takeout-Boxes_1758880241.webp'),
             'alt' => 'food paper packaging boxes manufacturer',
             'url' => home_url('/products/food-paper-boxes/'),

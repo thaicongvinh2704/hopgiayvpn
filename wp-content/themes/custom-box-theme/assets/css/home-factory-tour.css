@@ -1,0 +1,337 @@
+.home-factory-tour a,
+.home-order-guide a,
+.home-supplier-comparison__criterion a {
+    color: #18537b;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.home-factory-tour {
+    background: #f3f7fa;
+    color: #183344;
+    padding: clamp(30px, 5vw, 64px) 0;
+}
+
+.home-factory-tour__intro {
+    margin-bottom: 24px;
+}
+
+.home-factory-tour h2 {
+    color: #183344;
+    font-size: clamp(1.5rem, 2.65vw, 2.25rem);
+    line-height: 1.16;
+    margin: 0 0 8px;
+}
+
+.home-factory-tour__intro p {
+    font-size: 1rem;
+    margin: 0;
+}
+
+.home-factory-tour__intro address {
+    font-style: normal;
+    margin: 8px 0 0;
+}
+
+.home-factory-tour__media {
+    display: grid;
+    gap: clamp(12px, 2vw, 20px);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.home-factory-tour figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.home-factory-tour__video .factory-video-frame {
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    min-height: 0;
+}
+
+.home-factory-tour__video .factory-video-frame::before {
+    content: none;
+}
+
+.home-factory-tour__video figcaption {
+    margin-top: 8px;
+}
+
+.home-factory-tour__photos {
+    display: grid;
+    gap: 12px;
+}
+
+.home-factory-tour__photos figure {
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.home-factory-tour__photos img {
+    aspect-ratio: 16 / 9;
+    display: block;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+}
+
+.home-factory-tour__photos figcaption {
+    background: #142d3e;
+    bottom: 0;
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 650;
+    left: 0;
+    line-height: 1.35;
+    padding: 5px 9px;
+    position: absolute;
+}
+
+.home-factory-tour__products {
+    margin-top: clamp(24px, 4vw, 48px);
+}
+
+.home-factory-tour__products > p {
+    margin: 0;
+}
+
+.home-factory-tour__products-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 16px;
+}
+
+.home-factory-tour__product {
+    align-items: start;
+    background: #fff;
+    border: 1px solid #d7e3e8;
+    border-radius: 12px;
+    display: grid;
+    column-gap: 16px;
+    row-gap: 12px;
+    grid-template-areas:
+        "photo intro"
+        "photo checks"
+        "photo link";
+    grid-template-columns: minmax(88px, 120px) minmax(0, 1fr);
+    padding: 16px;
+}
+
+.home-factory-tour__product figure {
+    grid-area: photo;
+}
+
+.home-factory-tour__product-intro {
+    grid-area: intro;
+}
+
+.home-factory-tour__product img {
+    border-radius: 8px;
+    display: block;
+    height: auto;
+    width: 100%;
+}
+
+.home-factory-tour__product figcaption {
+    color: #425766;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    margin-top: 5px;
+}
+
+.home-factory-tour__product h3 {
+    color: #183344;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.home-factory-tour__product p {
+    margin: 8px 0 0;
+}
+
+.home-factory-tour__product dl {
+    grid-area: checks;
+    margin: 0;
+}
+
+.home-factory-tour__product dt {
+    font-weight: 700;
+}
+
+.home-factory-tour__product dd {
+    margin: 2px 0 0;
+}
+
+.home-factory-tour__product dd + dt {
+    margin-top: 10px;
+}
+
+.home-factory-tour__product a {
+    font-weight: 650;
+    grid-area: link;
+    justify-self: start;
+}
+
+.home-page .home-supplier-comparison {
+    background: #fff;
+    color: #183344;
+    padding: clamp(32px, 5vw, 64px) 0;
+}
+
+.home-supplier-comparison__intro {
+    max-width: 68ch;
+}
+
+.home-supplier-comparison__intro h2 {
+    color: #183344;
+    font-size: clamp(1.5rem, 2.65vw, 2.25rem);
+    line-height: 1.16;
+    margin: 0 0 8px;
+}
+
+.home-supplier-comparison__intro p {
+    margin: 0;
+}
+
+.home-supplier-comparison__grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 24px 0;
+}
+
+.home-supplier-comparison__criterion {
+    background: #f3f7fa;
+    border: 1px solid #d7e3e8;
+    border-radius: 12px;
+    padding: clamp(14px, 2.5vw, 24px);
+}
+
+.home-supplier-comparison__criterion h3 {
+    color: #183344;
+    font-size: 1.2rem;
+    line-height: 1.25;
+    margin: 0 0 8px;
+}
+
+.home-supplier-comparison__criterion p {
+    margin: 0;
+}
+
+.home-supplier-comparison__criterion > a {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.home-supplier-comparison__criterion ul {
+    display: grid;
+    gap: 4px;
+    list-style: disc;
+    margin: 10px 0 0;
+    padding-left: 20px;
+}
+
+.home-order-guide {
+    background: #f3f7fa;
+    border-top: 1px solid #d7e3e8;
+    color: #183344;
+    padding: clamp(30px, 5vw, 58px) 0;
+}
+
+.home-order-guide h2 {
+    color: #183344;
+    font-size: clamp(1.5rem, 2.65vw, 2.25rem);
+    line-height: 1.16;
+    margin: 0 0 8px;
+}
+
+.home-order-guide__steps {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    list-style: decimal;
+    margin: 24px 0;
+    padding-left: 24px;
+}
+
+.home-order-guide__steps li::marker {
+    color: #18537b;
+    font-weight: 700;
+}
+
+.home-order-guide h3 {
+    color: #183344;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    margin: 0 0 6px;
+}
+
+.home-order-guide p {
+    margin: 0;
+}
+
+.home-order-guide__steps li[id] {
+    scroll-margin-top: 100px;
+}
+
+.home-order-guide__steps a {
+    display: inline-block;
+    margin-top: 8px;
+}
+
+.home-order-guide__example {
+    background: #fff;
+    border: 1px solid #d7e3e8;
+    border-radius: 12px;
+    padding: 16px clamp(16px, 3vw, 24px);
+}
+
+@media (max-width: 767px) {
+    .home-factory-tour__media,
+    .home-factory-tour__products-grid,
+    .home-order-guide__steps,
+    .home-supplier-comparison__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-factory-tour__product {
+        grid-template-areas:
+            "photo intro"
+            "checks checks"
+            "link link";
+    }
+
+    .home-factory-tour__photos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-factory-tour__photos figure {
+        background: #142d3e;
+    }
+
+    .home-factory-tour__photos figcaption {
+        position: static;
+    }
+
+    .home-factory-tour__video .factory-video-play {
+        height: 48px;
+        width: 48px;
+    }
+
+    .home-factory-tour__video .factory-video-launch-label {
+        bottom: 12px;
+        padding: 4px 10px;
+    }
+}
+
+@media (max-width: 420px) {
+    .home-factory-tour__product {
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px;
+    }
+}

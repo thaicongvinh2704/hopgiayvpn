@@ -387,7 +387,7 @@ function custom_box_get_home_seo_title() {
 }
 
 function custom_box_get_home_seo_description() {
-    return 'Paper box manufacturer in Vietnam for custom rigid boxes, folding cartons and paper bags. Design support, approved samples and bulk orders. Request a quote.';
+    return 'Custom paper box manufacturer in Vietnam for bulk folding cartons and printed pizza boxes. MOQ 1,000 pieces. Request a sample or a factory quote.';
 }
 
 function custom_box_get_products_hub_title() {
@@ -882,12 +882,13 @@ function custom_box_rank_math_json_ld($data) {
         return $data;
     }
 
+    $is_front_page = is_front_page();
     $remove_article_schema = custom_box_is_low_value_page();
     $is_packaging_money_page = custom_box_is_packaging_money_page();
     $is_paper_box_manufacturer_page = custom_box_is_paper_box_manufacturer_page();
     $is_paper_bag_landing = function_exists('custom_box_is_custom_paper_bags_manufacturer_landing') && custom_box_is_custom_paper_bags_manufacturer_landing();
     $is_product_page = function_exists('is_product') && is_product();
-    $is_non_article_page = (is_page() || is_front_page() || is_home() || (function_exists('is_product_taxonomy') && is_product_taxonomy())) && !is_singular('post') && !$is_product_page;
+    $is_non_article_page = (is_page() || $is_front_page || is_home() || (function_exists('is_product_taxonomy') && is_product_taxonomy())) && !is_singular('post') && !$is_product_page;
     $product = $is_product_page && function_exists('wc_get_product') ? wc_get_product(get_queried_object_id()) : null;
     $has_product_schema = false;
     $paper_bag_organization_key = null;
@@ -930,7 +931,7 @@ function custom_box_rank_math_json_ld($data) {
             $data[$key]['inLanguage'] = 'en-US';
         }
 
-        if (is_front_page() && in_array('CollectionPage', $types, true)) {
+        if ($is_front_page && in_array('CollectionPage', $types, true)) {
             $data[$key]['@type'] = count($types) > 1
                 ? array_values(array_unique(array_merge(array_diff($types, array('CollectionPage')), array('WebPage'))))
                 : 'WebPage';
@@ -988,7 +989,18 @@ function custom_box_rank_math_json_ld($data) {
         );
     }
 
-    if (!$is_paper_bag_landing) {
+    if ($is_front_page) {
+        $publisher = isset($data['publisher']) && is_array($data['publisher']) ? $data['publisher'] : array();
+        $data['publisher'] = custom_box_get_home_business_schema($publisher);
+        $organization = array('@id' => $data['publisher']['@id']);
+
+        if (isset($data['WebSite']) && is_array($data['WebSite'])) {
+            $data['WebSite']['publisher'] = $organization;
+        }
+        if (isset($data['WebPage']) && is_array($data['WebPage'])) {
+            $data['WebPage']['about'] = $organization;
+        }
+    } elseif (!$is_paper_bag_landing) {
         $data['schema-customBoxOrganization'] = custom_box_get_business_schema();
     } elseif (null === $paper_bag_organization_key) {
         $data['schema-customBoxOrganization'] = $paper_bag_business_schema;
@@ -1002,3 +1014,29 @@ function custom_box_rank_math_json_ld($data) {
     return $data;
 }
 add_filter('rank_math/json_ld', 'custom_box_rank_math_json_ld', 20);
+
+function custom_box_get_home_business_schema($publisher = array()) {
+    $business = array_replace($publisher, custom_box_get_business_schema());
+    $business['description'] = 'VPN Paper Box manufactures custom printed folding cartons, corrugated pizza boxes, rigid boxes and paper bags in Ho Chi Minh City, Vietnam, for brands, importers and distributors.';
+    $aliases = array_merge(
+        (array) ($publisher['alternateName'] ?? array()),
+        array($publisher['name'] ?? get_bloginfo('name'))
+    );
+    $aliases = array_values(array_diff(array_unique(array_filter($aliases)), array($business['name'])));
+
+    if ($aliases) {
+        $business['alternateName'] = $aliases;
+    }
+
+    return $business;
+}
+
+function custom_box_output_home_business_schema() {
+    if (!is_front_page() || function_exists('rank_math')) {
+        return;
+    }
+
+    $schema = array_merge(array('@context' => 'https://schema.org'), custom_box_get_home_business_schema());
+    echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . '</script>' . "\n";
+}
+add_action('wp_head', 'custom_box_output_home_business_schema', 99);

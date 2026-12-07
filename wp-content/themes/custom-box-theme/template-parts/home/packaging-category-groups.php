@@ -33,6 +33,13 @@ $priority_category_slugs = array(
     'christmas-packaging',
 );
 
+if (is_front_page()) {
+    $priority_category_slugs = array_unique(array_merge(
+        array('folding-carton-boxes', 'pizza-boxes'),
+        $priority_category_slugs
+    ));
+}
+
 $category_items_by_slug = array();
 $category_item_order = array();
 

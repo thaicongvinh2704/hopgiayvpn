@@ -23,6 +23,14 @@ if ($quote_is_nesting_set) {
     $quote_quantity_example = 'For example: 1,000 sets';
     $quote_size_help = 'Enter the largest finished box size below if known. List all five sizes in the additional message or attach a drawing.';
 }
+$quote_product_example = $quote_is_paper_bag ? 'For example: kraft retail bag with twisted paper handles' : 'For example: rigid gift box';
+$quote_message_hint = $quote_is_paper_bag
+    ? 'Product use, paper, handles, artwork, printing, packing, delivery destination or other requirements'
+    : 'Product use, delivery destination, timeline, references or other requirements';
+if (is_front_page() && 'quote' === $quote_section_id && !$quote_is_paper_bag) {
+    $quote_product_example = 'Retail folding carton or 12-inch pizza box';
+    $quote_message_hint = 'Quantity by size and artwork, product use, delivery city and deadline. For sampling, note whether you need to check fit, print or both.';
+}
 $quote_status = isset($_GET['quote_status']) ? sanitize_text_field(wp_unslash($_GET['quote_status'])) : '';
 $quote_messages = array(
     'success'      => 'Thank you. Your quote request has been sent successfully.',
@@ -209,7 +217,7 @@ $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[
                             type="text"
                             name="product_name"
                             value="<?php echo esc_attr($quote_product_value); ?>"
-                            placeholder="<?php echo esc_attr($quote_is_paper_bag ? 'For example: kraft retail bag with twisted paper handles' : 'For example: rigid gift box'); ?>"
+                            placeholder="<?php echo esc_attr($quote_product_example); ?>"
                             autocomplete="off"
                             required
                         >
@@ -326,7 +334,7 @@ $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[
                     </div>
                     <div class="quote-field">
                         <label for="<?php echo esc_attr($quote_id_prefix); ?>-message"><?php echo $quote_is_paper_bag ? 'Project notes' : 'Additional message'; ?> <span class="optional-label">(optional)</span></label>
-                        <textarea id="<?php echo esc_attr($quote_id_prefix); ?>-message" name="message" rows="5" placeholder="<?php echo esc_attr($quote_is_paper_bag ? 'Product use, paper, handles, artwork, printing, packing, delivery destination or other requirements' : 'Product use, delivery destination, timeline, references or other requirements'); ?>"></textarea>
+                        <textarea id="<?php echo esc_attr($quote_id_prefix); ?>-message" name="message" rows="5" placeholder="<?php echo esc_attr($quote_message_hint); ?>"></textarea>
                     </div>
                 </fieldset>
 

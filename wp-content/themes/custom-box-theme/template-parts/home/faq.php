@@ -16,13 +16,23 @@
 
         <!-- RIGHT FAQ -->
         <div class="faq-right">
-            <h2 id="home-faq-title">Frequently Asked Questions</h2>
+            <h2 id="home-faq-title"><?php echo esc_html(is_front_page() ? 'Questions About Ordering Custom Paper Boxes' : 'Frequently Asked Questions'); ?></h2>
 
             <div class="faq-scroll" data-faq-list>
 
                 <!-- ITEM -->
                 <?php 
-                $faqs = [
+                $faqs = is_front_page() ? [
+                    ["01","What is the MOQ for bulk custom paper boxes?","Our general minimum order quantity is 1,000 pieces. The final minimum depends on the size, artwork and specification. Send the quantity per size and artwork so we can confirm your order minimum in writing."],
+                    ["02","How long do sampling and bulk production take?","Sampling takes 7–15 days; production takes 7–45 days after sample approval. Timing depends on the design and order. Shipping time is separate and varies by transport method and destination. Tell us when the packaging needs to arrive so we can review the schedule."],
+                    ["03","What changes the price of a bulk custom paper box order?","Size, board grade, print colors, finish and quantity per design affect the price of a box. Ask for unit pricing and confirm sample, tooling, packing and freight charges separately so you can compare quotes for the same specification."],
+                    ["04","Can I specify pizza boxes for direct food contact?","We review suitability for your specific board, inks, adhesive and any liner. Tell us which surfaces touch food, the temperature at packing, the contact time and the destination market. Confirm which material documents are available before you approve the sample."],
+                    ["05","Can I ask for a quote without a finished dieline?","Yes. Send the product dimensions, a reference photo or sketch, estimated order quantity and destination. We can discuss the box structure and sample before you finalize the artwork."],
+                    ["06","How can I keep repeat orders consistent?","Keep the approved physical sample, dieline and artwork version with your order record. For a reorder, check that the board, finish and labeling match the approved specification. Confirm any changes with us before the next run."],
+                    ["07","Can you make printed paper boxes for international orders?","Yes. Share the destination country and postcode, delivery target and needed packing or labeling details. Ask the factory to specify where any quoted freight service ends and which shipping costs it includes."],
+                    ["08","Can you quote folding cartons in multiple sizes or artworks?","Yes. Send the quantity and inside dimensions for each size, your artwork, and how you fill the cartons. Mention whether they will be filled by hand or on a packing line, and confirm the board, closure and assembled fit on your sample."],
+                    ["09","Can I approve a physical sample before bulk production?","Yes. Use the sample to check structure, product fit, artwork and finish before approving the final specification. Ask us to confirm the sample fee and scope in your quote."]
+                ] : [
                     ["01","What is the MOQ for bulk custom paper boxes?","Our general minimum order quantity is 1,000 pieces. For bulk custom paper boxes and wholesale orders, share the quantity for each size and design, the product to be packed and the delivery destination. We review these details with the materials, printing and packing requirements before preparing your quote."],
                     ["02","How long do sampling and bulk production take?","Sampling takes 7–15 days, depending on the order. Production takes 7–45 days after sample approval, depending on the order. Shipping time is separate and depends on the agreed transport method and destination. Include your target receiving date so we can review the schedule with your packaging requirements."],
                     ["03","What materials and finishing options do you support?","Material options include corrugated (single/double-wall), kraft, SBS folding cartons, rigid set-up boxes, and coated stocks for luxury feel. Finishes: matt/gloss lamination, aqueous, soft-touch, UV spot, foil stamping, emboss/deboss, window patches, and specialty varnishes. Protective inserts: die-cut chipboard, foam, or corrugated partitions. We recommend the smallest environmental footprint that still meets protection and branding needs."],

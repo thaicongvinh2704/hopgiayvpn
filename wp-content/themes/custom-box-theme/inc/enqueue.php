@@ -117,6 +117,13 @@ function custom_box_enqueue_assets() {
     }
 
     if (is_front_page()) {
+        $factory_tour_css = '/assets/css/home-factory-tour.css';
+        wp_enqueue_style(
+            'home-factory-tour',
+            get_template_directory_uri() . $factory_tour_css,
+            array('responsive-style'),
+            filemtime(get_template_directory() . $factory_tour_css)
+        );
         wp_enqueue_style(
             'home-hero-slideshow',
             get_template_directory_uri() . '/assets/css/home-hero-slideshow.css',
