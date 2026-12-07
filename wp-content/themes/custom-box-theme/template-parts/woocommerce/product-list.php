@@ -7,6 +7,10 @@ defined('ABSPATH') || exit;
 
 $current_term = isset($args['current_term']) ? $args['current_term'] : null;
 $folding_listing = !empty($args['archive_is_folding']);
+$perfume_listing = !empty($args['archive_is_perfume']);
+$perfume_card_details = $perfume_listing ? require get_template_directory() . '/inc/perfume-catalog-details.php' : array();
+$rigid_listing = !empty($args['archive_is_rigid']);
+$rigid_examples = $rigid_listing ? custom_box_rigid_box_manufacturer_vietnam_category_data()['catalog_examples'] : array();
 $sidebar_categories = isset($args['sidebar_categories']) && is_array($args['sidebar_categories']) ? $args['sidebar_categories'] : array();
 $landing_root_link = isset($args['landing_root_link']) ? $args['landing_root_link'] : (function_exists('custom_box_get_products_url') ? custom_box_get_products_url() : home_url('/products/'));
 $product_fallback_image_url = get_template_directory_uri() . '/assets/images/Cardboard-Packaging.webp';
@@ -89,10 +93,20 @@ $product_query = new WP_Query($product_query_args);
 update_post_thumbnail_cache($product_query);
 ?>
 
-<section class="product-category-landing-section product-listing-category-section" <?php if ($folding_listing) { echo 'id="folding-carton-products" aria-labelledby="folding-carton-products-title"'; } elseif ($drawer_listing) { echo 'id="drawer-all-products"'; } ?>>
+<section class="product-category-landing-section product-listing-category-section" <?php if ($folding_listing) { echo 'id="folding-carton-products" aria-labelledby="folding-carton-products-title"'; } elseif ($perfume_listing) { echo 'id="perfume-box-products" aria-labelledby="perfume-box-products-title"'; } elseif ($rigid_listing) { echo 'id="rigid-box-products" aria-labelledby="rigid-box-products-title"'; } elseif ($drawer_listing) { echo 'id="drawer-all-products"'; } ?>>
     <?php if ($folding_listing) : ?>
         <header class="container vpn-folding-catalog-heading">
             <h2 id="folding-carton-products-title">Folding Carton Designs</h2>
+        </header>
+    <?php elseif ($perfume_listing) : ?>
+        <header class="container vpn-perfume-catalog-heading">
+            <h2 id="perfume-box-products-title">Perfume Box Designs</h2>
+            <?php if (1 === $paged) { get_template_part('template-parts/woocommerce/perfume-catalog-navigation', null, array('current_term' => $current_term)); } ?>
+        </header>
+    <?php elseif ($rigid_listing) : ?>
+        <header class="container vpn-rigid-catalog-heading">
+            <h2 id="rigid-box-products-title">Rigid Box Designs</h2>
+            <?php if (1 === $paged) { get_template_part('template-parts/woocommerce/rigid-catalog-navigation', null, array('current_term' => $current_term, 'examples' => $rigid_examples)); } ?>
         </header>
     <?php endif; ?>
     <?php if ($drawer_listing) : ?>
@@ -118,7 +132,7 @@ update_post_thumbnail_cache($product_query);
                     <?php endif; ?>
                 </div>
                 <div class="product-archive-ordering">
-                    <form class="woocommerce-ordering" method="get">
+                    <form class="woocommerce-ordering" method="get"<?php if ($rigid_listing) : ?> action="<?php echo esc_url(custom_box_rigid_box_manufacturer_vietnam_category_url()); ?>"<?php endif; ?>>
                         <label class="screen-reader-text" for="product-archive-orderby">
                             <?php esc_html_e('Sort products', 'custom-box-theme'); ?>
                         </label>
@@ -162,6 +176,9 @@ update_post_thumbnail_cache($product_query);
                         }
 
                         $product_title_id = 'product-card-title-' . get_the_ID();
+                        $card_detail = $rigid_listing
+                            ? custom_box_rigid_catalog_card_detail($product, $rigid_examples)
+                            : ($perfume_listing ? ($perfume_card_details[$product->get_slug()] ?? '') : '');
                         ?>
 
                         <article <?php wc_product_class('custom-product-card', $product); ?> data-product-card>
@@ -169,6 +186,7 @@ update_post_thumbnail_cache($product_query);
                                 class="custom-product-card-link"
                                 href="<?php echo esc_url($product_link); ?>"
                                 aria-labelledby="<?php echo esc_attr($product_title_id); ?>"
+                                <?php if ($card_detail) : ?>aria-describedby="<?php echo esc_attr($product_title_id . '-detail'); ?>"<?php endif; ?>
                             >
                                 <span class="custom-product-image">
                                     <?php $drawer_image = $drawer_listing ? vpn_drawer_card_image(get_the_ID()) : ''; ?>
@@ -203,15 +221,24 @@ update_post_thumbnail_cache($product_query);
                                     ?>
                                     <?php endif; ?>
                                 </span>
-                                <span class="custom-product-body">
-                                    <h2 id="<?php echo esc_attr($product_title_id); ?>" class="custom-product-title"><?php
-                                        if ($pizza_listing && 'custom-fold-flat-pizza-delivery-box-full-color-print' === get_post_field('post_name', get_the_ID())) {
-                                            echo esc_html('Custom Printed Pizza Box');
-                                        } else { the_title(); }
-                                    ?></h2>
-                                    <?php $drawer_product = $drawer_listing ? vpn_drawer_product_profile(get_the_ID()) : array(); ?>
-                                    <?php if ($drawer_product) : ?><span class="custom-product-detail"><?php echo esc_html($drawer_product['audience']); ?></span><?php endif; ?>
-                                </span>
+                                <?php if ($perfume_listing || $rigid_listing) : ?>
+                                    <div class="custom-product-body">
+                                        <h3 id="<?php echo esc_attr($product_title_id); ?>" class="custom-product-title"><?php the_title(); ?></h3>
+                                        <?php if ($card_detail) : ?>
+                                            <span id="<?php echo esc_attr($product_title_id . '-detail'); ?>" class="custom-product-detail"><?php echo esc_html($card_detail); ?></span>
+                                        <?php endif; ?>
+                                    </div>
+                                <?php else : ?>
+                                    <span class="custom-product-body">
+                                        <h2 id="<?php echo esc_attr($product_title_id); ?>" class="custom-product-title"><?php
+                                            if ($pizza_listing && 'custom-fold-flat-pizza-delivery-box-full-color-print' === get_post_field('post_name', get_the_ID())) {
+                                                echo esc_html('Custom Printed Pizza Box');
+                                            } else { the_title(); }
+                                        ?></h2>
+                                        <?php $drawer_product = $drawer_listing ? vpn_drawer_product_profile(get_the_ID()) : array(); ?>
+                                        <?php if ($drawer_product) : ?><span class="custom-product-detail"><?php echo esc_html($drawer_product['audience']); ?></span><?php endif; ?>
+                                    </span>
+                                <?php endif; ?>
                             </a>
                             <?php if ($pizza_listing) : ?>
                                 <div class="vpc-card-actions"><a class="vpc-button" href="<?php echo esc_url(home_url('/custom-pizza-boxes-manufacturer/#vpb-quote')); ?>">Request a quote →</a><a class="vpc-secondary" href="<?php echo esc_url($product_link); ?>">View details →</a></div>

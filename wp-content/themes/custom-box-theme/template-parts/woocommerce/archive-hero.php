@@ -15,6 +15,7 @@ $archive_hero_proof_points = !empty($args['archive_hero_proof_points']) && is_ar
 $archive_hero_alt = !empty($args['archive_hero_alt']) ? $args['archive_hero_alt'] : '';
 $archive_workshop_url = $args['archive_workshop_url'] ?? '';
 $archive_is_folding = !empty($args['archive_is_folding']);
+$archive_is_rigid = !empty($args['archive_is_rigid']);
 $workshop_preview = $archive_is_folding && $archive_workshop_url ? custom_box_factory_gallery_image('printing') : array();
 $products_url = function_exists('custom_box_get_products_url') ? custom_box_get_products_url() : home_url('/products/');
 $is_products_hub = function_exists('is_shop') && is_shop();
@@ -150,6 +151,10 @@ $hero_image_dimensions = $hero_image_id ? array() : $get_local_image_dimensions(
                     <a class="btn-primary" href="<?php echo esc_url(!empty($archive_primary_cta['url']) ? $archive_primary_cta['url'] : ($is_products_hub ? '#category-hub' : home_url('/contact/#quote'))); ?>"><?php echo esc_html(!empty($archive_primary_cta['label']) ? $archive_primary_cta['label'] : ($is_products_hub ? __('Explore Categories', 'custom-box-theme') : __('Get Your Box', 'custom-box-theme'))); ?></a>
                     <a class="btn-outline" href="<?php echo esc_url(!empty($archive_secondary_cta['url']) ? $archive_secondary_cta['url'] : home_url('/contact/#quote')); ?>"><?php echo esc_html(!empty($archive_secondary_cta['label']) ? $archive_secondary_cta['label'] : ($is_products_hub ? __('Request Free Quote', 'custom-box-theme') : __('Request Free Sample', 'custom-box-theme'))); ?></a>
                 </div>
+                <?php if ($archive_is_rigid && 1 === max(1, (int) get_query_var('paged'), (int) get_query_var('page'))) : ?>
+                    <?php $rigid_order = custom_box_rigid_box_manufacturer_vietnam_category_data(); ?>
+                    <p class="vpn-rigid-hero-order">Reference MOQ <strong><?php echo esc_html($rigid_order['reference_moq']); ?></strong> for the featured styles. <a href="#rigid-box-quote">See ordering terms</a>.</p>
+                <?php endif; ?>
                 <?php if ($archive_hero_proof_points) : ?>
                     <ul class="product-category-hero-proof" aria-label="Category sourcing highlights">
                         <?php foreach ($archive_hero_proof_points as $proof_point) : ?>
@@ -162,7 +167,7 @@ $hero_image_dimensions = $hero_image_id ? array() : $get_local_image_dimensions(
                         <img src="<?php echo esc_url($workshop_preview['url']); ?>" alt="" width="54" height="36" loading="eager" decoding="async">
                         <span><strong>See our workshop <span aria-hidden="true">&darr;</span></strong><small>Printing, laminating and die-cutting</small></span>
                     </a>
-                <?php elseif ($archive_workshop_url) : ?>
+                <?php elseif ($archive_workshop_url && !$archive_is_rigid) : ?>
                     <p><a href="<?php echo esc_url($archive_workshop_url); ?>">See our paper-packaging workshop <span aria-hidden="true">&darr;</span></a></p>
                 <?php endif; ?>
             </div>

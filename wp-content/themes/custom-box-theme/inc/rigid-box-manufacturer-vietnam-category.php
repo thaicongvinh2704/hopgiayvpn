@@ -10,12 +10,15 @@ function custom_box_rigid_box_manufacturer_vietnam_category_data(): array {
         'slug'             => 'rigid-boxes',
         'term_name'        => 'Rigid Boxes',
         'archive_title'    => 'Custom Rigid Boxes from Vietnam',
-        'seo_title'        => 'Custom Rigid Box Manufacturer in Vietnam | VPN',
-        'seo_description'  => 'Source custom rigid boxes from VPN in Vietnam. Compare lid-and-base, magnetic and drawer formats, then approve wrapping, inserts and packing.',
+        'seo_title'        => 'Rigid Box Manufacturer in Vietnam | VPN Packaging',
+        'seo_description'  => 'VPN makes custom rigid boxes in Ho Chi Minh City, Vietnam. Compare lift-off, magnetic and drawer boxes, then plan inserts, samples and export packing.',
         'focus_keyword'    => 'rigid box manufacturer in vietnam',
         'hero_eyebrow'     => 'Made in Vietnam · Custom wrapped packaging',
-        'hero_description' => 'VPN manufactures rigid boxes in Ho Chi Minh City, Vietnam for cosmetics, jewelry and premium gift sets. Compare lift-off lids, hinged magnetic closures and sliding trays. Check the wrapped corners and insert fit together on a packed sample.',
-        'hero_proof_points' => array('MOQ confirmed by structure', 'Custom wrap, finish and insert', 'Packed sample before bulk production'),
+        'hero_description' => 'VPN makes custom rigid boxes in Ho Chi Minh City, Vietnam for retail brands, gift sets and importers. Choose a lift-off lid, magnetic closure or sliding tray.',
+        'hero_proof_points' => array('Fitted inserts', 'Custom paper wraps and finishes', 'Sample approval before production'),
+        'reference_moq'    => '1,000 boxes',
+        'sample_days'      => '7–15 days',
+        'production_days'  => '7–45 days',
         'hero_alt'         => 'Custom navy rigid gift box manufactured in Vietnam with silver logo',
         'hero_image'       => array(
             'base'     => 'custom-rigid-gift-box-1',
@@ -29,37 +32,100 @@ function custom_box_rigid_box_manufacturer_vietnam_category_data(): array {
             'url'   => home_url('/custom-packaging-boxes-manufacturer/#factory-quote'),
         ),
         'secondary_cta'    => array(
-            'label' => 'Compare Rigid Box Styles',
-            'url'   => (is_paged() ? custom_box_rigid_box_manufacturer_vietnam_category_url() : '') . '#rigid-box-manufacturer-vietnam-guide',
+            'label' => 'Browse Rigid Box Designs',
+            'url'   => '#rigid-box-products',
+        ),
+        'catalog_examples' => array(
+            'custom-emerald-lid-base-rigid-gift-box' => array(
+                'label'      => 'Lift-off lid',
+                'detail'     => 'Two pieces · Shaped insert',
+                'structure'  => 'Two-piece lid and base',
+                'category'   => 'lid-and-base-boxes',
+                'use'        => 'Choose a separate lid when you want the whole set visible once it lifts off. The emerald design has a fitted, velvet-lined compartment tray.',
+                'sample'     => 'Lift the lid from both sides and check that the gap around the box is even and the products stay seated.',
+                'example'    => 'View the emerald two-piece box',
+            ),
+            'custom-white-magnetic-gift-box-black-foam-insert' => array(
+                'label'      => 'Magnetic closure',
+                'detail'     => 'Hinged lid · Fitted foam',
+                'structure'  => 'Magnetic closure',
+                'category'   => 'magnetic-closure-boxes',
+                'use'        => 'Choose a hinged lid to present a gift set in one view. The white design uses a fitted black foam insert.',
+                'sample'     => 'Close the box with the tallest item in place. Check hinge movement, front-edge alignment and magnet engagement.',
+                'example'    => 'View the white magnetic box',
+            ),
+            'custom-orange-drawer-gift-box-navy-tray-ribbon-pull' => array(
+                'label'      => 'Sliding drawer',
+                'detail'     => 'Sleeve and tray · Ribbon pull',
+                'structure'  => 'Rigid drawer box',
+                'category'   => 'drawer-boxes',
+                'use'        => 'Choose a sliding tray for accessories or small gift sets. The orange sleeve houses a navy tray with a ribbon pull.',
+                'sample'     => 'Slide the loaded tray open, check its resistance and remove each item without tipping the tray.',
+                'example'    => 'View the orange drawer box',
+            ),
         ),
         'faqs'             => array(
             array(
-                'question' => 'What is a custom rigid box?',
-                'answer'   => 'A custom rigid box, also called a setup box, uses a thick non-folding paperboard core wrapped with printed or specialty paper. Its dimensions, opening style, wrap, insert and finishes are engineered around the product and intended presentation.',
+                'question' => 'Can I start a rigid box project without a dieline?',
+                'answer'   => 'Yes. Send a dimensioned drawing or a physical product sample, the packed weight and preferred opening. VPN can develop a production layout for sample approval.',
             ),
             array(
-                'question' => 'Does VPN operate as a rigid box manufacturer in Vietnam?',
-                'answer'   => 'Yes. VPN Paper Box is based in Ho Chi Minh City, Vietnam and develops made-to-order rigid boxes for B2B brands, importers and export buyers. Each quotation is prepared from the product, structure, quantity, artwork, destination and approval requirements.',
+                'question' => 'Can one rigid box hold different product sets?',
+                'answer'   => 'Share the dimensions, weight and arrangement of every set. We can review a shared outer box with different inserts if each packed configuration has enough clearance and holds its contents securely.',
             ),
             array(
-                'question' => 'Which rigid box styles can be customized?',
-                'answer'   => 'Common project directions include two-piece lid-and-base boxes, magnetic book-style boxes, drawer boxes with sleeves and presentation boxes with product-specific inserts. Final feasibility depends on size, product weight, opening action, packing method and production quantity.',
-            ),
-            array(
-                'question' => 'How should greyboard and wrapping paper be specified?',
-                'answer'   => 'Specify the board by controlled thickness, stiffness, flatness, moisture behavior and finished-box performance rather than by a generic name alone. Wrapping paper should be approved for print appearance, fold and corner behavior, scuff resistance, adhesive compatibility and the required finish.',
-            ),
-            array(
-                'question' => 'What are the MOQ and lead time for custom rigid boxes from Vietnam?',
-                'answer'   => 'MOQ and lead time are project-specific. Box size, structure, board and paper availability, number of artworks, inserts, tooling, finishes, hand assembly, sample approvals and export packing all affect the production plan. Request a written quotation after the specification is defined.',
-            ),
-            array(
-                'question' => 'How should buyers approve rigid boxes before mass production?',
-                'answer'   => 'Approve the dieline or construction drawing, a packed structural sample, material references, artwork, color target, finishes, insert fit, opening action and master-carton plan. Any transport test or certification requirement should be agreed before the bulk schedule begins.',
+                'question' => 'Can a rigid gift box be used as the shipping carton?',
+                'answer'   => 'For parcel or export orders, review the presentation box, protective packing and outer shipping carton together. Confirm the units per carton, packing orientation and any transit test on the complete packed unit.',
             ),
         ),
     );
 }
+
+function custom_box_rigid_catalog_example_url(string $slug, int $term_id): string {
+    $post = get_page_by_path($slug, OBJECT, 'product');
+    if (!$post instanceof WP_Post || 'publish' !== $post->post_status || !has_term($term_id, 'product_cat', $post)) {
+        return '';
+    }
+
+    return (string) get_permalink($post);
+}
+
+function custom_box_rigid_catalog_card_detail(WC_Product $product, array $examples): string {
+    $example = $examples[$product->get_slug()] ?? array();
+    if ($example) {
+        return $example['detail'];
+    }
+
+    $specs = get_post_meta($product->get_id(), '_custom_box_product_specs', true);
+    foreach (is_array($specs) ? $specs : array() as $spec) {
+        if ('box type' !== strtolower(trim($spec['label'] ?? ''))) {
+            continue;
+        }
+
+        foreach (explode(' / ', wp_strip_all_tags($spec['value'] ?? '')) as $value) {
+            $type = trim($value);
+            if ($type && 0 !== strcasecmp($type, $product->get_name())) {
+                return $type;
+            }
+        }
+    }
+
+    return '';
+}
+
+add_action('wp_enqueue_scripts', static function (): void {
+    if (!custom_box_is_rigid_box_manufacturer_vietnam_category()) {
+        return;
+    }
+
+    $file = '/assets/css/rigid-box-category.css';
+    wp_enqueue_style(
+        'vpn-rigid-box-category',
+        get_template_directory_uri() . $file,
+        array('product-archive-fix-style'),
+        (string) filemtime(get_template_directory() . $file)
+    );
+}, 35);
 
 function custom_box_is_rigid_box_manufacturer_vietnam_category($term = null): bool {
     if (null === $term) {
@@ -476,7 +542,7 @@ function custom_box_rigid_box_manufacturer_vietnam_schema_entities(): array {
             'mainEntity'   => array('@id' => $item_list_id),
             'isPartOf'     => array('@id' => home_url('/#website')),
             'publisher'    => array('@id' => home_url('/#organization')),
-            'dateModified' => '2026-09-10',
+            'dateModified' => '2026-12-07',
         ),
         'items' => array(
             '@type'           => 'ItemList',

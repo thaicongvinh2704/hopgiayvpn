@@ -1,4 +1,31 @@
 {
+  "production-floor-overview": {
+    "file": "anh-nha-may-3.webp",
+    "folder": "",
+    "width": 1280,
+    "height": 720,
+    "overview": true,
+    "caption": "Production floor and workstations",
+    "alt": "Wide view down the VPN packaging workshop aisle with workers, machinery and stacks of paperboard"
+  },
+  "factory-aerial": {
+    "file": "anh-nha-may-fly.webp",
+    "folder": "",
+    "width": 998,
+    "height": 561,
+    "overview": true,
+    "caption": "Aerial view of the VPN facility",
+    "alt": "Aerial view of the VPN Paper Box facility and surrounding buildings"
+  },
+  "printing-floor-overview": {
+    "file": "vpn-factory-tour-printing-floor-41s-1280.webp",
+    "folder": "supplier-factory-20261015/",
+    "width": 1280,
+    "height": 720,
+    "overview": true,
+    "caption": "Offset printing floor",
+    "alt": "Wide view of the offset printing floor at VPN with a printing press and paper on pallets"
+  },
   "cutting": {
     "file": "vpn-factory-paper-cutting-20261009.webp",
     "media_id": 8404,

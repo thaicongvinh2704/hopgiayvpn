@@ -97,6 +97,13 @@ get_header();
 $current_term = is_product_taxonomy() ? get_queried_object() : null;
 $archive_is_folding = function_exists('custom_box_is_folding_cartons_vietnam_category')
     && custom_box_is_folding_cartons_vietnam_category($current_term);
+$archive_is_perfume = $current_term instanceof WP_Term && 'product_cat' === $current_term->taxonomy
+    && 'perfume-packaging-boxes' === $current_term->slug;
+$archive_is_rigid = function_exists('custom_box_is_rigid_box_manufacturer_vietnam_category')
+    && $current_term instanceof WP_Term
+    && custom_box_is_rigid_box_manufacturer_vietnam_category($current_term);
+$archive_is_first_page = 1 === max(1, (int) get_query_var('paged'), (int) get_query_var('page'));
+$archive_has_early_workshop = $archive_is_folding || $archive_is_perfume || $archive_is_rigid;
 $archive_title = $current_term && !is_wp_error($current_term) ? $current_term->name : __('Custom Packaging Products', 'custom-box-theme');
 $archive_description = $current_term && !is_wp_error($current_term) && !empty($current_term->description)
     ? $current_term->description
@@ -148,12 +155,7 @@ if (
     $archive_hero_proof_points = $folding_carton_data['hero_proof_points'] ?? array();
     $archive_hero_alt = $folding_carton_data['hero_alt'];
     $custom_category_guide = 'folding-cartons-vietnam-guide';
-} elseif (
-    $current_term
-    && !is_wp_error($current_term)
-    && function_exists('custom_box_is_rigid_box_manufacturer_vietnam_category')
-    && custom_box_is_rigid_box_manufacturer_vietnam_category($current_term)
-) {
+} elseif ($archive_is_rigid) {
     $rigid_box_data = custom_box_rigid_box_manufacturer_vietnam_category_data();
     $archive_title = $rigid_box_data['archive_title'];
     $archive_description = $rigid_box_data['hero_description'];
@@ -319,18 +321,36 @@ if (isset($buying_profile['guide'])) {
     $archive_description = $buying_profile['intro'];
     $archive_eyebrow = $buying_profile['eyebrow'] ?? $archive_eyebrow;
     $archive_hero_alt = $buying_profile['hero_alt'] ?? $archive_hero_alt;
-    $archive_primary_cta = array('label' => $buying_profile['cta_label'] ?? 'Request a Quote', 'url' => home_url('/contact/#quote'));
+    $archive_primary_cta = array(
+        'label' => $buying_profile['cta_label'] ?? 'Request a Quote',
+        'url'   => home_url($archive_is_perfume ? ($buying_profile['quote_path'] ?? '/contact/#quote') : '/contact/#quote'),
+    );
     $archive_secondary_cta = array('label' => 'Compare Box Styles', 'url' => '#' . $buying_profile['anchor']);
     $archive_hero_proof_points = $buying_profile['proof_points'] ?? $archive_hero_proof_points;
     $custom_category_guide = $buying_profile['guide'];
 }
 
+if ($archive_is_perfume) {
+    if (!$buying_profile && function_exists('vpn_packaging_buying_pages')) {
+        $perfume_profile = vpn_packaging_buying_pages()['perfume-packaging-boxes'] ?? array();
+        if ($perfume_profile) {
+            $archive_primary_cta = array(
+                'label' => $perfume_profile['cta_label'],
+                'url'   => home_url($perfume_profile['quote_path'] ?? '/contact/#quote'),
+            );
+        }
+    }
+    $archive_secondary_cta = array('label' => 'Browse Perfume Boxes', 'url' => '#perfume-box-products');
+}
+
 $archive_workshop_url = custom_box_factory_gallery_context() ? '#manufacturing-workshop' : '';
-$archive_quote_url = $archive_workshop_url ? ($archive_primary_cta['url'] ?? '') : '';
+$archive_quote_url = ($archive_workshop_url || $archive_is_perfume || $archive_is_rigid) ? ($archive_primary_cta['url'] ?? '') : '';
 
 $archive_context = compact(
     'current_term',
     'archive_is_folding',
+    'archive_is_perfume',
+    'archive_is_rigid',
     'archive_title',
     'archive_description',
     'archive_eyebrow',
@@ -350,14 +370,30 @@ $archive_context = compact(
 );
 ?>
 
-<main class="product-archive-page<?php echo $archive_is_folding ? ' vpn-folding-category' : ''; ?>">
+<main class="product-archive-page<?php echo $archive_is_folding ? ' vpn-folding-category' : ''; ?><?php echo $archive_is_perfume ? ' vpn-perfume-category' : ''; ?><?php echo $archive_is_rigid ? ' vpn-rigid-category' : ''; ?>">
     <?php
     $archive_hero_part = 'drawer-boxes-guide' === $custom_category_guide ? 'drawer-boxes-hero' : 'archive-hero';
-    if ('pizza-boxes-guide' === $custom_category_guide && 1 === max(1, (int) get_query_var('paged'), (int) get_query_var('page'))) {
+    if ($archive_is_perfume) {
+        $archive_hero_part = 'perfume-category-hero';
+    } elseif ('pizza-boxes-guide' === $custom_category_guide && $archive_is_first_page) {
         $archive_hero_part = 'pizza-category-hero';
     }
     get_template_part('template-parts/woocommerce/' . $archive_hero_part, null, $archive_context);
     ?>
+    <?php if ($archive_is_rigid) : ?>
+        <?php $rigid_page_base = $archive_is_first_page ? '' : custom_box_rigid_box_manufacturer_vietnam_category_url(); ?>
+        <nav class="vpn-rigid-jump" aria-label="On this page">
+            <div class="container">
+                <a href="#rigid-box-products">Box designs</a>
+                <a class="vpn-rigid-jump-wide" href="<?php echo esc_url($rigid_page_base . '#rigid-box-styles'); ?>">Styles &amp; inserts</a>
+                <?php if ($archive_workshop_url || !$archive_is_first_page) : ?>
+                    <a class="vpn-rigid-jump-wide" href="<?php echo esc_url($rigid_page_base . '#manufacturing-workshop'); ?>">Our workshop</a>
+                <?php endif; ?>
+                <a href="<?php echo esc_url($rigid_page_base . '#rigid-box-sample-approval'); ?>">Sample approval</a>
+                <a href="<?php echo esc_url($rigid_page_base . '#rigid-box-quote'); ?>">MOQ &amp; quote</a>
+            </div>
+        </nav>
+    <?php endif; ?>
     <?php if ('bakery-bread-paper-bags-guide' === $custom_category_guide && 1 === max(1, (int) get_query_var('paged'))) : ?>
         <nav class="vpn-bakery-category-nav" aria-label="Bakery bag buying guide"><div class="container">
             <a href="#bakery-bag-selection">Compare formats</a><a href="#bakery-specification">Size & printing</a><a href="#bakery-order-process">MOQ & samples</a><a href="#kraft-workshop">Our workshop</a><a href="#bakery-faq">FAQs</a>
@@ -376,13 +412,20 @@ $archive_context = compact(
             <?php get_template_part('template-parts/woocommerce/drawer-boxes-models'); ?>
         <?php endif; ?>
         <?php get_template_part('template-parts/woocommerce/product-list', null, $archive_context); ?>
-        <?php if ($archive_is_folding) : ?>
-            <?php custom_box_render_factory_gallery($archive_quote_url); ?>
+        <?php if ('perfume-box-buying-guide' === $custom_category_guide && $archive_is_first_page) : ?>
+            <?php get_template_part('template-parts/woocommerce/perfume-box-selection', null, $archive_context); ?>
+        <?php endif; ?>
+        <?php if ($archive_is_rigid && $archive_is_first_page) : ?>
+            <?php get_template_part('template-parts/woocommerce/' . $custom_category_guide, null, array('rigid_guide_part' => 'ordering')); ?>
+            <?php get_template_part('template-parts/woocommerce/' . $custom_category_guide, null, array('rigid_guide_part' => 'selection')); ?>
+        <?php endif; ?>
+        <?php if ($archive_has_early_workshop) : ?>
+            <?php if ($archive_is_first_page || $archive_is_folding) { custom_box_render_factory_gallery($archive_quote_url); } ?>
         <?php elseif ($current_term && !is_wp_error($current_term) && 'pizza-boxes-guide' !== $custom_category_guide && empty($buying_profile['guide'])) : ?>
             <?php get_template_part('template-parts/woocommerce/related-categories', null, $archive_context); ?>
         <?php endif; ?>
-        <?php if ($custom_category_guide && 1 === max(1, (int) get_query_var('paged'), (int) get_query_var('page'))) : ?>
-            <?php get_template_part('template-parts/woocommerce/' . $custom_category_guide, null, $archive_context); ?>
+        <?php if ($custom_category_guide && $archive_is_first_page) : ?>
+            <?php get_template_part('template-parts/woocommerce/' . $custom_category_guide, null, $archive_is_rigid ? array('rigid_guide_part' => 'buying') : $archive_context); ?>
         <?php elseif (!$custom_category_guide) : ?>
             <?php
             get_template_part('template-parts/woocommerce/archive-copy', null, array_merge($archive_context, array(
@@ -390,7 +433,7 @@ $archive_context = compact(
             )));
             ?>
         <?php endif; ?>
-        <?php if ($archive_is_folding || isset($buying_profile['guide'])) : ?>
+        <?php if ($archive_has_early_workshop || isset($buying_profile['guide'])) : ?>
             <?php get_template_part('template-parts/woocommerce/related-categories', null, $archive_context); ?>
         <?php endif; ?>
     <?php endif; ?>
@@ -399,8 +442,8 @@ $archive_context = compact(
         <?php get_template_part('template-parts/home/faq'); ?>
     <?php endif; ?>
     <?php if ('pizza-boxes-guide' === $custom_category_guide) { get_template_part('template-parts/woocommerce/related-categories', null, $archive_context); } ?>
-    <?php if (!$archive_is_folding) { custom_box_render_factory_gallery($archive_quote_url); } ?>
-    <?php if ('paper-bags-with-logo-guide' !== $custom_category_guide
+    <?php if (!$archive_has_early_workshop) { custom_box_render_factory_gallery($archive_quote_url); } ?>
+    <?php if (!$archive_is_perfume && !$archive_is_rigid && 'paper-bags-with-logo-guide' !== $custom_category_guide
         && (!in_array($custom_category_guide, array('bakery-bread-paper-bags-guide', 'pizza-boxes-guide'), true)
             || 1 !== max(1, (int) get_query_var('paged'), (int) get_query_var('page')))) {
         get_template_part('template-parts/home/footer-cta');

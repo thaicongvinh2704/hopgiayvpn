@@ -31,9 +31,9 @@ function custom_box_factory_gallery_context(): array {
             'images' => array('printing', 'laminating', 'die-cutting'),
         ),
         'rigid-boxes' => array(
-            'title' => 'Workshop Stages for Custom Box Projects',
-            'description' => 'See the paper-cutting equipment, box-finishing workstations and carton storage in our workshop. Confirm your rigid box construction, wrapping and insert requirements through an approved sample.',
-            'images' => array('cutting', 'finishing', 'storage'),
+            'title' => 'Inside the VPN Packaging Workshop in Vietnam',
+            'description' => 'See the production floor, paper cutting equipment, box finishing workstations and carton storage at our Ho Chi Minh City workshop.',
+            'images' => array('production-floor-overview', 'factory-aerial', 'finishing', 'cutting', 'printing', 'storage'),
         ),
         'drawer-boxes' => array(
             'title' => 'Cutting, Box Finishing and Carton Storage',
@@ -51,9 +51,9 @@ function custom_box_factory_gallery_context(): array {
             'images' => array('printing', 'finishing'),
         ),
         'perfume-packaging-boxes' => array(
-            'title' => 'Paper Cutting and Box Finishing at the VPN Workshop',
-            'description' => 'These photos show our paper-packaging workshop. For your perfume box, bring a capped, filled bottle to the sample review so we can check the insert geometry and how the lid closes.',
-            'images' => array('cutting', 'finishing'),
+            'title' => 'Inside the VPN Paper Packaging Workshop',
+            'description' => 'See the production floor, offset printing press and box finishing stations at our workshop in Ho Chi Minh City, Vietnam.',
+            'images' => array('printing-floor-overview', 'factory-aerial', 'production-floor-overview', 'printing', 'cutting', 'die-cutting', 'laminating', 'finishing', 'storage'),
         ),
         'bird-nest-packaging-boxes' => array(
             'title' => 'Box Finishing and Carton Storage at the VPN Workshop',
@@ -89,7 +89,7 @@ function custom_box_factory_gallery_image(string $key): array {
             'sizes' => '(max-width: 639px) calc(100vw - 40px), (max-width: 959px) calc(50vw - 40px), 380px',
         ));
     } else {
-        $relative = '/assets/images/factory-20261009/' . wp_basename($image['file']);
+        $relative = '/assets/images/' . ($image['folder'] ?? 'factory-20261009/') . wp_basename($image['file']);
         if (!is_readable(get_template_directory() . $relative)) {
             return array();
         }

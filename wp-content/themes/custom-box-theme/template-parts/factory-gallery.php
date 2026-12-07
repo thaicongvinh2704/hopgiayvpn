@@ -15,7 +15,7 @@ if (!$context || !$images) {
         </div>
         <div class="vpn-factory-gallery__grid">
             <?php foreach ($images as $image) : ?>
-                <figure class="vpn-factory-gallery__card">
+                <figure class="vpn-factory-gallery__card<?php echo !empty($image['overview']) ? ' vpn-factory-gallery__card--overview' : ''; ?>">
                     <a href="<?php echo esc_url($image['url']); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr('View image: ' . $image['caption']); ?>">
                         <?php echo $image['html']; // WordPress image markup or escaped local-asset markup. ?>
                     </a>

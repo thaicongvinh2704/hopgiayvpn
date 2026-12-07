@@ -64,24 +64,49 @@ function vpn_packaging_buying_pages(): array {
         ],
         'perfume-packaging-boxes' => [
             'heading' => 'Custom Perfume Packaging Boxes',
-            'hero_alt' => 'Gold perfume bottle in a black presentation box with the lid removed',
-            'guide' => 'packaging-buying-guide',
+            'hero_alt' => 'Espresso brown perfume box with copper lettering and an amber bottle in a fitted insert',
+            'guide' => 'perfume-box-buying-guide',
             'anchor' => 'perfume-box-styles',
             'eyebrow' => 'Made in Vietnam · Packaging for fragrance brands',
-            'title' => 'Custom Perfume Boxes & Gift Sets from Vietnam | VPN',
-            'description' => 'Source perfume boxes from Vietnam. Compare printed cartons and rigid fragrance sets, then quote a fitted insert around your filled bottles.',
-            'intro' => 'VPN Packaging manufactures custom perfume boxes in Ho Chi Minh City, Vietnam for fragrance brands and private-label buyers. Compare a retail carton, a discovery set tray and a hinged presentation box using the dimensions and weight of your filled bottles.',
-            'proof_points' => ['Single bottles and discovery sets', 'Fitted bottle inserts', 'Loaded sample approval'],
-            'cta_label' => 'Request a Perfume Box Quote',
-            'comparison' => 'Choose a perfume box for retail, discovery or gifting',
-            'formats' => [
-                'custom-folding-carton-perfume-box' => ['Perfume folding carton', 'For a single bottle sold at retail or in repeat runs. Approve the bottom closure, bottle support and room for the cap with a filled bottle.'],
-                'custom-perfume-gift-set-box-with-insert' => ['Perfume discovery set box', 'For mini bottles or mixed-size fragrances. Map each cavity, label direction and finger clearance before approving the tray.'],
-                'custom-burgundy-magnetic-perfume-gift-box-velvet-insert' => ['Magnetic perfume gift box', 'For a single fragrance presented in a hinged rigid box. Check how the fitted insert supports the base and shoulders and whether the closed lid clears the cap.'],
+            'title' => 'Perfume Box Manufacturer in Vietnam | VPN Packaging',
+            'description' => 'Source custom perfume boxes from VPN in Ho Chi Minh City, Vietnam. Compare retail cartons, rigid gift boxes and fitted inserts. Request a quote by design.',
+            'intro' => 'VPN Packaging manufactures custom perfume boxes in Ho Chi Minh City, Vietnam, for fragrance brands and private-label buyers.',
+            'hero_facts' => [
+                'Printing' => 'Custom printed boxes',
+                'Bottle fit' => 'Fitted inserts',
+                'Samples' => 'Approve your sample',
             ],
-            'sample_heading' => 'Check the fit with filled bottles',
-            'sample' => 'Provide the widest body dimensions, total height including the cap, base profile and filled weight for every bottle in the set. Test the loaded sample with the lid or flaps closed. Check that the cap has clearance, each bottle can be lifted out and the intended label face remains visible.',
-            'quote' => 'Send the bottle drawings or samples, quantities by fragrance or set design, artwork and delivery destination. The folding carton lists a minimum of 1,000 boxes. ' . $discovery_set_minimum . ' Ask whether quantities can be combined across designs and confirm sample fees and timing.',
+            'hero_caption' => 'Lift-off lid + fitted insert',
+            'cta_label' => 'Request a Perfume Box Quote',
+            'quote_path' => '/contact/#quote-request-form',
+            'formats' => [
+                'custom-folding-carton-perfume-box' => [
+                    'Perfume folding carton',
+                    'A printed retail carton for one bottle. It can ship flat for assembly on your packing line.',
+                    'Load the filled bottle and check that the base stays closed when the carton is lifted.',
+                ],
+                'custom-perfume-box-with-insert' => [
+                    'Rigid box with lift-off lid',
+                    'A two-piece presentation box for a single bottle or a gift where the lid lifts clear of the tray.',
+                    'Check cap clearance and enough space to grip and remove the bottle.',
+                ],
+                'custom-burgundy-magnetic-perfume-gift-box-velvet-insert' => [
+                    'Magnetic perfume gift box',
+                    'A hinged rigid box for fragrance launches or gift sets with a presentation tray.',
+                    'Close the loaded box to check that the flap meets the front cleanly and stays shut.',
+                ],
+                'custom-perfume-gift-set-box-with-insert' => [
+                    'Perfume discovery set box',
+                    'A fitted tray for mini bottles, sample vials or mixed-size fragrances.',
+                    'Map each cavity and check that the smallest item stays put and each bottle is easy to remove.',
+                ],
+            ],
+            'faq_anchor' => 'perfume-buyer-faq',
+            'buyer_questions' => [
+                'Does this range include perfume bottles?' => 'This category covers custom paperboard and rigid outer boxes. Send a bottle drawing or a filled sample so we can review the box and the insert around it.',
+                'Can one insert hold bottles of different sizes?' => 'Share the width, depth, filled weight and total height including the cap for each bottle. Check the smallest and largest bottles in the loaded sample. If a smaller bottle moves or a larger cap touches the lid, review a separate cavity or insert.',
+                'What should I check on a printed perfume box sample?' => 'Approve the dieline and artwork revision, then check colour, small text and the barcode on the assembled sample. On a foil or textured finish, inspect details near edges or folds. Confirm the closure and insert with the filled bottles before bulk production.',
+            ],
         ],
         'custom-corporate-pr-kit-magnetic-box' => [
             'title' => 'Custom Magnetic PR Kit Boxes | Made in Vietnam',
@@ -156,12 +181,33 @@ add_filter('rank_math/frontend/title', 'vpn_packaging_buying_title', 80);
 add_filter('pre_get_document_title', 'vpn_packaging_buying_title', 80);
 
 function vpn_packaging_buying_description($description) {
+    if (is_tax('product_cat', 'perfume-packaging-boxes') && (is_paged() || (int) get_query_var('page') > 1)) {
+        return 'Browse more perfume boxes made in Vietnam, from printed retail cartons to rigid gift sets. Compare designs and request a quote for your bottle size and quantity.';
+    }
+
     return vpn_packaging_current_buying_page()['description'] ?? $description;
 }
 add_filter('rank_math/frontend/description', 'vpn_packaging_buying_description', 80);
 
+add_action('wp_enqueue_scripts', static function () {
+    if (!is_tax('product_cat', 'perfume-packaging-boxes')) {
+        return;
+    }
+
+    $stylesheet = '/assets/css/perfume-box-category.css';
+    $drawer_ui = '/assets/css/drawer-boxes-ui-20261014.css';
+    $file = get_template_directory() . $stylesheet;
+    if (is_readable($file)) {
+        wp_enqueue_style('vpn-drawer-ui', get_template_directory_uri() . $drawer_ui,
+            array('product-archive-fix-style'), (string) filemtime(get_template_directory() . $drawer_ui));
+        wp_enqueue_style('vpn-perfume-box-category', get_template_directory_uri() . $stylesheet,
+            array('vpn-drawer-ui'), (string) filemtime($file));
+    }
+}, 30);
+
 add_action('template_redirect', static function () {
-    if (!is_tax('product_cat', ['cosmetic-paper-boxes', 'perfume-packaging-boxes', 'bird-nest-packaging-boxes']) || !vpn_packaging_current_buying_page()) {
+    if (!is_tax('product_cat', 'perfume-packaging-boxes')
+        && (!is_tax('product_cat', ['cosmetic-paper-boxes', 'bird-nest-packaging-boxes']) || !vpn_packaging_current_buying_page())) {
         return;
     }
 
@@ -219,8 +265,10 @@ add_filter('the_content', static function (string $content): string {
 
 add_filter('rank_math/json_ld', static function (array $entities): array {
     $page = vpn_packaging_current_buying_page();
-    if (is_tax('product_cat', 'perfume-packaging-boxes') && isset($page['heading'], $entities['WebPage']['name'])) {
-        $entities['WebPage']['name'] = $page['heading'];
+    if (is_tax('product_cat', 'perfume-packaging-boxes') && isset($entities['WebPage']['name'])) {
+        $name = $page['heading'] ?? 'Custom Perfume Boxes and Inserts';
+        $page_number = max((int) get_query_var('paged'), (int) get_query_var('page'));
+        $entities['WebPage']['name'] = $page_number > 1 ? sprintf('%s - Page %d', $name, $page_number) : $name;
     }
     if (empty($page['file'])) { return $entities; }
     foreach ($entities as &$entity) {
