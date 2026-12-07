@@ -97,27 +97,30 @@
     margin: 0;
 }
 
+#home-custom-boxes-title {
+    scroll-margin-top: 100px;
+}
+
 .home-factory-tour__products-grid {
+    align-items: start;
     display: grid;
-    gap: 16px;
+    gap: clamp(16px, 2vw, 24px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 16px;
+    margin-top: 20px;
 }
 
 .home-factory-tour__product {
-    align-items: start;
     background: #fff;
     border: 1px solid #d7e3e8;
-    border-radius: 12px;
+    border-radius: 16px;
     display: grid;
-    column-gap: 16px;
-    row-gap: 12px;
+    gap: clamp(16px, 2vw, 22px);
     grid-template-areas:
         "photo intro"
-        "photo checks"
-        "photo link";
-    grid-template-columns: minmax(88px, 120px) minmax(0, 1fr);
-    padding: 16px;
+        "details details"
+        "link link";
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    padding: clamp(14px, 2vw, 22px);
 }
 
 .home-factory-tour__product figure {
@@ -125,6 +128,7 @@
 }
 
 .home-factory-tour__product-intro {
+    align-self: center;
     grid-area: intro;
 }
 
@@ -144,8 +148,8 @@
 
 .home-factory-tour__product h3 {
     color: #183344;
-    font-size: 1.25rem;
-    line-height: 1.2;
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    line-height: 1.15;
     margin: 0;
 }
 
@@ -153,8 +157,63 @@
     margin: 8px 0 0;
 }
 
+.home-factory-tour__product-details {
+    background: #f3f7fa;
+    border: 1px solid #d7e3e8;
+    border-radius: 8px;
+    grid-area: details;
+}
+
+.home-factory-tour__product-details summary {
+    align-items: center;
+    border-radius: 7px;
+    color: #18537b;
+    cursor: pointer;
+    display: flex;
+    font-weight: 650;
+    gap: 12px;
+    justify-content: space-between;
+    list-style: none;
+    min-height: 44px;
+    padding: 9px 12px;
+}
+
+.home-factory-tour__product-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.home-factory-tour__product-details summary::after {
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    content: "";
+    flex: 0 0 8px;
+    height: 8px;
+    margin-right: 4px;
+    transform: rotate(45deg);
+}
+
+.home-factory-tour__product-details[open] summary::after {
+    transform: rotate(225deg);
+}
+
+.home-factory-tour__product-details summary:focus-visible {
+    outline: 2px solid #18537b;
+    outline-offset: 2px;
+}
+
+.home-factory-tour__product-details-body {
+    border-top: 1px solid #d7e3e8;
+    padding: 12px;
+}
+
+.home-factory-tour__product-details-body p {
+    margin: 0 0 12px;
+}
+
 .home-factory-tour__product dl {
-    grid-area: checks;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     margin: 0;
 }
 
@@ -166,14 +225,33 @@
     margin: 2px 0 0;
 }
 
-.home-factory-tour__product dd + dt {
-    margin-top: 10px;
-}
-
 .home-factory-tour__product a {
+    align-self: end;
     font-weight: 650;
     grid-area: link;
     justify-self: start;
+    padding: 6px 0;
+}
+
+@media (max-width: 940px) {
+    .home-factory-tour__products-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-factory-tour__product {
+        grid-template-columns: minmax(0, min(43%, 280px)) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .home-factory-tour__product {
+        grid-template-areas: "photo" "intro" "details" "link";
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-factory-tour__product dl {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .home-page .home-supplier-comparison {
@@ -292,17 +370,9 @@
 
 @media (max-width: 767px) {
     .home-factory-tour__media,
-    .home-factory-tour__products-grid,
     .home-order-guide__steps,
     .home-supplier-comparison__grid {
         grid-template-columns: minmax(0, 1fr);
-    }
-
-    .home-factory-tour__product {
-        grid-template-areas:
-            "photo intro"
-            "checks checks"
-            "link link";
     }
 
     .home-factory-tour__photos {
@@ -325,13 +395,5 @@
     .home-factory-tour__video .factory-video-launch-label {
         bottom: 12px;
         padding: 4px 10px;
-    }
-}
-
-@media (max-width: 420px) {
-    .home-factory-tour__product {
-        grid-template-columns: 72px minmax(0, 1fr);
-        gap: 12px;
-        padding: 12px;
     }
 }

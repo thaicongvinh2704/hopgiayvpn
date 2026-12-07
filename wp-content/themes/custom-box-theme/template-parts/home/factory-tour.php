@@ -10,7 +10,8 @@ $priority_boxes = array(
         'title'       => 'Custom Folding Cartons',
         'image'       => 'folding-carton-boxes-v2.webp',
         'alt'         => 'Assembled folding carton and its flat dieline',
-        'description' => 'Printed paperboard cartons for retail products. Compare straight or reverse tuck ends for everyday retail packs, sleeves for a separate inner pack, and auto-lock bottoms for faster assembly.',
+        'description' => 'Printed paperboard cartons for retail products.',
+        'options'     => 'Compare straight or reverse tuck ends for everyday retail packs, sleeves for a separate inner pack, and auto-lock bottoms for faster assembly.',
         'quote'       => 'Send the assembled inside dimensions, product weight, quantity per size and artwork, and whether the carton will be filled by hand or machine.',
         'sample'      => 'Pack the actual product using your usual filling method. Check the fold lines, glue seam and closure. For an auto-lock carton, lift the loaded box and confirm that the base stays locked.',
         'path'        => '/products/folding-carton-boxes/',
@@ -20,7 +21,8 @@ $priority_boxes = array(
         'title'       => 'Custom Pizza Boxes',
         'image'       => 'pizza-boxes.webp',
         'alt'         => 'Closed kraft pizza box with sample logo artwork',
-        'description' => 'Custom printed corrugated boxes for pizzerias, delivery kitchens and distributors. Compare kraft and white print surfaces, lid styles and vent placement for the way you pack and deliver.',
+        'description' => 'Custom printed corrugated boxes for pizzerias, delivery kitchens and distributors.',
+        'options'     => 'Compare kraft and white print surfaces, lid styles and vent placement for the way you pack and deliver.',
         'quote'       => 'Send the pizza diameter and height, required inside box size, quantity per size and artwork, and typical time from packing to delivery. Specify direct food contact or a liner and the destination market.',
         'sample'      => 'Stack the filled boxes in your delivery bag for a typical trip. Check lid clearance, whether the tabs stay closed, and whether steam or grease softens the base.',
         'path'        => '/custom-pizza-boxes-manufacturer/',
@@ -89,12 +91,22 @@ $priority_boxes = array(
                             <h3><?php echo esc_html($box['title']); ?></h3>
                             <p><?php echo esc_html($box['description']); ?></p>
                         </div>
-                        <dl>
-                            <dt>For your quote</dt>
-                            <dd><?php echo esc_html($box['quote']); ?></dd>
-                            <dt>On your sample</dt>
-                            <dd><?php echo esc_html($box['sample']); ?></dd>
-                        </dl>
+                        <details class="home-factory-tour__product-details">
+                            <summary>Quote &amp; sample details</summary>
+                            <div class="home-factory-tour__product-details-body">
+                                <p><?php echo esc_html($box['options']); ?></p>
+                                <dl>
+                                    <div>
+                                        <dt>For your quote</dt>
+                                        <dd><?php echo esc_html($box['quote']); ?></dd>
+                                    </div>
+                                    <div>
+                                        <dt>On your sample</dt>
+                                        <dd><?php echo esc_html($box['sample']); ?></dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </details>
                         <a href="<?php echo esc_url(home_url($box['path'])); ?>"><?php echo esc_html($box['link']); ?></a>
                     </article>
                 <?php endforeach; ?>
