@@ -12,7 +12,7 @@ $faqs = array(
     ),
     array(
         'question' => __('What is your minimum order quantity?', 'custom-box-theme'),
-        'answer' => __('Our production supports bulk paper box orders starting from approximately 10,000 units, depending on box structure, material, printing requirements, and finishing complexity.', 'custom-box-theme'),
+        'answer' => __('Our general minimum is 1,000 units. Share the box structure, material, finishing and quantity by size or artwork so we can confirm the minimum for your project.', 'custom-box-theme'),
     ),
     array(
         'question' => __('Can you support OEM/ODM paper box production?', 'custom-box-theme'),

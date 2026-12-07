@@ -438,53 +438,6 @@
     margin-bottom: 14px;
 }
 
-.vpn-rigid-category .vpn-factory-gallery {
-    background: var(--rigid-soft);
-    border-color: var(--rigid-line);
-    padding-block: clamp(30px, 4.5vw, 58px);
-}
-
-.vpn-rigid-category .vpn-factory-gallery__card--overview:first-child {
-    grid-column: 1 / -1;
-}
-
-.vpn-rigid-category .vpn-factory-gallery__card--overview .vpn-factory-gallery__image {
-    aspect-ratio: 16 / 9;
-}
-
-.vpn-rigid-category .vpn-factory-gallery__cta a {
-    background: #fff;
-    border: 1px solid var(--rigid-line);
-    border-radius: 8px;
-    color: var(--rigid-accent);
-    min-height: 44px;
-    padding: 6px 12px;
-    text-decoration: none;
-}
-
-.vpn-rigid-category .vpn-factory-gallery__cta a:hover {
-    border-color: var(--rigid-accent);
-}
-
-@media (min-width: 960px) {
-    .vpn-rigid-category .vpn-factory-gallery__card--overview:first-child {
-        display: flex;
-        flex-direction: column;
-        grid-column: span 2;
-        grid-row: span 2;
-    }
-
-    .vpn-rigid-category .vpn-factory-gallery__card--overview:first-child a {
-        flex: 1;
-        position: relative;
-    }
-
-    .vpn-rigid-category .vpn-factory-gallery__card--overview:first-child .vpn-factory-gallery__image {
-        height: 100%;
-        position: absolute;
-    }
-}
-
 @media (max-width: 767px) {
     .vpn-rigid-category .product-category-landing-hero {
         padding-block: 14px 20px !important;
@@ -633,13 +586,4 @@
         line-height: 1.35;
     }
 
-    .vpn-rigid-category .vpn-factory-gallery__grid {
-        gap: 10px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .vpn-rigid-category .vpn-factory-gallery__card figcaption {
-        font-size: .875rem;
-        padding: 10px 11px;
-    }
 }

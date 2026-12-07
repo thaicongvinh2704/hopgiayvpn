@@ -359,7 +359,7 @@ function custom_box_folding_cartons_vietnam_schema_entities(): array {
             '@id'          => $page_url . '#webpage',
             'url'          => $page_url,
             'name'         => $paged > 1 ? sprintf('%s - Page %d', $data['archive_title'], $paged) : $data['archive_title'],
-            'description'  => $data['seo_description'],
+            'description'  => vpn_category_buying_profile('folding-carton-boxes')['description'],
             'inLanguage'   => 'en-US',
             'about'        => array(
                 '@type'       => 'Thing',
@@ -369,7 +369,7 @@ function custom_box_folding_cartons_vietnam_schema_entities(): array {
             'mainEntity'   => array('@id' => $item_list_id),
             'isPartOf'     => array('@id' => home_url('/#website')),
             'publisher'    => array('@id' => home_url('/#organization')),
-            'dateModified' => '2026-09-10',
+            'dateModified' => '2026-12-07',
         ),
         'items' => array(
             '@type'           => 'ItemList',
@@ -381,25 +381,7 @@ function custom_box_folding_cartons_vietnam_schema_entities(): array {
     );
 
     if (1 === $paged) {
-        $faq_entities = array();
-        foreach ($data['faqs'] as $faq) {
-            $faq_entities[] = array(
-                '@type'          => 'Question',
-                'name'           => $faq['question'],
-                'acceptedAnswer' => array(
-                    '@type' => 'Answer',
-                    'text'  => $faq['answer'],
-                ),
-            );
-        }
-
-        $entities['faq'] = array(
-            '@type'      => 'FAQPage',
-            '@id'        => $page_url . '#faq',
-            'url'        => $page_url . '#faq',
-            'inLanguage' => 'en-US',
-            'mainEntity' => $faq_entities,
-        );
+        $entities['faq'] = vpn_category_buying_faq_schema(vpn_category_buying_profile('folding-carton-boxes'), $page_url);
     }
 
     return $entities;
@@ -419,26 +401,24 @@ function custom_box_folding_cartons_vietnam_rank_math_schema($schema) {
         }
 
         $types = isset($entity['@type']) ? (array) $entity['@type'] : array();
-        if (in_array('CollectionPage', $types, true)) {
+        if (in_array('CollectionPage', $types, true) || in_array('WebPage', $types, true)) {
             $collection_key = $key;
             break;
         }
     }
 
     if (null !== $collection_key) {
-        $schema[$collection_key] = array_merge($schema[$collection_key], $entities['collection']);
-    } else {
-        $schema['schema-foldingCartonsVietnamCollection'] = $entities['collection'];
+        $entities['collection'] = array_merge($schema[$collection_key], $entities['collection']);
+        unset($schema[$collection_key]);
     }
 
-    $schema['schema-foldingCartonsVietnamItems'] = $entities['items'];
-    if (!empty($entities['faq'])) {
-        $schema['schema-foldingCartonsVietnamFaq'] = $entities['faq'];
-    }
+    $schema['vpn-folding-cartons-collection'] = $entities['collection'];
+    $schema['vpn-folding-cartons-items'] = $entities['items'];
 
     return $schema;
 }
-add_filter('rank_math/json_ld', 'custom_box_folding_cartons_vietnam_rank_math_schema', 31);
+// Rank Math links its own entities at priority 99. Preserve our explicit entity IDs.
+add_filter('rank_math/json_ld', 'custom_box_folding_cartons_vietnam_rank_math_schema', 110);
 
 function custom_box_folding_cartons_vietnam_schema_fallback(): void {
     if (defined('RANK_MATH_VERSION') || !custom_box_is_folding_cartons_vietnam_category()) {

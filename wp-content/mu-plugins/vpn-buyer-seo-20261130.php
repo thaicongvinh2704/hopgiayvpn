@@ -23,6 +23,11 @@ function vpn_buyer_seo_apply_20261130(): void {
     }
 
     $path = trailingslashit(substr($request, strlen($base)));
+    if ('/products/folding-carton-boxes/' === $path
+        && function_exists('vpn_current_category_buying_profile')
+        && vpn_current_category_buying_profile()) {
+        return;
+    }
     $source = __DIR__ . '/vpn-buyer-seo-20261130/content.json';
     if (!is_readable($source)) {
         return;

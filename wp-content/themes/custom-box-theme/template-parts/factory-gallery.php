@@ -5,8 +5,9 @@ $images = $args['images'] ?? array();
 if (!$context || !$images) {
     return;
 }
+$featured_overview = !empty($context['featured_overview']) && 6 === count($images) && !empty(reset($images)['overview']);
 ?>
-<section id="manufacturing-workshop" class="vpn-factory-gallery<?php echo 2 === count($images) ? ' vpn-factory-gallery--two' : ''; ?>" aria-labelledby="manufacturing-workshop-title">
+<section id="manufacturing-workshop" class="vpn-factory-gallery<?php echo 2 === count($images) ? ' vpn-factory-gallery--two' : ''; ?><?php echo $featured_overview ? ' vpn-factory-gallery--featured' : ''; ?>" aria-labelledby="manufacturing-workshop-title">
     <div class="vpn-factory-gallery__inner">
         <div class="vpn-factory-gallery__heading">
             <span class="vpn-factory-gallery__eyebrow">VPN Packaging Workshop</span>

@@ -16,15 +16,16 @@ $first_page = 1 === max(1, (int) get_query_var('paged'), (int) get_query_var('pa
         <div class="vpn-drawer-hero-grid">
             <div class="vpn-drawer-hero-copy">
                 <p class="product-eyebrow">Made to order · Made in Vietnam</p>
-                <h1><?php echo esc_html($drawer['heading']); ?></h1>
-                <p class="vpn-drawer-hero-intro"><?php echo esc_html($drawer['intro']); ?></p>
+                <h1><?php echo esc_html($args['archive_title'] ?? $drawer['heading']); ?></h1>
+                <p class="vpn-drawer-hero-intro"><?php echo esc_html($args['archive_description'] ?? $drawer['intro']); ?></p>
+                <?php if (function_exists('vpn_money_links_category')) { echo wp_kses_post(vpn_money_links_category($args['current_term'] ?? null)); } ?>
                 <div class="vpn-drawer-hero-actions">
                     <a class="btn-primary" href="<?php echo esc_url(vpn_drawer_quote_url()); ?>">Get a custom quote <span aria-hidden="true">↗</span></a>
-                    <a class="vpn-drawer-hero-browse" href="<?php echo $first_page ? '#drawer-designs' : '#drawer-all-products'; ?>">Explore the designs <span aria-hidden="true">↓</span></a>
+                    <a class="vpn-drawer-hero-browse" href="#drawer-all-products">Explore the designs <span aria-hidden="true">↓</span></a>
                 </div>
                 <p class="vpn-drawer-hero-help">Share your email, quantity and product dimensions to get started.</p>
                 <dl class="vpn-drawer-hero-facts">
-                    <div><dt>Minimum order</dt><dd>1,000 units</dd></div>
+                    <div><dt>General minimum</dt><dd>1,000 units</dd></div>
                     <div><dt>Size &amp; design</dt><dd>Fully custom</dd></div>
                     <div><dt>Custom samples</dt><dd>7–15 days*</dd></div>
                 </dl>
@@ -39,7 +40,6 @@ $first_page = 1 === max(1, (int) get_query_var('paged'), (int) get_query_var('pa
 </section>
 <nav class="vpn-drawer-jump" aria-label="On this page">
     <div class="container">
-        <?php if ($first_page) : ?><a href="#drawer-designs">Featured styles</a><?php endif; ?>
         <a href="#drawer-all-products">All designs</a>
         <?php if ($first_page) : ?>
             <a href="#drawer-guide">Customization</a><a href="#drawer-policy">Samples &amp; production</a><a href="#drawer-questions">FAQ</a>

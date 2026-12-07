@@ -23,6 +23,9 @@ function vpn_bakery_box_category_data(): array {
 }
 
 add_action('template_redirect', static function () {
+    if (function_exists('vpn_current_category_buying_profile') && vpn_current_category_buying_profile()) {
+        return;
+    }
     if (!function_exists('is_product_category') || !is_product_category('bakery-packaging-boxes') || is_paged() || (int) get_query_var('page') > 1) {
         return;
     }

@@ -6,7 +6,16 @@
 defined('ABSPATH') || exit;
 
 $current_term = isset($args['current_term']) ? $args['current_term'] : null;
+$category_buying_profile = $args['category_buying_profile'] ?? array();
+$catalog_id = $category_buying_profile['catalog'] ?? 'box-designs';
+$catalog_details = $category_buying_profile['priority'] ?? array();
+foreach ($category_buying_profile['options'] ?? array() as $option) {
+    if (!empty($option[2])) {
+        $catalog_details[$option[2]] ??= $option[0];
+    }
+}
 $folding_listing = !empty($args['archive_is_folding']);
+$bakery_box_listing = !empty($args['archive_is_bakery_box']);
 $perfume_listing = !empty($args['archive_is_perfume']);
 $perfume_card_details = $perfume_listing ? require get_template_directory() . '/inc/perfume-catalog-details.php' : array();
 $rigid_listing = !empty($args['archive_is_rigid']);
@@ -87,16 +96,30 @@ if ($drawer_listing && 'menu_order' === $orderby_value) {
     $product_query_args['post__in'] = $drawer_ids ?: array(0);
     $product_query_args['orderby'] = 'post__in';
     unset($product_query_args['meta_key']);
+} elseif (!empty($category_buying_profile['priority']) && 'menu_order' === $orderby_value) {
+    $product_query_args['vpn_category_catalog'] = $category_buying_profile;
 }
 $product_query_args = apply_filters('custom_box_archive_product_query_args', $product_query_args, $current_term, $orderby_value);
 $product_query = new WP_Query($product_query_args);
 update_post_thumbnail_cache($product_query);
 ?>
 
-<section class="product-category-landing-section product-listing-category-section" <?php if ($folding_listing) { echo 'id="folding-carton-products" aria-labelledby="folding-carton-products-title"'; } elseif ($perfume_listing) { echo 'id="perfume-box-products" aria-labelledby="perfume-box-products-title"'; } elseif ($rigid_listing) { echo 'id="rigid-box-products" aria-labelledby="rigid-box-products-title"'; } elseif ($drawer_listing) { echo 'id="drawer-all-products"'; } ?>>
-    <?php if ($folding_listing) : ?>
+<section class="product-category-landing-section product-listing-category-section<?php echo $category_buying_profile ? ' vpn-category-buying-catalog-section' : ''; ?>" <?php if ($category_buying_profile) { printf('id="%s" aria-labelledby="%s"', esc_attr($catalog_id), esc_attr($catalog_id . '-title')); } elseif ($folding_listing) { echo 'id="folding-carton-products" aria-labelledby="folding-carton-products-title"'; } elseif ($bakery_box_listing) { echo 'id="bakery-box-products" aria-labelledby="bakery-box-products-title"'; } elseif ($perfume_listing) { echo 'id="perfume-box-products" aria-labelledby="perfume-box-products-title"'; } elseif ($rigid_listing) { echo 'id="rigid-box-products" aria-labelledby="rigid-box-products-title"'; } elseif ($drawer_listing) { echo 'id="drawer-all-products"'; } ?>>
+    <?php if ($category_buying_profile) : ?>
+        <header class="container vpn-category-buying-catalog">
+            <?php if ($drawer_listing) : ?><span id="drawer-designs"></span><?php endif; ?>
+            <h2 id="<?php echo esc_attr($catalog_id . '-title'); ?>"><?php echo esc_html($category_buying_profile['label'] . ' Designs'); ?></h2>
+            <?php if (!empty($category_buying_profile['catalog_note'])) : ?>
+                <p class="vpn-category-buying__intro"><?php echo esc_html($category_buying_profile['catalog_note']); ?></p>
+            <?php endif; ?>
+        </header>
+    <?php elseif ($folding_listing) : ?>
         <header class="container vpn-folding-catalog-heading">
             <h2 id="folding-carton-products-title">Folding Carton Designs</h2>
+        </header>
+    <?php elseif ($bakery_box_listing) : ?>
+        <header class="container vpn-bakery-catalog-heading">
+            <h2 id="bakery-box-products-title">Bakery Box Designs</h2>
         </header>
     <?php elseif ($perfume_listing) : ?>
         <header class="container vpn-perfume-catalog-heading">
@@ -109,7 +132,7 @@ update_post_thumbnail_cache($product_query);
             <?php if (1 === $paged) { get_template_part('template-parts/woocommerce/rigid-catalog-navigation', null, array('current_term' => $current_term, 'examples' => $rigid_examples)); } ?>
         </header>
     <?php endif; ?>
-    <?php if ($drawer_listing) : ?>
+    <?php if ($drawer_listing && !$category_buying_profile) : ?>
     <div class="container vpn-drawer-catalog-heading"><div><p class="product-eyebrow">The design collection</p><h2>Explore all drawer box designs</h2><p>Choose a reference, then make it your own.</p></div><span>Made to order · MOQ 1,000</span></div>
     <?php endif; ?>
     <div class="container product-category-landing-layout product-listing-layout">
@@ -178,7 +201,11 @@ update_post_thumbnail_cache($product_query);
                         $product_title_id = 'product-card-title-' . get_the_ID();
                         $card_detail = $rigid_listing
                             ? custom_box_rigid_catalog_card_detail($product, $rigid_examples)
-                            : ($perfume_listing ? ($perfume_card_details[$product->get_slug()] ?? '') : '');
+                            : ($perfume_card_details[$product->get_slug()] ?? $catalog_details[$product->get_slug()] ?? '');
+                        if ($category_buying_profile && $drawer_listing) {
+                            $drawer_product = vpn_drawer_product_profile(get_the_ID());
+                            $card_detail = $drawer_product['audience'] ?? $card_detail;
+                        }
                         ?>
 
                         <article <?php wc_product_class('custom-product-card', $product); ?> data-product-card>
@@ -221,15 +248,19 @@ update_post_thumbnail_cache($product_query);
                                     ?>
                                     <?php endif; ?>
                                 </span>
-                                <?php if ($perfume_listing || $rigid_listing) : ?>
-                                    <div class="custom-product-body">
-                                        <h3 id="<?php echo esc_attr($product_title_id); ?>" class="custom-product-title"><?php the_title(); ?></h3>
+                                <div class="custom-product-body">
+                                    <?php if ($perfume_listing || $rigid_listing || $category_buying_profile) : ?>
+                                        <h3 id="<?php echo esc_attr($product_title_id); ?>" class="custom-product-title"><?php
+                                        if ($category_buying_profile) {
+                                            echo esc_html(vpn_category_buying_card_title(get_the_title()));
+                                        } else {
+                                            the_title();
+                                        }
+                                        ?></h3>
                                         <?php if ($card_detail) : ?>
                                             <span id="<?php echo esc_attr($product_title_id . '-detail'); ?>" class="custom-product-detail"><?php echo esc_html($card_detail); ?></span>
                                         <?php endif; ?>
-                                    </div>
-                                <?php else : ?>
-                                    <span class="custom-product-body">
+                                    <?php else : ?>
                                         <h2 id="<?php echo esc_attr($product_title_id); ?>" class="custom-product-title"><?php
                                             if ($pizza_listing && 'custom-fold-flat-pizza-delivery-box-full-color-print' === get_post_field('post_name', get_the_ID())) {
                                                 echo esc_html('Custom Printed Pizza Box');
@@ -237,8 +268,8 @@ update_post_thumbnail_cache($product_query);
                                         ?></h2>
                                         <?php $drawer_product = $drawer_listing ? vpn_drawer_product_profile(get_the_ID()) : array(); ?>
                                         <?php if ($drawer_product) : ?><span class="custom-product-detail"><?php echo esc_html($drawer_product['audience']); ?></span><?php endif; ?>
-                                    </span>
-                                <?php endif; ?>
+                                    <?php endif; ?>
+                                </div>
                             </a>
                             <?php if ($pizza_listing) : ?>
                                 <div class="vpc-card-actions"><a class="vpc-button" href="<?php echo esc_url(home_url('/custom-pizza-boxes-manufacturer/#vpb-quote')); ?>">Request a quote →</a><a class="vpc-secondary" href="<?php echo esc_url($product_link); ?>">View details →</a></div>

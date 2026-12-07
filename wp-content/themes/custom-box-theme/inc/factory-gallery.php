@@ -24,31 +24,27 @@ function custom_box_factory_gallery_context(): array {
         return array();
     }
     $term = get_queried_object();
+    $profile = vpn_current_category_buying_profile();
+    if ($profile) {
+        [$title, $description, $images] = $profile['shop'];
+        $images = array_merge(
+            array($images[0], 'factory-aerial'),
+            array_slice($images, 1),
+            array('finishing', 'printing', 'storage', 'cutting')
+        );
+        return array(
+            'title' => $title,
+            'description' => $description,
+            'images' => array_slice(array_unique($images), 0, 6),
+            'featured_overview' => true,
+        );
+    }
     $contexts = array(
-        'folding-carton-boxes' => array(
-            'title' => 'Printing and Converting Equipment',
-            'description' => 'Folding carton planning starts with your dieline, artwork, material and finish. Discuss these production stages with our team and approve the carton construction before placing a bulk order.',
-            'images' => array('printing', 'laminating', 'die-cutting'),
-        ),
         'rigid-boxes' => array(
             'title' => 'Inside the VPN Packaging Workshop in Vietnam',
             'description' => 'See the production floor, paper cutting equipment, box finishing workstations and carton storage at our Ho Chi Minh City workshop.',
             'images' => array('production-floor-overview', 'factory-aerial', 'finishing', 'cutting', 'printing', 'storage'),
-        ),
-        'drawer-boxes' => array(
-            'title' => 'Cutting, Box Finishing and Carton Storage',
-            'description' => 'Discuss your drawer, sleeve and insert layout alongside the material and finishing choices. Our team can review your product dimensions and prepare the sample plan for your packaging project.',
-            'images' => array('die-cutting', 'finishing', 'storage'),
-        ),
-        'bakery-packaging-boxes' => array(
-            'title' => 'Printing and Die-Cutting at the VPN Workshop',
-            'description' => 'See equipment in our paper-packaging workshop. For a bakery box order, tell us whether the box will touch the food, what goes inside and how it will be packed. We can review the material and construction with you.',
-            'images' => array('printing', 'die-cutting'),
-        ),
-        'cosmetic-paper-boxes' => array(
-            'title' => 'Printing and Finishing at the VPN Workshop',
-            'description' => 'These photos show our paper-packaging workshop. Review colour and fine print on the actual board, and check the fit of the filled bottle or jar before approving your cosmetic carton.',
-            'images' => array('printing', 'finishing'),
+            'featured_overview' => true,
         ),
         'perfume-packaging-boxes' => array(
             'title' => 'Inside the VPN Paper Packaging Workshop',

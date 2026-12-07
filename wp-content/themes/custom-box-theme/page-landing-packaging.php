@@ -467,7 +467,17 @@ $faqs = vpn_packaging_supplier_faqs();
     </section>
 
     <section class="vpn-packaging-section vpn-packaging-quote" id="factory-quote">
-        <?php get_template_part('template-parts/home/quote-form', null, array('product_value'=>'Custom paper packaging enquiry','quote_source'=>'packaging_supplier_landing','form_location'=>'manufacturer-page','current_page_url'=>$landing_url)); ?>
+        <?php
+        $box_category = isset($_GET['box_category']) && is_string($_GET['box_category']) ? sanitize_key(wp_unslash($_GET['box_category'])) : '';
+        $quote_profile = vpn_category_buying_profile($box_category);
+        $quote_product = $quote_profile ? $quote_profile['heading'] : 'Custom paper packaging enquiry';
+        get_template_part('template-parts/home/quote-form', null, array(
+            'product_value' => $quote_product,
+            'quote_source' => 'packaging_supplier_landing',
+            'form_location' => 'manufacturer-page',
+            'current_page_url' => $landing_url,
+        ));
+        ?>
     </section>
 
     <section class="vpn-packaging-section">
