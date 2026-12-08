@@ -11,6 +11,11 @@ defined('ABSPATH') || exit;
 function custom_box_post_sync_registry(): array
 {
     return array(
+        'inc/retail-paper-bag-sizes-post-sync.php' => array(
+            'version' => '2026-12-08-retail-bag-sizes-v1',
+            'option' => 'custom_box_retail_bag_size_guide_sync_version',
+            'slug' => 'paper-bag-sizes-retail-chains',
+        ),
         'inc/magnetic-closure-box-sample-post-sync.php' => array(
             'version' => '2026-11-17-v1',
             'option' => 'custom_box_magnetic_guide_sync_version',
