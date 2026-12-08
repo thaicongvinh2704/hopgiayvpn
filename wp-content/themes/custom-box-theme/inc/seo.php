@@ -891,8 +891,20 @@ function custom_box_rank_math_json_ld($data) {
     $is_non_article_page = (is_page() || $is_front_page || is_home() || (function_exists('is_product_taxonomy') && is_product_taxonomy())) && !is_singular('post') && !$is_product_page;
     $product = $is_product_page && function_exists('wc_get_product') ? wc_get_product(get_queried_object_id()) : null;
     $has_product_schema = false;
-    $paper_bag_organization_key = null;
-    $paper_bag_business_schema = $is_paper_bag_landing ? custom_box_get_business_schema() : array();
+    $publisher = isset($data['publisher']) && is_array($data['publisher']) ? $data['publisher'] : array();
+    $organization = $is_front_page
+        ? custom_box_get_home_business_schema($publisher)
+        : array_replace($publisher, custom_box_get_business_schema());
+    $organization_reference = array('@id' => $organization['@id']);
+
+    if ($is_paper_bag_landing) {
+        $organization['areaServed'] = 'Vietnam';
+        $organization['contactPoint'][0]['areaServed'] = 'Vietnam';
+    }
+
+    if ($is_packaging_money_page || $is_paper_box_manufacturer_page) {
+        $organization['inLanguage'] = 'en-US';
+    }
 
     foreach ($data as $key => $entity) {
         if (!is_array($entity)) {
@@ -902,29 +914,16 @@ function custom_box_rank_math_json_ld($data) {
         $types = isset($entity['@type']) ? (array) $entity['@type'] : array();
         $is_product_schema = array_intersect($types, array('Product', 'WooCommerceProduct', 'ProductGroup'));
 
-        if ($is_paper_bag_landing && in_array('Organization', $types, true)) {
-            if (null !== $paper_bag_organization_key) {
-                unset($data[$key]);
-                continue;
-            }
-
-            $paper_bag_organization_key = $key;
-            $data[$key] = array_merge($entity, $paper_bag_business_schema);
-            $data[$key]['@id'] = home_url('/#organization');
-            $data[$key]['name'] = 'VPN Paper Box';
-            $data[$key]['legalName'] = 'Công ty TNHH Quảng Cáo VPN';
-            $data[$key]['areaServed'] = 'Vietnam';
-            if (!empty($data[$key]['contactPoint']) && is_array($data[$key]['contactPoint'])) {
-                foreach ($data[$key]['contactPoint'] as $contact_point_key => $contact_point) {
-                    if (is_array($contact_point)) {
-                        $data[$key]['contactPoint'][$contact_point_key]['areaServed'] = 'Vietnam';
-                    }
-                }
-            }
+        if ('publisher' !== $key && ($entity['@id'] ?? null) === $organization['@id'] && array_intersect($types, array('Organization', 'LocalBusiness'))) {
+            unset($data[$key]);
+            continue;
         }
 
-        if ($is_paper_bag_landing && in_array('WebSite', $types, true)) {
-            $data[$key]['name'] = 'VPN Paper Box';
+        if (in_array('WebSite', $types, true)) {
+            $data[$key]['publisher'] = $organization_reference;
+            if ($is_paper_bag_landing) {
+                $data[$key]['name'] = 'VPN Paper Box';
+            }
         }
 
         if ($is_packaging_money_page || $is_paper_box_manufacturer_page) {
@@ -989,26 +988,11 @@ function custom_box_rank_math_json_ld($data) {
         );
     }
 
-    if ($is_front_page) {
-        $publisher = isset($data['publisher']) && is_array($data['publisher']) ? $data['publisher'] : array();
-        $data['publisher'] = custom_box_get_home_business_schema($publisher);
-        $organization = array('@id' => $data['publisher']['@id']);
+    // Rank Math rewrites identifiers for schema-* keys to the current page URL.
+    $data['publisher'] = $organization;
 
-        if (isset($data['WebSite']) && is_array($data['WebSite'])) {
-            $data['WebSite']['publisher'] = $organization;
-        }
-        if (isset($data['WebPage']) && is_array($data['WebPage'])) {
-            $data['WebPage']['about'] = $organization;
-        }
-    } elseif (!$is_paper_bag_landing) {
-        $data['schema-customBoxOrganization'] = custom_box_get_business_schema();
-    } elseif (null === $paper_bag_organization_key) {
-        $data['schema-customBoxOrganization'] = $paper_bag_business_schema;
-        $data['schema-customBoxOrganization']['@id'] = home_url('/#organization');
-    }
-
-    if (($is_packaging_money_page || $is_paper_box_manufacturer_page) && isset($data['schema-customBoxOrganization'])) {
-        $data['schema-customBoxOrganization']['inLanguage'] = 'en-US';
+    if ($is_front_page && isset($data['WebPage']) && is_array($data['WebPage'])) {
+        $data['WebPage']['about'] = $organization_reference;
     }
 
     return $data;

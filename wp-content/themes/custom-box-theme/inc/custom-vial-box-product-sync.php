@@ -1424,6 +1424,7 @@ function custom_box_custom_vial_boxes_schema(): array
         ),
         'manufacturer' => array(
             '@type'   => 'Organization',
+            '@id'     => home_url('/#organization'),
             'name'    => 'VPN Paper Box Manufacturer',
             'address' => array(
                 '@type'           => 'PostalAddress',
@@ -1466,6 +1467,7 @@ function custom_box_custom_vial_boxes_rank_math_json_ld($data)
 
     $schema = custom_box_custom_vial_boxes_schema();
     unset($schema['@context']);
+    $schema['manufacturer'] = array('@id' => $schema['manufacturer']['@id']);
 
     $has_product_schema = false;
 
