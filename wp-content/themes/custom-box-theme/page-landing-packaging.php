@@ -519,7 +519,10 @@ $faqs = vpn_packaging_supplier_faqs();
         <?php
         $box_category = isset($_GET['box_category']) && is_string($_GET['box_category']) ? sanitize_key(wp_unslash($_GET['box_category'])) : '';
         $quote_profile = function_exists('vpn_category_buying_profile') ? vpn_category_buying_profile($box_category) : array();
-        $quote_product = $quote_profile ? $quote_profile['heading'] : 'Custom paper packaging enquiry';
+        $buying_page = $box_category && function_exists('vpn_packaging_buying_pages')
+            ? (vpn_packaging_buying_pages()[$box_category] ?? array())
+            : array();
+        $quote_product = $quote_profile['heading'] ?? $buying_page['quote_product'] ?? 'Custom paper packaging enquiry';
         get_template_part('template-parts/home/quote-form', null, array(
             'product_value' => $quote_product,
             'quote_source' => 'packaging_supplier_landing',

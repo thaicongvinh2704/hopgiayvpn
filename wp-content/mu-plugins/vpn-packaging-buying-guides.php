@@ -122,6 +122,27 @@ function vpn_packaging_buying_pages(): array {
             'file' => 'gift-set-mailer.html',
             'reviewed_content' => '3dcb190c2c435ca295633a9e30c4fd4cec323437ce9e9d02dfa9784ec8ff1cf6',
         ],
+        'paper-tube-packaging' => [
+            'heading' => 'Paper Tube Packaging',
+            'guide' => 'packaging-buying-guide',
+            'anchor' => 'paper-tube-styles',
+            'title' => 'Custom Paper Tube Packaging from Vietnam | VPN',
+            'description' => 'Order custom paper tube packaging from Vietnam. Compare printed cylinder boxes for retail gifts and packaged products, then share your size for a quote.',
+            'intro' => 'Order custom paper tube packaging from VPN in Vietnam. Compare printed paper tubes and round paper packaging boxes for tea, coffee, candles and retail gifts. Choose the tube and lid around the finished product before approving the print.',
+            'cta_label' => 'Request a Paper Tube Quote',
+            'quote_path' => '/custom-packaging-boxes-manufacturer/?box_category=paper-tube-packaging#factory-quote',
+            'quote_product' => 'Custom paper tube packaging',
+            'comparison' => 'Choose a paper tube for your product',
+            'formats' => [
+                'custom-tea-paper-tube-packaging' => ['Paper tube for tea', 'Measure the sealed pouch or packet stack at its widest point. Check that the lid closes and the customer can remove the contents.', 'Custom tea paper tube packaging'],
+                'custom-coffee-paper-tube-packaging' => ['Paper tube for coffee', 'Size the cylinder around the filled inner pack, including seams and a valve if present. Agree which way the artwork should face.', 'Custom coffee paper tube packaging'],
+                'custom-candle-paper-tube-box' => ['Paper tube for candles', 'Measure the widest point of the jar and its total height with the lid on. Check the loaded sample for room to lift the jar out.', 'Custom candle paper tube box'],
+                'custom-cylindrical-paper-tube-box' => ['Printed cylinder gift box', 'Check where the wrap seam meets the artwork. If the gift needs internal support, approve it with the packed item in place.', 'Custom printed cylindrical paper tube box'],
+            ],
+            'sample_heading' => 'Check inside diameter, usable height and lid fit',
+            'sample' => 'Use the widest part of the finished item to specify the inside diameter. Measure usable height with the lid seated, then check lid overlap and how the item slides in and lifts out. For food, tell us whether it is already sealed or would touch the tube. Confirm the inner pack or liner for the intended use and agree any barrier requirements before approving the sample.',
+            'quote' => 'Send the inside diameter and usable height if known, finished product dimensions and filled weight, preferred lid, artwork or print finish, quantity by size and design, and delivery destination. The general minimum starts at 1,000 pieces. Confirm the minimum for each size and print version in the quote.',
+        ],
         'cosmetic-paper-boxes' => [
             'heading' => 'Custom Cosmetic Packaging Boxes',
             'hero_alt' => 'Blue cosmetic drawer box with a ribbon pull, fitted insert and floral sleeve',
@@ -207,7 +228,7 @@ add_action('wp_enqueue_scripts', static function () {
 
 add_action('template_redirect', static function () {
     if (!is_tax('product_cat', 'perfume-packaging-boxes')
-        && (!is_tax('product_cat', ['cosmetic-paper-boxes', 'bird-nest-packaging-boxes']) || !vpn_packaging_current_buying_page())) {
+        && (!is_tax('product_cat', ['cosmetic-paper-boxes', 'bird-nest-packaging-boxes', 'paper-tube-packaging']) || !vpn_packaging_current_buying_page())) {
         return;
     }
 

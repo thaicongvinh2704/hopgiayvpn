@@ -326,7 +326,9 @@ if (isset($buying_profile['guide'])) {
     $archive_hero_alt = $buying_profile['hero_alt'] ?? $archive_hero_alt;
     $archive_primary_cta = array(
         'label' => $buying_profile['cta_label'] ?? 'Request a Quote',
-        'url'   => home_url($archive_is_perfume ? ($buying_profile['quote_path'] ?? '/contact/#quote') : '/contact/#quote'),
+        'url'   => home_url(($archive_is_perfume || !empty($buying_profile['quote_product']))
+            ? ($buying_profile['quote_path'] ?? '/contact/#quote')
+            : '/contact/#quote'),
     );
     $archive_secondary_cta = array('label' => 'Compare Box Styles', 'url' => '#' . $buying_profile['anchor']);
     $archive_hero_proof_points = $buying_profile['proof_points'] ?? $archive_hero_proof_points;
@@ -366,7 +368,10 @@ if ($category_buying_profile) {
 }
 
 $archive_workshop_url = custom_box_factory_gallery_context() ? '#manufacturing-workshop' : '';
-$archive_quote_url = ($category_buying_profile || $archive_workshop_url || $archive_is_perfume || $archive_is_rigid) ? ($archive_primary_cta['url'] ?? '') : '';
+$archive_quote_url = ($category_buying_profile || !empty($buying_profile['quote_product']) || $archive_workshop_url
+    || $archive_is_perfume || $archive_is_rigid)
+    ? ($archive_primary_cta['url'] ?? '')
+    : '';
 
 $archive_context = compact(
     'current_term',
