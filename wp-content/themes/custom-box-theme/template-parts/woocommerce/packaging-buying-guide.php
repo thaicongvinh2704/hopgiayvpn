@@ -3,6 +3,7 @@
 defined('ABSPATH') || exit;
 
 $profile = $args['buying_profile'];
+$quote_path = isset($profile['quote_product']) ? $profile['quote_path'] : '/contact/#quote';
 ?>
 <section id="<?php echo esc_attr($profile['anchor']); ?>" class="product-category-copy-section">
     <div class="container">
@@ -32,7 +33,11 @@ $profile = $args['buying_profile'];
             <p><?php echo esc_html($profile['sample']); ?></p>
             <h3>What to send for a bulk quote</h3>
             <p><?php echo esc_html($profile['quote']); ?></p>
-            <p><a href="<?php echo esc_url(home_url('/contact/#quote')); ?>">Request a custom packaging quote</a> or <a href="<?php echo esc_url(home_url('/about/')); ?>">see VPN's packaging factory in Vietnam</a>.</p>
+            <?php if (!empty($profile['related_category'])) : ?>
+                <?php [$related_path, $related_label] = $profile['related_category']; ?>
+                <p>Need bags for bread or pastries? Browse <a href="<?php echo esc_url(home_url($related_path)); ?>"><?php echo esc_html($related_label); ?></a>.</p>
+            <?php endif; ?>
+            <p><a href="<?php echo esc_url(home_url($quote_path)); ?>">Request a custom packaging quote</a> or <a href="<?php echo esc_url(home_url('/about/')); ?>">see VPN's packaging factory in Vietnam</a>.</p>
         </div>
     </div>
 </section>

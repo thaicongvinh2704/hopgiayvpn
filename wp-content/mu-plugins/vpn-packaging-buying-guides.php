@@ -143,6 +143,27 @@ function vpn_packaging_buying_pages(): array {
             'sample' => 'Use the widest part of the finished item to specify the inside diameter. Measure usable height with the lid seated, then check lid overlap and how the item slides in and lifts out. For food, tell us whether it is already sealed or would touch the tube. Confirm the inner pack or liner for the intended use and agree any barrier requirements before approving the sample.',
             'quote' => 'Send the inside diameter and usable height if known, finished product dimensions and filled weight, preferred lid, artwork or print finish, quantity by size and design, and delivery destination. The general minimum starts at 1,000 pieces. Confirm the minimum for each size and print version in the quote.',
         ],
+        'food-paper-boxes' => [
+            'heading' => 'Custom Paper Food Packaging Boxes',
+            'guide' => 'packaging-buying-guide',
+            'anchor' => 'kraft-food-packaging-boxes',
+            'title' => 'Custom Paper Food Packaging Boxes from Vietnam | VPN',
+            'description' => 'Order custom paper food boxes from Vietnam for bakery, takeaway and retail. Compare kraft box styles and request a quote by size, artwork and quantity.',
+            'intro' => 'VPN makes custom paper food packaging boxes in Vietnam for bakery, takeaway and retail orders. Compare kraft clamshells, sandwich wedges and window boxes by the food size, the way it will be packed and how customers will carry it.',
+            'cta_label' => 'Request a Food Box Quote',
+            'quote_path' => '/custom-packaging-boxes-manufacturer/?box_category=food-paper-boxes#factory-quote',
+            'quote_product' => 'Custom paper food packaging boxes',
+            'comparison' => 'Custom Kraft Food Packaging Boxes',
+            'formats' => [
+                'custom-kraft-burger-clamshell-boxes' => ['Kraft burger clamshell', 'Check the bun diameter, topping height and lid clearance with the filled burger. Specify any liner and how the box will be carried.', 'Custom kraft burger clamshell box'],
+                'custom-kraft-sandwich-wedge-boxes-with-window' => ['Kraft sandwich wedge', 'Measure the thickest filled sandwich and check the closure. Decide which face should show through the window.', 'Custom kraft sandwich wedge box with window'],
+                'custom-kraft-bakery-box-with-window' => ['Kraft bakery window box', 'Measure the base and the highest decoration. Check how staff load the box and how the closed box fits inside a carry bag.', 'Custom kraft bakery box with window'],
+            ],
+            'sample_heading' => 'Approve the sample with the food and its liner',
+            'sample' => 'Tell us whether the box will touch the food or hold a wrapped product. Share any liner and the packing, holding and delivery conditions so the material can be reviewed for that setup. Load the sample and check that the lid, window and closure work as intended.',
+            'quote' => 'Send the food dimensions, use and contact conditions, the quantity by size or artwork, and the delivery destination. Include a liner or window specification if your team already has one.',
+            'related_category' => ['/products/custom-bakery-bread-paper-bags/', 'Custom bakery and bread paper bags'],
+        ],
         'cosmetic-paper-boxes' => [
             'heading' => 'Custom Cosmetic Packaging Boxes',
             'hero_alt' => 'Blue cosmetic drawer box with a ribbon pull, fitted insert and floral sleeve',
@@ -228,7 +249,8 @@ add_action('wp_enqueue_scripts', static function () {
 
 add_action('template_redirect', static function () {
     if (!is_tax('product_cat', 'perfume-packaging-boxes')
-        && (!is_tax('product_cat', ['cosmetic-paper-boxes', 'bird-nest-packaging-boxes', 'paper-tube-packaging']) || !vpn_packaging_current_buying_page())) {
+        && (!is_tax('product_cat', ['cosmetic-paper-boxes', 'bird-nest-packaging-boxes', 'paper-tube-packaging', 'food-paper-boxes'])
+            || !vpn_packaging_current_buying_page())) {
         return;
     }
 
