@@ -93,7 +93,7 @@ $faqs = vpn_packaging_supplier_faqs();
             <div class="vpn-packaging-hero-copy">
                 <nav class="vpn-supplier-breadcrumb" aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a><span aria-hidden="true">/</span><span aria-current="page">Custom packaging manufacturer</span></nav>
                 <h1>Custom Packaging Manufacturer in Vietnam</h1>
-                <p>VPN Paper Box makes rigid boxes, folding cartons, corrugated mailers and printed paper bags in Ho Chi Minh City. Choose the structure, print and inserts for your product.</p>
+                <p>VPN is a custom paper packaging manufacturer in Vietnam producing made-to-order rigid boxes, folding cartons and corrugated mailers for B2B buyers. Our team in Ho Chi Minh City can help you choose the structure, print and inserts for your product, including options for printed paper bags.</p>
                 <div class="vpn-packaging-actions">
                     <a class="btn-primary" href="<?php echo esc_url($quote_url); ?>">Request a Factory Quote</a>
                     <a class="btn-outline" href="#packaging-categories">View Packaging Categories</a>
@@ -319,6 +319,8 @@ $faqs = vpn_packaging_supplier_faqs();
             </div>
             <div class="vpn-supplier-resources">
                 <a href="<?php echo esc_url(home_url('/products/drawer-boxes/')); ?>">Drawer boxes with inserts <span aria-hidden="true">↗</span></a>
+                <a href="<?php echo esc_url(home_url('/products/paper-tube-packaging/')); ?>">Custom Paper Tube Packaging <span aria-hidden="true">↗</span></a>
+                <a href="<?php echo esc_url(home_url('/products/food-paper-boxes/')); ?>">Paper Food Packaging Boxes <span aria-hidden="true">↗</span></a>
                 <a href="<?php echo esc_url($fallback_products_url); ?>">Browse all packaging categories <span aria-hidden="true">↗</span></a>
             </div>
         </div>

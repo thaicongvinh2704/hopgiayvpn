@@ -359,11 +359,11 @@ function custom_box_redirect_legacy_broken_urls() {
 add_action('init', 'custom_box_redirect_legacy_broken_urls', 1);
 
 function custom_box_get_packaging_money_page_title() {
-    return 'Custom Packaging Manufacturer in Vietnam | VPN';
+    return 'Custom Paper Packaging Manufacturer in Vietnam | VPN';
 }
 
 function custom_box_get_packaging_money_page_description() {
-    return 'Source custom rigid boxes, folding cartons and corrugated mailers from Vietnam. General MOQ starts at 1,000 units. Request a factory quote from VPN.';
+    return 'Source custom paper packaging from Vietnam, including rigid boxes, folding cartons and printed mailers. General MOQ 1,000 units. Request a factory quote.';
 }
 
 function custom_box_get_paper_box_manufacturer_page_title() {
