@@ -20,6 +20,21 @@ AddOutputFilterByType DEFLATE text/plain text/css text/html text/xml application
 </IfModule>
 # END VPN Static Asset Performance
 
+# BEGIN VPN Agent Discovery
+# Serve these public files directly and keep them out of search results.
+<IfModule mod_headers.c>
+<FilesMatch "^(llms\.txt|ard\.json)$">
+Header set X-Robots-Tag "noindex, nofollow"
+</FilesMatch>
+<Files "llms.txt">
+Header set Cache-Control "public, no-cache"
+</Files>
+<Files "ard.json">
+Header set Cache-Control "public, max-age=3600"
+</Files>
+</IfModule>
+# END VPN Agent Discovery
+
 # BEGIN WordPress
 <IfModule mod_rewrite.c>
 RewriteEngine On

@@ -1,5 +1,8 @@
 wp-config.php
 wp-config-*.php
+# Generated from WordPress content by the VPN directory MU plugin.
+/llms.txt
+/vpn-llms-*.tmp
 # Local-only MU adapters stay on the developer's machine, never in deployments.
 /wp-content/mu-plugins/hopgiayvpn-live-chat-local-demo.php
 /wp-content/mu-plugins/hopgiayvpn-chat-verification-local.php

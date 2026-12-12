@@ -1,0 +1,49 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:hopgiayvpn.com:packaging-directory",
+      "displayName": "VPN Paper Box packaging directory",
+      "description": "Product categories for buyers sourcing custom paper packaging from Vietnam.",
+      "type": "application/ld+json",
+      "representativeQueries": [
+        "Which rigid boxes and folding cartons does VPN Paper Box manufacture in Vietnam?",
+        "Where can I compare paper tubes and printed paper bags?",
+        "Where can I find corrugated mailers and pizza boxes?"
+      ],
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Packaging by format",
+        "url": "https://hopgiayvpn.com/products/",
+        "itemListElement": [
+          { "@type": "CollectionPage", "name": "Rigid boxes", "url": "https://hopgiayvpn.com/products/rigid-boxes/" },
+          { "@type": "CollectionPage", "name": "Folding cartons", "url": "https://hopgiayvpn.com/products/folding-carton-boxes/" },
+          { "@type": "CollectionPage", "name": "Paper tube packaging", "url": "https://hopgiayvpn.com/products/paper-tube-packaging/" },
+          { "@type": "CollectionPage", "name": "Corrugated mailer boxes", "url": "https://hopgiayvpn.com/products/corrugated-mailer-boxes/" },
+          { "@type": "WebPage", "name": "Custom paper bags", "url": "https://hopgiayvpn.com/custom-paper-bags-manufacturer/" },
+          { "@type": "CollectionPage", "name": "Pizza boxes", "url": "https://hopgiayvpn.com/products/pizza-boxes/" }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:hopgiayvpn.com:packaging-quote-guide",
+      "displayName": "Packaging quote checklist",
+      "description": "Information to prepare before requesting a custom packaging quote through the factory's contact form.",
+      "type": "application/json",
+      "representativeQueries": [
+        "What measurements do I need for a custom box quote?",
+        "Where can I request a wholesale packaging quote from VPN Paper Box?"
+      ],
+      "data": {
+        "quotePage": "https://hopgiayvpn.com/contact/#quote",
+        "manufacturer": "https://hopgiayvpn.com/about/",
+        "suggestedDetails": [
+          "Packaging format and product dimensions with units",
+          "Quantity for each size and artwork version",
+          "Material, printing and finishing preferences",
+          "Delivery destination and requested delivery date"
+        ]
+      }
+    }
+  ]
+}
