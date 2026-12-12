@@ -75,12 +75,13 @@ function vpn_email_popup_legacy_inbox() {
         if (!class_exists('VPN_Chat_Email_Quote')) { wp_send_json_error(array('status' => 'unavailable'), 503); }
         if (!isset($_POST['custom_box_quote_nonce']) || !is_string($_POST['custom_box_quote_nonce']) || !wp_verify_nonce(wp_unslash($_POST['custom_box_quote_nonce']), 'custom_box_quote_form')) { throw new VPN_Chat_Fault('invalid', 400); }
         $p = [];
-        foreach (['email', 'message', 'product_name', 'current_page_url', 'vpn_quote_guard'] as $key) {
+        foreach (['email', 'message', 'product_name', 'current_page_url', 'vpn_quote_guard', 'form_location'] as $key) {
             if (isset($_POST[$key]) && !is_string($_POST[$key])) { throw new VPN_Chat_Fault('invalid_text'); }
             $p[$key] = wp_unslash($_POST[$key] ?? '');
         }
         $payload = ['email' => $p['email'], 'message' => $p['message'], 'product_title' => mb_substr($p['product_name'], 0, 160),
             'source_path' => wp_parse_url($p['current_page_url'], PHP_URL_PATH) ?: '', 'guard' => $p['vpn_quote_guard']];
+        if ($p['form_location'] !== '') { $payload['form_location'] = $p['form_location']; }
         $payload['client_message_id'] = 'popup-' . substr(hash_hmac('sha256', wp_json_encode($payload) . $_POST['custom_box_quote_nonce'], wp_salt('nonce')), 0, 32);
         $r = new WP_REST_Request('POST', '/vpn-chat/v1/guest/email-quote');
         $r->set_header('origin', wp_unslash($_SERVER['HTTP_ORIGIN'] ?? ''));

@@ -47,6 +47,7 @@ try {
     pi_check(pi_rest('guest/email-quote', $payload + ['attachments' => []], $a)->get_status() === 400, 'Attachments rejected');
     pi_check(pi_rest('guest/email-quote', array_merge($payload, ['message' => str_repeat('x', 1001)]), $a)->get_status() === 400, 'Oversized details rejected');
     pi_check(pi_count('conversations') === 0, 'Invalid attempts leave no conversation');
+    $payload['form_location'] = 'sitewide_email_popup';
     $r = pi_rest('guest/email-quote', $payload, $a); $receipt = $r->get_data();
     pi_check($r->get_status() === 200 && $receipt['saved'] === true, 'Valid quote saved without Google or SMTP');
     pi_check((bool) preg_match('/^vpn-inbox-[a-f0-9-]{36}-1$/', $receipt['receipt']), 'Receipt references committed inbox message');
@@ -61,11 +62,16 @@ try {
     $admin = get_user_by('login', 'chat-test-manager');
     $inbox = pi_rest('agent/sync', ['filter' => 'inbox', 'id' => $id, 'cursor' => 0], null, [], $admin->ID);
     pi_check($inbox->get_status() === 200 && in_array($id, array_column($inbox->get_data()['list'], 'id')), 'Request appears in the existing customer inbox');
+    pi_check(json_decode($c['metadata'], true)['form_location'] === 'sitewide_email_popup', 'Popup location saved');
     $same = pi_rest('guest/email-quote', $payload, $b)->get_data();
     pi_check($same['id'] !== $id, 'Identical unverified email never merges different customers');
     $next = array_merge($payload, ['client_message_id' => 'popup-' . bin2hex(random_bytes(16)), 'message' => 'Second brief']);
+    $next['form_location'] = 'kraft_bakery_category_rfq';
     $second = pi_rest('guest/email-quote', $next, $a)->get_data();
     pi_check($second['id'] === $id && $second['seq'] === 2 && pi_count('conversations') === 2, 'Existing visitor conversation receives the new enquiry');
+    $second_body = $wpdb->get_var($wpdb->prepare('SELECT body FROM ' . VPN_Chat_Store::table('messages') . ' WHERE conversation_id=%d AND seq=2', $c['id']));
+    pi_check(str_contains($second_body, '(Kraft paper bag category)'), 'Kraft location visible in an existing popup conversation');
+    pi_check(json_decode(VPN_Chat_Store::conversation($id)['metadata'], true)['form_location'] === 'sitewide_email_popup', 'Original conversation attribution retained');
     // A later reassignment/SLA worker must not resurrect company mail for a popup-only conversation.
     VPN_Chat_Store::insert('outbox', ['conversation_id' => $c['id'], 'dedup_key' => 'test-popup', 'due_at' => gmdate('Y-m-d H:i:s', time() - 10)]);
     VPN_Chat_Jobs::run();
@@ -75,6 +81,11 @@ try {
     $legacy = json_decode(shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' legacy ' . escapeshellarg($arg)), true);
     pi_check(($legacy['success'] ?? false) && preg_match('/^vpn-quote-\d+$/', $legacy['data']['receipt'] ?? ''), 'Cached old popup returns its compatible receipt');
     pi_check(pi_count('conversations') === 3 && (int) get_option('vpn_test_mail_count', 0) === $mail_before, 'Cached old popup saves to inbox without company mail');
+    $kraft = pi_rest('guest/email-quote', $next, pi_guest())->get_data();
+    $meta = json_decode(VPN_Chat_Store::conversation($kraft['id'])['metadata'], true);
+    pi_check($meta['form_location'] === 'kraft_bakery_category_rfq' && $meta['utm_source'] === 'google', 'New Kraft conversation retains both location and UTM');
+    $unknown = pi_rest('guest/email-quote', array_merge($payload, ['form_location' => 'not_a_known_form']), pi_guest())->get_data();
+    pi_check(!isset(json_decode(VPN_Chat_Store::conversation($unknown['id'])['metadata'], true)['form_location']), 'Unrecognized location ignored');
     $before = pi_count('conversations'); $rollback_guest = pi_guest();
     $fail = static fn($sql) => str_starts_with($sql, 'INSERT INTO `' . VPN_Chat_Store::table('messages') . '`') ? 'INSERT INTO missing_popup_test_table (x) VALUES (1)' : $sql;
     add_filter('query', $fail); $wpdb->suppress_errors(true);

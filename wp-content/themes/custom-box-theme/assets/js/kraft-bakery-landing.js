@@ -79,6 +79,7 @@
             'Project details: ' + form.elements.message.value.trim()].join('\n');
         const payload = {email: form.elements.email.value.trim(), message: detail.slice(0, 1000),
             product_title: 'Bread, bakery and SOS paper bags — wholesale enquiry', source_path: location.pathname,
+            form_location: form.elements.form_location?.value || 'kraft_bakery_category_rfq',
             guard: form.elements.vpn_quote_guard.value, metadata: {}};
         for (const key of ['utm_source', 'utm_medium', 'utm_campaign']) {
             if (typeof attribution[key] === 'string') payload.metadata[key] = attribution[key].slice(0, 100);

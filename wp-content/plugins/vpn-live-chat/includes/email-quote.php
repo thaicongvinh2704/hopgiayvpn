@@ -27,7 +27,11 @@ final class VPN_Chat_Email_Quote {
         $path = VPN_Chat_Security::source($p['source_path'] ?? '');
         $guard = $p['guard'] ?? '';
         if (!is_string($guard) || $guard !== '') { throw new VPN_Chat_Fault('invalid_request'); }
-        $body = "Packaging quote request (website popup)\nEmail: " . $email;
+        $location = $p['form_location'] ?? '';
+        if (!in_array($location, ['kraft_bakery_category_rfq', 'sitewide_email_popup'], true)) { $location = ''; }
+        // One conversation can contain requests from both forms. Label each individual message.
+        $label = $location === 'kraft_bakery_category_rfq' ? 'Kraft paper bag category' : 'website popup';
+        $body = "Packaging quote request ($label)\nEmail: " . $email;
         if ($title !== '') { $body .= "\nProduct / page: " . $title; }
         if ($path !== '') { $body .= "\nSource: " . mb_substr($path, 0, 400); }
         if ($details !== '') { $body .= "\nProject details:\n" . $details; }
@@ -38,6 +42,7 @@ final class VPN_Chat_Email_Quote {
         VPN_Chat_Security::quota('popup:customer:' . $s['customer_id'], VPN_Chat_Settings::get()['conversation_limit'], 600);
         VPN_Chat_Security::quota('popup:ip:' . VPN_Chat_Security::ip(), 100, 600);
         $metadata = ['source' => 'website_email_popup', 'email_notifications' => false];
+        if ($location !== '') { $metadata['form_location'] = $location; }
         foreach (['utm_source', 'utm_medium', 'utm_campaign'] as $key) {
             if (isset($p['metadata'][$key]) && is_string($p['metadata'][$key])) { $metadata[$key] = sanitize_text_field(mb_substr($p['metadata'][$key], 0, 100)); }
         }

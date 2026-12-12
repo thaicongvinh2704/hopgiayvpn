@@ -36,6 +36,7 @@ get_header();
                     <p>Leave your email and estimated quantity. Our team will review your enquiry and contact you as soon as possible.</p>
                     <form id="kb-quote-form" aria-describedby="kb-privacy" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" method="post">
                         <input type="hidden" name="action" value="custom_box_quote_form"><input type="hidden" name="quote_source" value="website_email_popup"><input type="hidden" name="product_name" value="Bread, bakery and SOS paper bag wholesale enquiry"><input type="hidden" name="current_page_url" value="<?php echo esc_url(vpn_kraft_category_url()); ?>">
+                        <input type="hidden" name="form_location" value="kraft_bakery_category_rfq">
                         <?php wp_nonce_field('custom_box_quote_form', 'custom_box_quote_nonce'); ?>
                         <label for="kb-email">Email <span aria-hidden="true">*</span><input id="kb-email" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="254" placeholder="you@company.com"></label>
                         <div class="kb-form-row">

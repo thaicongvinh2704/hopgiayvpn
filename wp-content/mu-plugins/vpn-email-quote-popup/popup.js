@@ -146,6 +146,7 @@ function vpnStartEmailPopup() {
       const metadata = {}, query = new URLSearchParams(location.search);
       for (const field of ['utm_source', 'utm_medium', 'utm_campaign']) if (query.has(field)) metadata[field] = query.get(field).slice(0, 100);
       const payload = { email: form.elements.email.value.trim(), message: form.elements.message.value.trim(),
+        form_location: form.elements.form_location?.value || 'sitewide_email_popup',
         product_title: (document.querySelector('h1')?.textContent.trim() || '').slice(0, 160), source_path: location.pathname, metadata };
       const fingerprint = JSON.stringify(payload);
       if (!pendingQuote || pendingQuote.fingerprint !== fingerprint) pendingQuote = { fingerprint, client: 'popup-' + crypto.randomUUID().replaceAll('-', '') };
