@@ -31,6 +31,38 @@ function store_frame(string $key, string $alt, int $parent): int {
     return (int)$id;
 }
 
+function store_demo(int $parent): string {
+    // WordPress hosts may block direct requests into the plugin directory.
+    $file='hcm-collapsible-rigid-box-demo.mp4';
+    $source=__DIR__.'/'.$file;
+    $sha=hash_file('sha256',$source);
+    $found=get_posts(['post_type'=>'attachment','post_status'=>'inherit','post_parent'=>$parent,
+        'meta_key'=>'_vpn_hcm_demo','meta_value'=>$sha,'fields'=>'ids','numberposts'=>1]);
+    if ($found) {
+        $id=(int)$found[0];
+    } else {
+        $upload=wp_upload_bits($file,null,file_get_contents($source));
+        if (!empty($upload['error'])) throw new \RuntimeException($upload['error']);
+        $id=wp_insert_attachment([
+            'post_title'=>'Ho Chi Minh City collapsible gift box assembly',
+            'post_mime_type'=>'video/mp4','post_status'=>'inherit','post_parent'=>$parent,
+            'meta_input'=>['_vpn_hcm_demo'=>$sha]
+        ],$upload['file'],$parent,true);
+        if (is_wp_error($id)) throw new \RuntimeException($id->get_error_message());
+    }
+    $path=get_attached_file($id);
+    $url=wp_get_attachment_url($id);
+    if (!$url || !is_readable($path) || hash_file('sha256',$path)!==$sha || get_post_mime_type($id)!=='video/mp4') {
+        throw new \RuntimeException('Check the gift box video in the Media Library.');
+    }
+    if (!wp_get_attachment_metadata($id)) {
+        require_once ABSPATH.'wp-admin/includes/media.php';
+        require_once ABSPATH.'wp-admin/includes/image.php';
+        wp_update_attachment_metadata($id,wp_generate_attachment_metadata($id,$path));
+    }
+    return $url;
+}
+
 function figure(string $url,string $alt,string $caption,int $width,int $height): string {
     return sprintf('<figure><img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>',
         esc_url($url),$width,$height,esc_attr($alt),esc_html($caption));
@@ -88,7 +120,7 @@ function create_box(): int {
     }
     $media=[];
     foreach($alts as $key=>$alt) $media[$key]=store_frame($key,$alt,$id);
-    $video=esc_url(plugins_url($demo,__FILE__));
+    $video=esc_url(store_demo($id));
     $poster=esc_url(wp_get_attachment_image_url($media['flat'],'full'));
     $flat=figure($poster,$alts['flat'],'Flat sample with all four corner liners still in place.',720,1080);
     $up=figure(wp_get_attachment_image_url($media['assembled'],'full'),$alts['assembled'],'Raised side walls define the usable space for your gift set.',720,780);
@@ -166,7 +198,7 @@ HTML;
     $verify=new \WC_Product_Simple($id);
     if ($verify->get_status()!=='draft' || $verify->get_slug()!==SLUG || $verify->get_image_id()!=$media['closed']
         || count($verify->get_gallery_image_ids())!==5 || !has_term((int)$term->term_id,'product_cat',$id)
-        || !str_contains($verify->get_description(), $demo) || get_post_meta($id,'rank_math_title',true)!==$meta['rank_math_title']) {
+        || !str_contains($verify->get_description(), $video) || get_post_meta($id,'rank_math_title',true)!==$meta['rank_math_title']) {
         throw new \RuntimeException('Check the draft. Media, category or metadata validation failed.');
     }
     $verify->set_status('publish');
