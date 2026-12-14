@@ -143,3 +143,102 @@
         }
     });
 }());
+
+// Enhance the catalog without changing attribution, validation or submission.
+(() => {
+  'use strict';
+  const page = document.querySelector('main.cpb-v2');
+  if (!page) return;
+  const sections = page.querySelector('.cpb-sections-toggle');
+  const sectionLinks = page.querySelector('#cpb-sections');
+  if (sections && sectionLinks) {
+    const narrow = window.matchMedia('(max-width: 767px)');
+    const setExpanded = expanded => {
+      sections.hidden = !narrow.matches;
+      sectionLinks.hidden = narrow.matches && !expanded;
+      sections.setAttribute('aria-expanded', String(!sectionLinks.hidden));
+    };
+    sections.addEventListener('click', () => setExpanded(sectionLinks.hidden));
+    sectionLinks.addEventListener('click', event => {
+      if (event.target.closest('a')) setExpanded(false);
+    });
+    if (narrow.addEventListener) narrow.addEventListener('change', () => setExpanded(false));
+    else narrow.addListener(() => setExpanded(false));
+    setExpanded(false);
+  }
+
+  // Product names and URLs still come from WooCommerce. Only filter the main collection.
+  const filters = page.querySelector('.cpb-filters');
+  const cards = Array.from(page.querySelectorAll('#styles .cpb-product-card'));
+  const kind = card => /bread|bakery|baguette/.test(card.dataset.productSlug) ? 'bakery'
+    : /gift|birthday|christmas|cosmetic|wine/.test(card.dataset.productSlug) ? 'gift' : 'shopping';
+  if (filters && cards.length) {
+    const buttons = Array.from(filters.querySelectorAll('button'));
+    const count = filters.querySelector('[role=status]');
+    function choose(button) {
+      let total = 0;
+      for (const card of cards) {
+        card.hidden = button.dataset.kind !== 'all' && kind(card) !== button.dataset.kind;
+        if (!card.hidden) total++;
+      }
+      buttons.forEach(b => b.setAttribute('aria-pressed', b === button ? 'true' : 'false'));
+      count.textContent = total + (total === 1 ? ' style' : ' styles');
+    }
+    for (const button of buttons) {
+      button.hidden = button.dataset.kind !== 'all' && !cards.some(c => kind(c) === button.dataset.kind);
+      button.addEventListener('click', () => choose(button));
+    }
+    choose(buttons[0]);
+    filters.hidden = false;
+  }
+
+  const form = page.querySelector('.cpb-inquiry-form');
+  const picker = form.querySelector('#cpb-product');
+  const picked = form.querySelector('.cpb-picked');
+  const photo = picked.querySelector('img');
+  const models = new Map();
+  page.querySelectorAll('.cpb-product-card').forEach(card => {
+    const action = card.querySelector('[data-bag-type]');
+    const image = card.querySelector('img');
+    if (action && image) models.set(action.dataset.bagType, image);
+  });
+  const render = () => {
+    const image = models.get(picker.value);
+    picked.hidden = !image;
+    if (!image) return;
+    picked.querySelector('strong').textContent = picker.selectedOptions[0].textContent;
+    photo.src = image.currentSrc || image.src;
+  };
+  picker.addEventListener('change', render);
+  page.addEventListener('click', event => {
+    // The theme's existing button handler sets the select and sends its single event.
+    const action = event.target.closest('[data-bag-type]');
+    if (action && !event.defaultPrevented) render();
+  });
+  picked.querySelector('button').addEventListener('click', () => {
+    picker.selectedIndex = 0;
+    render();
+    picker.focus();
+  });
+  form.addEventListener('reset', () => requestAnimationFrame(render));
+  window.addEventListener('pageshow', render);
+  render();
+
+  // The native form validation runs before the theme's submit handler.
+  form.addEventListener('invalid', event => {
+    const group = event.target.closest('details');
+    if (group) group.open = true;
+    event.target.setAttribute('aria-invalid', 'true');
+  }, true);
+  const clearError = event => event.target.removeAttribute('aria-invalid');
+  form.addEventListener('input', clearError);
+  form.addEventListener('change', clearError);
+  const dimensions = form.querySelector('.cpb-dimensions');
+  const unit = form.querySelector('#cpb-unit');
+  if (unit && dimensions) {
+    dimensions.addEventListener('input', () => {
+      unit.setCustomValidity('');
+      unit.removeAttribute('aria-invalid');
+    });
+  }
+})();
