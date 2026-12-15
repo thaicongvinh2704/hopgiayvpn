@@ -41,6 +41,11 @@ while (have_posts()) :
     $product_quote_url = $quote_context['url'];
     $product_sample_url = $quote_context['sample_url'];
     $buying_quote_args = $quote_context['form_args'];
+    $product_workshop = $quote_context['product_workshop'] ?? [];
+    $workshop_images = !empty($product_workshop['images']) && function_exists('custom_box_factory_gallery_image')
+        ? array_filter(array_map('custom_box_factory_gallery_image', $product_workshop['images']))
+        : [];
+    $factory_gallery_preview = reset($workshop_images);
     $image_id = $product ? $product->get_image_id() : 0;
     $gallery_ids = $product ? $product->get_gallery_image_ids() : array();
     $gallery_ids = array_unique(array_merge($image_id ? array($image_id) : array(), $gallery_ids));
@@ -332,6 +337,12 @@ while (have_posts()) :
                         <a href="<?php echo esc_url($product_sample_url); ?>" class="btn-outline" data-product-secondary-action><?php esc_html_e('Discuss a Structural Sample', 'custom-box-theme'); ?></a>
                     <?php endif; ?>
                 </div>
+                <?php if ($factory_gallery_preview) : ?>
+                    <a class="vpn-factory-preview" href="#manufacturing-workshop">
+                        <img src="<?php echo esc_url($factory_gallery_preview['url']); ?>" alt="" width="54" height="36" loading="lazy" decoding="async">
+                        <strong><?php esc_html_e('See Our Workshop', 'custom-box-theme'); ?></strong>
+                    </a>
+                <?php endif; ?>
             </div>
         </div>
     </section>
@@ -394,6 +405,11 @@ while (have_posts()) :
     <?php endif; ?>
 
     <?php
+    if ($workshop_images) {
+        get_template_part('template-parts/factory-gallery', null, [
+            'context' => $product_workshop, 'images' => $workshop_images, 'quote_url' => $product_quote_url,
+        ]);
+    }
     $quote_product_title = get_the_title();
     $quote_heading_prefix = 0 === stripos($quote_product_title, 'Custom ')
         ? 'Request a Quote for Your'
@@ -471,11 +487,30 @@ while (have_posts()) :
         </section>
     <?php endif; ?>
 
-    <?php get_template_part('template-parts/home/footer-cta'); ?>
+    <?php if (!empty($quote_context['footer_brief'])) : ?>
+        <section class="about-cta" aria-labelledby="home-quote-cta-title">
+            <div class="container">
+                <div class="about-content">
+                    <h2 id="home-quote-cta-title">Request a Quote for Your Packaging Order</h2>
+                    <p><?php echo esc_html($quote_context['footer_brief']); ?></p>
+                    <div class="about-buttons">
+                        <a href="<?php echo esc_url($product_quote_url); ?>" class="btn-primary">Request a Factory Quote</a>
+                        <a href="<?php echo esc_url(home_url('/catalog/')); ?>" class="btn-outline">Browse the Catalog</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    <?php else : ?>
+        <?php get_template_part('template-parts/home/footer-cta'); ?>
+    <?php endif; ?>
 
 </main>
 
 <?php
 endwhile;
 
-get_footer();
+if (!empty($quote_context['footer_brief']) && !empty($quote_context['mobile_url'])) {
+    get_footer(null, ['archive_quote_url' => $quote_context['mobile_url']]);
+} else {
+    get_footer();
+}

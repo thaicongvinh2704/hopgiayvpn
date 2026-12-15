@@ -139,12 +139,28 @@ $quote_brief_points = $quote_is_paper_bag ? array(
     array('title' => 'Delivery Destination', 'text' => 'Include the destination so packing and logistics can be discussed.'),
     array('title' => 'Timing and Constraints', 'text' => 'Note your target date and any handling or compliance needs.'),
 );
+$quote_brief = !$quote_is_paper_bag && is_array($quote_args['product_brief'] ?? null) ? $quote_args['product_brief'] : [];
+$compact_flow = !empty($quote_brief);
+if ($compact_flow) {
+    $quote_product_example = $quote_brief['example'];
+    $quote_quantity_label = $quote_brief['quantity'];
+    $quote_size_help = $quote_brief['size_help'];
+    $quote_message_hint = $quote_brief['hint'];
+    $quote_stock_options = $quote_brief['stock'];
+    $quote_finishing_options = $quote_brief['finishes'];
+    $quote_printing_options = ['No printing', 'CMYK printing', 'Pantone printing', 'Other / custom option'];
+    $quote_brief_points = [];
+    foreach ($quote_brief['points'] as $heading => $detail) {
+        $quote_brief_points[] = ['title' => $heading, 'text' => $detail];
+    }
+}
 $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[$quote_status] : '';
 ?>
 
 <section class="quote-section" id="<?php echo esc_attr($quote_section_id); ?>" aria-labelledby="<?php echo esc_attr($quote_heading_id); ?>">
     <div class="container quote-wrapper">
         <div class="quote-left">
+            <?php if ($compact_flow) : ?><details class="vpn-brief" open data-responsive-disclosure><summary>How to prepare your quote request</summary><?php endif; ?>
             <h2 id="<?php echo esc_attr($quote_heading_id); ?>">
                 <?php if ($quote_is_paper_bag) : ?>
                     Prepare a Clear Brief for
@@ -163,10 +179,17 @@ $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[
                     </li>
                 <?php endforeach; ?>
             </ul>
+            <?php if ($compact_flow) : ?></details><?php endif; ?>
         </div>
 
         <div class="quote-form-box"<?php if ($quote_form_panel_id) : ?> id="<?php echo esc_attr($quote_form_panel_id); ?>" tabindex="-1"<?php endif; ?>>
-            <div class="form-header" role="heading" aria-level="2"><?php echo $quote_form_panel_id ? 'Request a Quote or Sample' : ($quote_is_paper_bag ? 'Request Your Custom Paper Bag Quote' : 'Get Your Custom Box Quote'); ?></div>
+            <?php if ($compact_flow && !empty($quote_args['sample_image_id'])) : ?>
+                <div class="vpn-sample-card">
+                    <?php echo wp_get_attachment_image($quote_args['sample_image_id'], 'thumbnail', false, array('alt' => '', 'loading' => 'lazy')); ?>
+                    <span><small>Selected sample</small><?php echo esc_html($quote_product_value); ?></span>
+                </div>
+            <?php endif; ?>
+            <div class="form-header" role="heading" aria-level="2"><?php echo $compact_flow ? 'Request a Packaging Quote' : ($quote_form_panel_id ? 'Request a Quote or Sample' : ($quote_is_paper_bag ? 'Request Your Custom Paper Bag Quote' : 'Get Your Custom Box Quote')); ?></div>
             <p class="quote-form-intro"><?php echo $quote_form_panel_id ? 'Share your requirements and mention if you need a sample. Fields marked ' : ($quote_is_paper_bag ? 'Share your bag specification and contact details. Fields marked ' : 'Tell us what you need. Fields marked '); ?><span aria-hidden="true">*</span><span class="screen-reader-text">required</span> are required.</p>
 
             <div
@@ -212,6 +235,9 @@ $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[
                         <label for="<?php echo esc_attr($quote_id_prefix); ?>-product">
                             <?php echo $quote_is_paper_bag ? 'Paper bag type or intended use' : 'Product or packaging type'; ?> <span class="required-marker" aria-hidden="true">*</span>
                         </label>
+                        <?php if ($compact_flow && !empty($quote_args['sample_image_id'])) : ?>
+                        <textarea id="<?php echo esc_attr($quote_id_prefix); ?>-product" name="product_name" rows="2" autocomplete="off" placeholder="<?php echo esc_attr($quote_product_example); ?>" required><?php echo esc_textarea($quote_product_value); ?></textarea>
+                        <?php else : ?>
                         <input
                             id="<?php echo esc_attr($quote_id_prefix); ?>-product"
                             type="text"
@@ -221,23 +247,34 @@ $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[
                             autocomplete="off"
                             required
                         >
+                        <?php endif; ?>
                     </div>
+                    <?php if ($compact_flow) : ?>
+                    <div class="quote-field">
+                        <label for="<?php echo esc_attr($quote_id_prefix); ?>-quantity"><?php echo esc_html($quote_quantity_label); ?><?php if ($quote_is_paper_bag) : ?> <span class="required-marker" aria-hidden="true">*</span><?php endif; ?></label>
+                        <input id="<?php echo esc_attr($quote_id_prefix); ?>-quantity" type="number" name="quantity" min="1" step="1" inputmode="numeric" placeholder="<?php echo esc_attr($quote_quantity_example); ?>"<?php echo $quote_is_paper_bag ? ' required' : ''; ?>>
+                    </div>
+                    <?php endif; ?>
                 </fieldset>
 
+                <?php if ($compact_flow) : ?>
+                <details class="quote-optional-disclosure vpn-specs">
+                    <summary>Dimensions, material and printing (optional)</summary>
+                <?php endif; ?>
                 <fieldset class="quote-fieldset">
-                    <legend>Size and quantity</legend>
+                    <legend><?php echo $compact_flow ? 'Dimensions' : 'Size and quantity'; ?></legend>
                     <p class="quote-fieldset-help" id="<?php echo esc_attr($quote_id_prefix); ?>-size-help"><?php echo esc_html($quote_size_help); ?></p>
                     <div class="quote-dimension-grid" aria-describedby="<?php echo esc_attr($quote_id_prefix); ?>-size-help">
                         <div class="quote-field">
-                            <label for="<?php echo esc_attr($quote_id_prefix); ?>-length"><?php echo $quote_is_paper_bag ? 'Width' : 'Length'; ?></label>
+                            <label for="<?php echo esc_attr($quote_id_prefix); ?>-length"><?php echo $quote_is_paper_bag ? 'Width' : esc_html($quote_brief['labels'][0] ?? 'Length'); ?></label>
                             <input id="<?php echo esc_attr($quote_id_prefix); ?>-length" type="number" name="length" min="0" step="any" inputmode="decimal" placeholder="0">
                         </div>
                         <div class="quote-field">
-                            <label for="<?php echo esc_attr($quote_id_prefix); ?>-width"><?php echo $quote_is_paper_bag ? 'Height' : 'Width'; ?></label>
+                            <label for="<?php echo esc_attr($quote_id_prefix); ?>-width"><?php echo $quote_is_paper_bag ? 'Height' : esc_html($quote_brief['labels'][1] ?? 'Width'); ?></label>
                             <input id="<?php echo esc_attr($quote_id_prefix); ?>-width" type="number" name="width" min="0" step="any" inputmode="decimal" placeholder="0">
                         </div>
                         <div class="quote-field">
-                            <label for="<?php echo esc_attr($quote_id_prefix); ?>-depth"><?php echo $quote_is_paper_bag ? 'Gusset' : 'Depth'; ?></label>
+                            <label for="<?php echo esc_attr($quote_id_prefix); ?>-depth"><?php echo $quote_is_paper_bag ? 'Gusset' : esc_html($quote_brief['labels'][2] ?? 'Depth'); ?></label>
                             <input id="<?php echo esc_attr($quote_id_prefix); ?>-depth" type="number" name="depth" min="0" step="any" inputmode="decimal" placeholder="0">
                         </div>
                         <div class="quote-field">
@@ -250,14 +287,18 @@ $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[
                             </select>
                         </div>
                     </div>
+                    <?php if (!$compact_flow) : ?>
                     <div class="quote-field">
                         <label for="<?php echo esc_attr($quote_id_prefix); ?>-quantity"><?php echo esc_html($quote_quantity_label); ?><?php if ($quote_is_paper_bag) : ?> <span class="required-marker" aria-hidden="true">*</span><?php endif; ?></label>
                         <input id="<?php echo esc_attr($quote_id_prefix); ?>-quantity" type="number" name="quantity" min="1" step="1" inputmode="numeric" placeholder="<?php echo esc_attr($quote_quantity_example); ?>"<?php echo $quote_is_paper_bag ? ' required' : ''; ?>>
                     </div>
+                    <?php endif; ?>
                 </fieldset>
 
+                <?php if (!$compact_flow) : ?>
                 <details class="quote-optional-disclosure" open data-responsive-disclosure>
                     <summary><?php echo $quote_is_paper_bag ? 'More paper bag specifications (optional)' : 'More packaging specifications (optional)'; ?></summary>
+                <?php endif; ?>
                     <fieldset class="quote-fieldset quote-fieldset-optional">
                         <legend class="screen-reader-text"><?php echo $quote_is_paper_bag ? 'Paper, handle, printing and finishing options' : 'Material, printing and finishing options'; ?></legend>
                         <div class="quote-field">
