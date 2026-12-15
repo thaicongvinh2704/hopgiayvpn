@@ -34,9 +34,11 @@ function repair_reference(string $html, string $slug): string {
         if ($old === $bag) {
             $html = str_replace('href="' . $url . '"', 'href="' . $replacement . '"', $html);
         } else {
+            $reference = '<a href="' . $url . '">how to package chocolate gift sets</a>';
+            $category = '<a href="' . $replacement . '">chocolate gift boxes with trays and dividers</a>';
             $html = str_replace(
-                'our guide on <a href="' . $url . '">how to package chocolate gift sets</a>',
-                'our <a href="' . $replacement . '">chocolate gift boxes with trays and dividers</a>',
+                ['our guide on ' . $reference, 'our article on ' . $reference],
+                ['our ' . $category, 'that of our ' . $category],
                 $html
             );
         }
