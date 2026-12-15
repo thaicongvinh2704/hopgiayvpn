@@ -328,7 +328,7 @@ iframe {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
     .top-inner {
         flex-direction: column;
         justify-content: center;
@@ -581,7 +581,9 @@ iframe {
         padding: 10px 24px;
         text-transform: none;
     }
+}
 
+@media (max-width: 768px) {
     .hero,
     .trust-section,
     .categories-section,
@@ -2045,7 +2047,9 @@ body {
     body {
         min-width: 0;
     }
+}
 
+@media (max-width: 767px) {
     .top-bar {
         font-size: 13px;
     }
@@ -2118,7 +2122,9 @@ body {
     .product-mega-sidebar-link {
         min-height: 44px;
     }
+}
 
+@media (max-width: 768px) {
     .hero-content h1,
     .hero-left h1,
     .product-archive-hero-content h1,
@@ -2868,7 +2874,7 @@ body {
 }
 
 /* Mobile header/menu inspired by customboxesinc.com */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
     .top-bar {
         background: #2A6A92;
     }
@@ -3115,7 +3121,9 @@ body {
         border-color: #9fc2cf;
         color: #2A6A92;
     }
+}
 
+@media (max-width: 768px) {
     .hero {
         padding-top: 36px;
     }
@@ -3142,7 +3150,7 @@ body {
 }
 
 /* Header-only responsive reset: stable mobile layout. */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
     .main-header .header-row {
         display: grid;
         grid-template-areas:
@@ -3358,7 +3366,9 @@ body {
     .main-nav .nav-inner.is-open {
         padding-top: 0;
     }
+}
 
+@media (max-width: 768px) {
     .hero {
         padding-top: 36px;
     }
@@ -3393,7 +3403,7 @@ body {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
     .header-contact-actions {
         display: grid;
         gap: 6px;
@@ -3460,7 +3470,9 @@ body {
     .header-wechat-popover-head {
         padding-right: 26px;
     }
+}
 
+@media (max-width: 768px) {
     .product-listing-category-section .custom-product-grid,
     .product-archive-page .custom-product-grid,
     .woocommerce-page .custom-product-grid,
@@ -6158,5 +6170,19 @@ html {
     .main-header .header-chat-btn.viber > span,
     .main-header .header-chat-btn.wechat > span {
         display: none;
+    }
+}
+
+/* Keep the last navigation item on the same row on narrow tablets. */
+@media (min-width: 768px) and (max-width: 840px) {
+    .main-nav .nav-menu {
+        column-gap: 8px;
+    }
+}
+
+/* Leave the kraft form heading visible below the sticky mobile header. */
+@media (max-width: 767px) {
+    .kb-quote #kb-quote-form {
+        scroll-margin-top: 180px;
     }
 }

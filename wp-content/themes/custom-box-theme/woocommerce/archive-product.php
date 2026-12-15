@@ -217,7 +217,9 @@ if (function_exists('vpn_kraft_is_category') && vpn_kraft_is_category($current_t
     $archive_description = $kraft['intro'];
     $archive_eyebrow = 'Made in Vietnam · Custom printing';
     $archive_primary_cta = array('label' => 'Request a Kraft Bag Quote', 'url' => home_url('/custom-paper-bags-manufacturer/#quote'));
-    $archive_secondary_cta = array('label' => 'Choose a Bag Style', 'url' => '#kraft-bag-styles');
+    $archive_secondary_cta = array('label' => 'Choose a Bag Style', 'url' => is_paged()
+        ? add_query_arg('view', 'catalog', home_url('/products/custom-kraft-paper-bags/')) . '#kraft-bag-styles'
+        : '#kraft-bag-styles');
     $archive_hero_proof_points = array('General MOQ 1,000 bags', 'Custom sizes & logo', 'Design support');
     $archive_hero_alt = $kraft['hero_alt'];
     $custom_category_guide = 'kraft-paper-bags-guide';

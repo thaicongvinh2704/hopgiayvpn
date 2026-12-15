@@ -19,6 +19,7 @@
     <h3>Compare carton counts on the same basis</h3>
     <p>For the bag body, label width across the front, full opened gusset depth from front to back, and height from the base to the rim. State one unit for the row and, for handled bags, record handle drop separately. Use the <a href="<?php echo esc_url(home_url('/paper-bag-sizes/')); ?>">paper bag size guide</a> to label the measurements on your reference photo.</p>
     <p>For each artwork version, show print sides, ink colors and any print allowed on a fold or gusset. If you are matching a repeat shipment, attach the existing case label. Ask the factory to confirm bags per bundle, bundles per master carton, total bags per carton, outside carton dimensions and gross weight for that exact size and print.</p>
-    <p><a class="btn-primary" href="#quote">Request a quote for your kraft bag sizes</a></p>
+    <p><a class="btn-primary" href="<?php echo esc_url(function_exists('vpn_kraft_bakery_is_landing') && vpn_kraft_bakery_is_landing()
+        ? '#quote' : home_url('/products/custom-kraft-paper-bags/') . '#kb-quote-form'); ?>">Request a quote for your kraft bag sizes</a></p>
     <p><a href="<?php echo esc_url(home_url('/products/custom-bakery-bread-paper-bags/') . '#bakery-bag-packout'); ?>">Compare bags sized around bread and pastries</a></p>
 </section>

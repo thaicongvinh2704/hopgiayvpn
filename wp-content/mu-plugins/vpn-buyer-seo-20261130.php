@@ -43,6 +43,12 @@ function vpn_buyer_seo_apply_20261130(): void {
     $page['panel'] = preg_replace_callback('~href="(/[^"/][^"]*)"~', static function ($match) use ($base) {
         return 'href="' . esc_attr($base . $match[1]) . '"';
     }, $page['panel']);
+    // Catalogue views omit the workshop form. Keep the landing page's in-page link.
+    if ($path === '/products/custom-kraft-paper-bags/'
+        && function_exists('vpn_kraft_bakery_is_landing') && !vpn_kraft_bakery_is_landing()) {
+        $page['panel'] = str_replace('href="#kb-quote-form"',
+            'href="' . esc_url(home_url($path) . '#kb-quote-form') . '"', $page['panel']);
+    }
 
     if (in_array($host, array('localhost', '127.0.0.1'), true)) {
         nocache_headers();
