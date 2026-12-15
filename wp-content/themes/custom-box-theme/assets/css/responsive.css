@@ -52,13 +52,18 @@ iframe {
     }
 
     .header-search {
-        width: auto;
+        width: 100%;
         flex: 1;
         max-width: 360px;
+        min-width: 0;
+    }
+
+    .header-search input {
+        min-width: 0;
     }
 
     .header-row {
-        grid-template-columns: 130px minmax(240px, 1fr) auto;
+        grid-template-columns: 130px minmax(0, 1fr) auto;
     }
 
     .product-mega-menu {
@@ -129,6 +134,19 @@ iframe {
 
     .header-chat-btn span {
         display: none;
+    }
+}
+
+@media (min-width: 901px) and (max-width: 1040px) {
+    .header-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .header-search {
+        order: 3;
+        grid-column: 1 / -1;
+        max-width: none;
+        width: 100%;
     }
 }
 
