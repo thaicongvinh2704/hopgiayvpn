@@ -272,7 +272,7 @@ update_post_thumbnail_cache($product_query);
                                 </div>
                             </a>
                             <?php if ($pizza_listing) : ?>
-                                <div class="vpc-card-actions"><a class="vpc-button" href="<?php echo esc_url(home_url('/custom-pizza-boxes-manufacturer/#vpb-quote')); ?>">Request a quote →</a><a class="vpc-secondary" href="<?php echo esc_url($product_link); ?>">View details →</a></div>
+                                <div class="vpc-card-actions"><a class="vpc-button"<?php if (apply_filters('custom_box_pizza_quote_prefill', false)) : ?> data-quote-model="<?php echo esc_attr(get_the_title()); ?>"<?php endif; ?> href="<?php echo esc_url(home_url('/custom-pizza-boxes-manufacturer/#vpb-quote')); ?>">Request a quote →</a><a class="vpc-secondary" href="<?php echo esc_url($product_link); ?>">View details →</a></div>
                             <?php endif; ?>
                         </article>
                     <?php endwhile; ?>

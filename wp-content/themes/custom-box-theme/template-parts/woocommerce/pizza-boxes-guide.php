@@ -15,7 +15,7 @@ $pizza_product_url = static function ($slug, $fallback) {
     return $product && 'publish' === $product->post_status ? get_permalink($product) : home_url($fallback);
 };
 $custom_pizza_url = $pizza_product_url('custom-pizza-packaging-box', '/product/custom-pizza-packaging-box/');
-$fold_flat_url = $pizza_product_url('custom-fold-flat-pizza-delivery-box-full-color-print', '/product/custom-fold-flat-pizza-delivery-box-full-color-print/');
+$fold_flat_url = $pizza_product_url('custom-fold-flat-pizza-delivery-box-full-color-print', '/custom-pizza-boxes-manufacturer/');
 $quote_url = home_url('/custom-pizza-boxes-manufacturer/#vpb-quote');
 ?>
 
@@ -161,7 +161,7 @@ $quote_url = home_url('/custom-pizza-boxes-manufacturer/#vpb-quote');
                 <li><strong>Approve the reference.</strong> Sign off the dieline, artwork, color proof, sample and production quantity.</li>
             </ol>
             <p>The listed minimum order quantity is 1,000 boxes. A written quotation should confirm whether that quantity applies to a single size and artwork version or how the order can be split. Price also depends on board, dimensions, print coverage, finish, components, packing and delivery destination. VPN Paper Box is based in Ho Chi Minh City, Vietnam; the production proposal should be tied to the buyer’s approved project specification.</p>
-            <p>For a round-box comparison, view the <a href="<?php echo esc_url($custom_pizza_url); ?>">custom pizza packaging box</a>. For a delivery-oriented print format, see the <a href="<?php echo esc_url($fold_flat_url); ?>">fold-flat pizza delivery box with full-color print</a>. Browse the wider <a href="<?php echo esc_url($food_box_url); ?>">food paper box collection</a> or read the <a href="<?php echo esc_url($food_guide_url); ?>">food paper packaging guide</a>. When the brief is ready, <a href="<?php echo esc_url($quote_url); ?>">request a pizza box quotation</a>.</p>
+            <p>For a round-box comparison, view the <a href="<?php echo esc_url($custom_pizza_url); ?>">custom pizza packaging box</a>. <?php if ($fold_flat_url === home_url('/custom-pizza-boxes-manufacturer/')) : ?>For delivery and print options, explore our <a href="<?php echo esc_url($fold_flat_url); ?>">custom pizza boxes</a>.<?php else : ?>For a delivery-oriented print format, see the <a href="<?php echo esc_url($fold_flat_url); ?>">fold-flat pizza delivery box with full-color print</a>.<?php endif; ?> Browse the wider <a href="<?php echo esc_url($food_box_url); ?>">food paper box collection</a> or read the <a href="<?php echo esc_url($food_guide_url); ?>">food paper packaging guide</a>. When the brief is ready, <a href="<?php echo esc_url($quote_url); ?>">request a pizza box quotation</a>.</p>
         </div>
 
         </div></details>

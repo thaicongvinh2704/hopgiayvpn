@@ -1,6 +1,7 @@
 <?php
 $quote_args = is_array($args) ? $args : array();
 if (function_exists('vpn_drawer_quote_context')) { $quote_args = array_merge(vpn_drawer_quote_context(), $quote_args); }
+$quote_args = apply_filters('custom_box_quote_form_args', $quote_args);
 $quote_section_id = isset($quote_args['section_id']) ? sanitize_html_class($quote_args['section_id']) : 'quote';
 $quote_form_id = isset($quote_args['form_id']) ? sanitize_html_class($quote_args['form_id']) : $quote_section_id . '-request-form';
 $quote_form_panel_id = isset($quote_args['form_panel_id']) ? sanitize_html_class($quote_args['form_panel_id']) : '';
@@ -140,8 +141,13 @@ $quote_brief_points = $quote_is_paper_bag ? array(
     array('title' => 'Timing and Constraints', 'text' => 'Note your target date and any handling or compliance needs.'),
 );
 $quote_brief = !$quote_is_paper_bag && is_array($quote_args['product_brief'] ?? null) ? $quote_args['product_brief'] : [];
-$compact_flow = !empty($quote_brief);
-if ($compact_flow) {
+$compact_flow = !empty($quote_brief) || (!$quote_is_paper_bag && !empty($quote_args['compact_flow']));
+if ($compact_flow && !empty($quote_args['bakery_sample'])) {
+    $quote_stock_options = array('Greaseproof paper', 'Other / custom option');
+    $quote_product_example = 'For example: greaseproof bakery paper bags';
+    $quote_message_hint = 'Baked goods, bag style, grease resistance, printing and delivery requirements';
+}
+if (!empty($quote_brief)) {
     $quote_product_example = $quote_brief['example'];
     $quote_quantity_label = $quote_brief['quantity'];
     $quote_size_help = $quote_brief['size_help'];

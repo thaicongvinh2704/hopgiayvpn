@@ -18,7 +18,7 @@
             </p>
 
             <div class="about-buttons">
-                <a href="<?php echo esc_url(home_url('/contact/#quote')); ?>" class="btn-primary">Get a Free Quote</a>
+                <a href="<?php echo esc_url(apply_filters('custom_box_footer_cta_destination', home_url('/contact/#quote'))); ?>" class="btn-primary">Get a Free Quote</a>
 
                 <a href="<?php echo esc_url(home_url('/contact/#quote')); ?>" class="btn-outline">Contact Us</a>
             </div>
