@@ -1,11 +1,12 @@
 <?php
 /**
- * Import the five approved guides as drafts. Never adopt or rewrite an editor's post.
+ * Stage all five approved guides, then publish the verified drafts once.
  */
 namespace VPN\USGuides20261216;
 defined('ABSPATH') || exit;
 
-const VERSION = '2026-12-16-us-guides-v1';
+const VERSION = '2026-12-16-us-guides-v2-publish';
+const PUBLISHED = 'vpn_us_guides_20261216_published_ids';
 const OPTION = 'vpn_us_guides_20261216_version';
 const OWNER = '_vpn_us_guide_20261216';
 const MONTH = '2026/12/';
@@ -80,10 +81,11 @@ function prepare(array $m, array $uploads): array {
     ensure(strpos($body, '{{') === false && substr_count($body, '<figure') === 4 &&
         substr_count($body, '<!-- vpn-us-image:') === 4, 'Invalid figures: ' . $slug);
     $cat = (int) $category->term_id;
+    $status = '';
     if ($id) {
         $p = get_post($id);
         ensure($p && $p->post_type === 'post' && $p->post_name === $slug &&
-            in_array($p->post_status, ['draft','publish','private','pending','future'], true) &&
+            in_array($p->post_status, ['draft','publish'], true) && $p->post_password === '' &&
             $p->post_title === $m['title'] && $p->post_excerpt === $m['excerpt'] && str_replace("\r\n", "\n", $p->post_content) === $body,
             'Existing or edited post protected: ' . $slug);
         foreach ($meta as $key => $value) {
@@ -92,8 +94,16 @@ function prepare(array $m, array $uploads): array {
         ensure(wp_get_post_categories($id) === [$cat] && wp_get_post_tags($id) === []
             && !get_post_meta($id, 'rank_math_canonical_url', true), 'Check taxonomy or canonical: ' . $slug);
         ensure(!get_post_thumbnail_id($id) || get_post_thumbnail_id($id) === $hero, 'Different featured image: ' . $slug);
+        ensure(!in_array('noindex', (array) get_post_meta($id, 'rank_math_robots', true), true),
+            'Check indexing settings: ' . $slug);
+        ensure(current_user_can('edit_post', $id) &&
+            wp_unique_post_slug($slug, $id, 'publish', 'post', 0) === $slug, 'Check permission or slug: ' . $slug);
+        $status = $p->post_status;
+        if ($status === 'draft') {
+            ensure(!wp_check_post_lock($id), 'Editing in progress: ' . $slug);
+        }
     }
-    return compact('m','id','meta','cat','body','hero');
+    return compact('m','id','meta','cat','body','hero','status');
 }
 
 function install(array $plan, array $uploads): void {
@@ -144,38 +154,87 @@ function install(array $plan, array $uploads): void {
 }
 
 function sync(): array {
+    $guides = require CONTENT . 'manifest.php';
+    ensure(is_array($guides) && count(array_unique(array_column($guides, 'slug'))) === 5 && count($guides) === 5, 'Check guide manifest');
+    $published = get_option(PUBLISHED, []);
+    ensure(is_array($published), 'Check publication history');
+    // Later editorial changes (including unpublishing or deleting) must survive health checks.
+    if (!array_diff(array_column($guides, 'slug'), array_keys($published))) {
+        if (get_option(OPTION) !== VERSION) {
+            update_option(OPTION, VERSION, false);
+        }
+        return [];
+    }
     $uploads = wp_upload_dir();
     ensure(empty($uploads['error']), 'Uploads unavailable');
-    $guides = require CONTENT . 'manifest.php';
-    ensure(is_array($guides) && count($guides) === 5, 'Check guide manifest');
+    require_once ABSPATH . 'wp-admin/includes/post.php';
     require_once ABSPATH . 'wp-admin/includes/image.php';
     // Check the entire batch before any writes, including on an interrupted import.
     $plans = [];
     foreach ($guides as $m) {
-        $plans[] = prepare($m, $uploads);
+        $plan = prepare($m, $uploads);
+        $slug = $m['slug'];
+        if (isset($published[$slug])) {
+            ensure($plan['id'] === $published[$slug] && get_post_status($plan['id']) === 'publish',
+                'Previously published post changed: ' . $slug);
+        }
+        $plans[] = $plan;
     }
-    $already = get_option(OPTION) === VERSION;
-    $messages = [];
+    $ready = [];
     foreach ($plans as $plan) {
         $m = $plan['m'];
-        install($plan, $uploads);
+        // Recheck after thumbnail generation for earlier guides, which can take time.
+        $current = prepare($m, $uploads);
+        ensure($current['id'] === $plan['id'] && $current['status'] === $plan['status'],
+            'Post changed during import: ' . $m['slug']);
+        if (!$current['id'] || get_post_status($current['id']) === 'draft') {
+            install($current, $uploads);
+        }
         $check = prepare($m, $uploads);
         $id = $check['id'];
         ensure($id && $check['hero'] && get_post_thumbnail_id($id) === $check['hero'], 'Missing featured image: ' . $m['slug']);
+        [$pattern, $name] = get_sample_permalink($id);
+        ensure(str_replace('%postname%', $name, $pattern) === home_url('/' . $m['slug'] . '/'),
+            'Unexpected permalink: ' . $m['slug']);
         foreach ($m['images'] as $image) {
             $aid = media_id($image['file']);
             $data = $aid ? wp_get_attachment_metadata($aid) : [];
             ensure($aid && !empty($data['sizes']) && is_file(get_attached_file($aid)), 'Check thumbnail generation: ' . $image['file']);
         }
+        $ready[] = $check;
+    }
+
+    // No draft becomes public until all five guides and all 25 images have passed validation.
+    $messages = [];
+    foreach ($ready as $check) {
+        $m = $check['m'];
+        $slug = $m['slug'];
+        $id = $check['id'];
+        clean_post_cache($id);
+        $current = prepare($m, $uploads);
+        ensure($current['id'] === $id && $current['status'] === $check['status']
+            && get_post_thumbnail_id($id) === $check['hero'], 'Recheck draft: ' . $slug);
+        if (get_post_status($id) === 'draft') {
+            ensure(!isset($published[$slug]), 'Already released: ' . $slug);
+            ensure(wp_update_post(['ID' => $id, 'post_status' => 'publish'], true), 'Publication failed: ' . $slug);
+        }
+        $verified = prepare($m, $uploads);
+        ensure($verified['id'] === $id && get_post_status($id) === 'publish'
+            && get_post_thumbnail_id($id) === $check['hero'] && get_permalink($id) === home_url('/' . $slug . '/'),
+            'Check public status or permalink: ' . $slug);
+        $published[$slug] = $id;
+        update_option(PUBLISHED, $published, false);
+        ensure(get_option(PUBLISHED) === $published, 'Cannot record publication: ' . $slug);
         $messages[] = sprintf('#%d %s (%s), featured #%d, 4 figures, %s, 0 tags, Rank Math OK',
             $id, $m['slug'], get_post_status($id), $check['hero'], $m['category_slug']);
     }
     update_option(OPTION, VERSION, false);
-    return $already ? [] : $messages;
+    return $messages;
 }
 
 add_action('admin_init', static function () {
-    if (!is_admin() || !current_user_can('manage_options') || wp_doing_ajax() || wp_doing_cron()) {
+    if (!is_admin() || !current_user_can('manage_options') || !current_user_can('publish_posts')
+        || wp_doing_ajax() || wp_doing_cron() || (defined('REST_REQUEST') && REST_REQUEST)) {
         return;
     }
     global $wpdb;

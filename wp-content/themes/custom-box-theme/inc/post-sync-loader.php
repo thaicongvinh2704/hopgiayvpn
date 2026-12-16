@@ -12,7 +12,7 @@ function custom_box_post_sync_registry(): array
 {
     return array(
         'inc/vpn-us-guides-20261216.php' => array(
-            'version' => '2026-12-16-us-guides-v1',
+            'version' => '2026-12-16-us-guides-v2-publish',
             'option' => 'vpn_us_guides_20261216_version',
             'slug' => 'recreate-packaging-from-sample',
             'slugs' => array(
