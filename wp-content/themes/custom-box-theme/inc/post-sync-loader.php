@@ -11,6 +11,18 @@ defined('ABSPATH') || exit;
 function custom_box_post_sync_registry(): array
 {
     return array(
+        'inc/vpn-us-guides-20261216.php' => array(
+            'version' => '2026-12-16-us-guides-v1',
+            'option' => 'vpn_us_guides_20261216_version',
+            'slug' => 'recreate-packaging-from-sample',
+            'slugs' => array(
+                'recreate-packaging-from-sample',
+                '3pl-carton-label-packing-list',
+                'packaging-overruns-underruns',
+                'upc-not-scanning-folded-carton',
+                'packaging-artwork-changeover-inventory',
+            ),
+        ),
         'inc/retail-paper-bag-sizes-post-sync.php' => array(
             'version' => '2026-12-08-retail-bag-sizes-v1',
             'option' => 'custom_box_retail_bag_size_guide_sync_version',

@@ -4,6 +4,7 @@
   const pageIs = slug => document.body.classList.contains('vpn-catalog-quote-' + slug);
   const selectionKey = 'vpn:quote-selection:' + location.pathname;
   const family = pageIs('rigid-boxes') ? 'Custom Rigid Boxes'
+    : document.body.classList.contains('term-custom-printed-paper-boxes') ? 'Custom Printed Paper Boxes'
     : pageIs('paper-tube-packaging') ? 'Custom paper tube packaging'
     : pageIs('pizza-boxes') ? 'Custom pizza box packaging' : '';
 

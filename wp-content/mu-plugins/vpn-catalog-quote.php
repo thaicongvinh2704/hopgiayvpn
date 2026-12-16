@@ -44,6 +44,17 @@ function route(): string {
 }
 
 add_action('wp', static function () {
+    // This archive has no inline form. Keep the contact permalink, including on page 2+.
+    if (!is_admin() && !is_feed() && !is_embed() && !is_404() && is_tax('product_cat', 'custom-printed-paper-boxes')) {
+        add_filter('custom_box_footer_cta_destination', static function () {
+            return home_url('/contact/#quote');
+        });
+        add_action('wp_enqueue_scripts', static function () {
+            $file = 'vpn-catalog-quote/quote.js';
+            wp_enqueue_script('vpn-catalog-quote', plugin_dir_url(__FILE__) . $file, [], filemtime(__DIR__ . '/' . $file), true);
+        }, 100);
+        return;
+    }
     $page = route();
     if (!$page) {
         return;
