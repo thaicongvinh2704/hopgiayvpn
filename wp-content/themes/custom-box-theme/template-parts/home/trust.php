@@ -16,8 +16,8 @@
             </article>
 
             <article class="home-supplier-comparison__criterion">
-                <h3>Minimum order and production schedule</h3>
-                <p>VPN’s general minimum is <strong>1,000 pieces</strong>. Ask each factory to confirm the minimum per size and artwork and which fees are one-time or recurring. Compare sample time, production time after approval and transit separately.</p>
+                <h3>Production volume and delivery dates</h3>
+                <p>Ask each factory to quote the <strong>first run and repeat orders</strong> separately. Check which setup fees apply again, how many boxes can ship in each batch and when each delivery can reach your warehouse.</p>
             </article>
 
             <article class="home-supplier-comparison__criterion">

@@ -74,6 +74,11 @@ function vpn_buyer_seo_apply_20261130(): void {
         return;
     }
 
+    // The pizza template now owns this section. Preserve the title and description filters above.
+    if ($path === '/custom-pizza-boxes-manufacturer/' && is_readable(get_template_directory() . '/template-parts/pizza-order-planner.php')) {
+        return;
+    }
+
     ob_start(static function ($markup) use ($page) {
         if (!preg_match('~<main\b[^>]*>~i', $markup, $main, PREG_OFFSET_CAPTURE)) {
             return $markup;

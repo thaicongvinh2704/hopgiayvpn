@@ -12,6 +12,20 @@ add_action('template_redirect', static function () {
     }
 
     $post = is_singular('post') ? get_queried_object() : null;
+    if ($post instanceof WP_Post && $post->post_name === 'large-pizza-box-dimensions') {
+        add_filter('the_content', static function ($content) use ($post) {
+            if (!in_the_loop() || !is_main_query() || get_the_ID() !== $post->ID
+                || is_feed() || str_contains($content, '/custom-pizza-boxes-manufacturer/')) {
+                return $content;
+            }
+
+            return $content . '<p>Ordering several sizes for a restaurant chain? See how our <a href="'
+                . esc_url(home_url('/custom-pizza-boxes-manufacturer/'))
+                . '">pizza box factory in Vietnam</a> quotes each size and print version for bulk production.</p>';
+        }, 30);
+        return;
+    }
+
     $logo_guide = $post instanceof WP_Post && $post->post_name === 'custom-pizza-boxes-with-logo-guide';
     $guide_file = '';
 

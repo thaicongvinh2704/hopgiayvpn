@@ -23,7 +23,7 @@
 
             <!-- Features -->
             <ul class="hero-features" data-home-proof-list>
-                <li>Minimum order: <strong>1,000 pieces</strong></li>
+                <li><strong>High-volume and repeat orders</strong></li>
                 <li>Sampling: <strong>7–15 days</strong></li>
                 <li>Production: <strong>7–45 days after sample approval</strong></li>
             </ul>

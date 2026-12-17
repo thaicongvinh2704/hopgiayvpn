@@ -21,7 +21,7 @@
 
         <aside class="home-order-guide__example" aria-labelledby="home-mixed-order-title">
             <h3 id="home-mixed-order-title">Ordering more than one size or design?</h3>
-            <p>For example, list 600 12-inch pizza boxes and 400 14-inch boxes as two items. If two folding cartons use the same shape but different artwork, list the quantity for each artwork and ask if they can share a dieline. We can then confirm which minimums, setup charges and packing apply to your order.</p>
+            <p>For example, list 12-inch and 14-inch pizza boxes separately, with the quantity of each size you need per delivery. If two folding cartons share a shape but have different artwork, give the volume for each design and ask whether both can use the same dieline.</p>
         </aside>
     </div>
 </section>

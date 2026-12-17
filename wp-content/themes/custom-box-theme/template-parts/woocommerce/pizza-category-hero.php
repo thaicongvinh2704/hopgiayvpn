@@ -18,9 +18,9 @@ $pizza_quote = home_url('/custom-pizza-boxes-manufacturer/#vpb-quote');
                 <p class="vpc-eyebrow">Made in Vietnam · Custom printed packaging</p>
                 <h1 id="vpc-title">Custom Pizza Boxes <span>for Your Brand.</span></h1>
                 <p class="vpc-lead">For pizzerias, restaurant groups and packaging distributors. Compare pizza box formats, then choose the size, board and logo printing for your bulk order.</p>
-                <dl class="vpc-quick-facts"><div><dt>General MOQ</dt><dd>1,000 boxes</dd></div><div><dt>Size &amp; artwork</dt><dd>Made to order</dd></div><div><dt>Before production</dt><dd>Sample approval</dd></div></dl>
+                <dl class="vpc-quick-facts"><div><dt>Order type</dt><dd>High volume</dd></div><div><dt>Size &amp; artwork</dt><dd>Made to order</dd></div><div><dt>Before production</dt><dd>Sample approval</dd></div></dl>
                 <div class="vpc-actions"><a class="vpc-button" href="<?php echo esc_url($pizza_quote); ?>">Get my pizza box quote <span aria-hidden="true">→</span></a><a class="vpc-secondary" href="#pizza-formats">Explore the formats <span aria-hidden="true">↓</span></a></div>
-                <p class="vpc-small">Free quotation · No obligation. Confirm MOQ for each size and artwork.</p>
+                <p class="vpc-small">Free quotation · Include quantities by size and design.</p>
             </div>
             <div class="vpc-hero-media">
                 <div class="vpc-gallery" data-pizza-gallery role="region" aria-roledescription="carousel" aria-label="Kraft pizza box views">
@@ -45,5 +45,5 @@ $pizza_quote = home_url('/custom-pizza-boxes-manufacturer/#vpb-quote');
         </div>
     </div>
 </section>
-<nav class="vpc-jump-nav" aria-label="Pizza box buying information"><div class="container"><a href="#pizza-formats">Box formats</a><a href="#pizza-workshop">Our workshop</a><a href="#pizza-ordering">MOQ &amp; samples</a><a href="#pizza-box-buying-guide">Specifications</a><a href="#pizza-box-faq-title">FAQs</a></div></nav>
+<nav class="vpc-jump-nav" aria-label="Pizza box buying information"><div class="container"><a href="#pizza-formats">Box formats</a><a href="#pizza-workshop">Our workshop</a><a href="#pizza-ordering">Orders &amp; samples</a><a href="#pizza-box-buying-guide">Specifications</a><a href="#pizza-box-faq-title">FAQs</a></div></nav>
 <div class="vpc-format-heading container" id="pizza-formats"><p class="vpc-eyebrow">Choose a starting point</p><h2>Find the format for your menu.</h2><p>Compare square, personal-size and rectangular designs. Open a product for details, or send your requirements for a custom quote.</p></div>

@@ -38,7 +38,7 @@ $quote_url = home_url('/custom-pizza-boxes-manufacturer/#vpb-quote');
                 </article>
                 <article>
                     <h3>Project quantity</h3>
-                    <p>The listed MOQ is 1,000 boxes; final price depends on the approved specification.</p>
+                    <p>For high-volume orders, list the quantities per size, design and delivery.</p>
                 </article>
             </div>
         </div>
@@ -160,8 +160,8 @@ $quote_url = home_url('/custom-pizza-boxes-manufacturer/#vpb-quote');
                 <li><strong>Confirm the market.</strong> Identify destination, contact conditions, required evidence and approved claims.</li>
                 <li><strong>Approve the reference.</strong> Sign off the dieline, artwork, color proof, sample and production quantity.</li>
             </ol>
-            <p>The listed minimum order quantity is 1,000 boxes. A written quotation should confirm whether that quantity applies to a single size and artwork version or how the order can be split. Price also depends on board, dimensions, print coverage, finish, components, packing and delivery destination. VPN Paper Box is based in Ho Chi Minh City, Vietnam; the production proposal should be tied to the buyer’s approved project specification.</p>
-            <p>For a round-box comparison, view the <a href="<?php echo esc_url($custom_pizza_url); ?>">custom pizza packaging box</a>. <?php if ($fold_flat_url === home_url('/custom-pizza-boxes-manufacturer/')) : ?>For delivery and print options, explore our <a href="<?php echo esc_url($fold_flat_url); ?>">custom pizza boxes</a>.<?php else : ?>For a delivery-oriented print format, see the <a href="<?php echo esc_url($fold_flat_url); ?>">fold-flat pizza delivery box with full-color print</a>.<?php endif; ?> Browse the wider <a href="<?php echo esc_url($food_box_url); ?>">food paper box collection</a> or read the <a href="<?php echo esc_url($food_guide_url); ?>">food paper packaging guide</a>. When the brief is ready, <a href="<?php echo esc_url($quote_url); ?>">request a pizza box quotation</a>.</p>
+            <p>For a chain rollout, separate your initial order from your expected monthly usage. Our team in Ho Chi Minh City, Vietnam, can then quote the board, printing and packing for each version and confirm the delivery schedule.</p>
+            <p>For a round-box comparison, view the <a href="<?php echo esc_url($custom_pizza_url); ?>">custom pizza packaging box</a>. <?php if ($fold_flat_url === home_url('/custom-pizza-boxes-manufacturer/')) : ?>For large or recurring orders, see how our <a href="<?php echo esc_url($fold_flat_url); ?>">pizza box factory in Vietnam</a> handles sampling and production.<?php else : ?>For a delivery-oriented print format, see the <a href="<?php echo esc_url($fold_flat_url); ?>">fold-flat pizza delivery box with full-color print</a>.<?php endif; ?> Browse the wider <a href="<?php echo esc_url($food_box_url); ?>">food paper box collection</a> or read the <a href="<?php echo esc_url($food_guide_url); ?>">food paper packaging guide</a>. When the brief is ready, <a href="<?php echo esc_url($quote_url); ?>">request a pizza box quotation</a>.</p>
         </div>
 
         </div></details>
@@ -186,8 +186,8 @@ $quote_url = home_url('/custom-pizza-boxes-manufacturer/#vpb-quote');
                     <p>That depends on the recipe, holding period and route. Compare vented and unvented samples for steam, heat retention, crust texture, grease and box strength before choosing a pattern.</p>
                 </details>
                 <details>
-                    <summary>What is the listed minimum order quantity?</summary>
-                    <p>The MOQ reference for this project is 1,000 boxes. Confirm size, artwork and order splits on the quotation.</p>
+                    <summary>Can we order several sizes for different locations?</summary>
+                    <p>Send one line per size, print version and destination. We confirm the minimum order quantity (MOQ) by size and design and let you know which deliveries can be split.</p>
                 </details>
                 <details>
                     <summary>Does VPN provide a fixed stock size or instant price?</summary>

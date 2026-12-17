@@ -118,16 +118,24 @@ function custom_box_pizza_boxes_manufacturer_faqs() {
             'answer' => 'We support custom samples and design development. Sampling takes 7–15 days depending on the order, with fees based on the requested design. Orders over 5,000 pieces qualify for a refund of 50% of the sample fee. Confirm the sample scope and charges in your quotation.',
         ),
         array(
-            'question' => 'What is the minimum order quantity and production time?',
-            'answer' => 'The general minimum is 1,000 boxes; confirm quantities for each size and artwork in the quotation. Production takes 7–45 days after sample approval depending on the order. Shipping time is separate and depends on the agreed transport and destination.',
+            'question' => 'How is the minimum order quantity (MOQ) set for custom pizza boxes?',
+            'answer' => 'The minimum depends on the inside dimensions, board and print setup. List the quantity for each size and artwork version so we can confirm the minimum for each run and whether any versions can be combined.',
         ),
         array(
-            'question' => 'Can you quote bulk orders for restaurant groups or distributors?',
-            'answer' => 'Yes. Share quantities for each size and artwork, expected repeat demand and delivery destinations. We review the specification, sample, packing and shipment scope before issuing a project-based quote. A demand forecast is separate from a confirmed order.',
+            'question' => 'How do you quote large or recurring pizza box orders?',
+            'answer' => 'Send the quantity per size and print version, your expected reorder schedule and the delivery destinations. Separate the quantity for your first delivery from your annual forecast. Production typically takes 7–45 days after sample approval. Shipping time is separate.',
+        ),
+        array(
+            'question' => 'Can a restaurant group use the same logo on different sizes?',
+            'answer' => 'Yes. Supply one logo file and identify which sizes share it. Review a proof for each cutting layout so the logo clears vents, folds and the lid edge. Tell us which versions go to each warehouse.',
         ),
         array(
             'question' => 'What should we check on a pizza-box sample?',
             'answer' => 'Check usable inside dimensions with your pizza, lid clearance, folding and closure, printing, and handling in your delivery bag. Agree the filled-box stack and route trial, and review material documentation for the intended food contact. Required tests and acceptance criteria are set for the project; no performance result is implied by a product image.',
+        ),
+        array(
+            'question' => 'What should a US importer request before booking freight?',
+            'answer' => 'Ask for the flat pack count, outside carton measurements, gross weight and pallet arrangement for each size. Confirm the receiving ZIP code, delivery deadline and which costs are included. A freight estimate based on assembled pizza box dimensions will not describe the packed shipment.',
         ),
         array(
             'question' => 'Do you work with buyers outside Vietnam?',
@@ -277,6 +285,20 @@ add_filter('body_class', 'custom_box_pizza_boxes_manufacturer_body_class', 30);
 function custom_box_pizza_boxes_manufacturer_enqueue_assets() {
     if (!custom_box_is_pizza_boxes_manufacturer_landing()) {
         return;
+    }
+
+    $assets = get_template_directory_uri() . '/assets/';
+    foreach (array('css', 'js') as $type) {
+        $file = $type . '/pizza-order-planner.' . $type;
+        $path = get_template_directory() . '/assets/' . $file;
+        if (!is_readable($path)) {
+            continue;
+        }
+        if ($type === 'css') {
+            wp_enqueue_style('vpn-pizza-planner', $assets . $file, array('pizza-boxes-manufacturer-style'), filemtime($path));
+        } else {
+            wp_enqueue_script('vpn-pizza-planner', $assets . $file, array(), filemtime($path), true);
+        }
     }
 
     $css_path = get_template_directory() . '/assets/css/pizza-boxes-manufacturer.css';

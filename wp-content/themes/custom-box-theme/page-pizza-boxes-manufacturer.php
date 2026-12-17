@@ -57,10 +57,10 @@ get_header();
             <nav class="vpb-breadcrumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a><span aria-hidden="true">&rsaquo;</span><a href="<?php echo esc_url(home_url('/products/')); ?>">Products</a><span aria-hidden="true">&rsaquo;</span><a href="<?php echo esc_url($category_url); ?>">Pizza Boxes</a><span aria-hidden="true">&rsaquo;</span><span>Custom Manufacturer</span></nav>
             <div class="vpb-hero-grid">
                 <div class="vpb-hero-copy">
-                    <p class="vpb-eyebrow">Made in Vietnam · For foodservice brands worldwide</p>
+                    <p class="vpb-eyebrow">High-volume production · Repeat orders</p>
                     <h1 id="vpb-title">Custom Pizza Box Manufacturer <span>in Vietnam.</span></h1>
-                    <p class="vpb-hero-lead">Wholesale pizza boxes for pizzerias, restaurant groups and distributors. Custom sizes, board and logo printing.</p>
-                    <div class="vpb-hero-facts"><span><strong>1,000 boxes</strong> general MOQ</span><span><strong>Custom design</strong> support available</span></div>
+                    <p class="vpb-hero-lead">VPN Paper Box manufactures custom printed corrugated pizza boxes in Ho Chi Minh City, Vietnam. We supply wholesale pizza boxes to pizzerias, restaurant chains and foodservice distributors placing large or repeat orders.</p>
+                    <div class="vpb-hero-facts"><span><strong>Samples</strong> 7–15 days</span><span><strong>Production</strong> 7–45 days after approval</span></div>
                     <div class="vpb-hero-actions"><a class="vpb-button" href="#vpb-quote"><span>Get my pizza box quote</span><span class="vpb-arrow" aria-hidden="true">&rarr;</span></a><a class="vpb-link-button" href="https://wa.me/84933102653" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp us</a></div>
                     <p class="vpb-microcopy">Free quotation · No obligation <a href="#vpb-products">Explore pizza box formats &darr;</a></p>
                 </div>
@@ -74,7 +74,7 @@ get_header();
                 </div>
             </div>
                 <aside class="vpb-quote-card" id="vpb-quote" aria-labelledby="vpb-quote-title">
-                    <div class="vpb-quote-card-head"><p class="vpb-eyebrow">Start with what you know</p><h2 id="vpb-quote-title">Your pizza box quote starts here.</h2><p>Leave your email and order details. Our team will help you confirm the specifications.</p></div>
+                    <div class="vpb-quote-card-head"><p class="vpb-eyebrow">Bulk and repeat orders</p><h2 id="vpb-quote-title">Your pizza box quote starts here.</h2><p>Tell us how many boxes you need per delivery. Ordering several sizes? <a href="#buying-brief">Build your order by size &darr;</a></p></div>
                     <p class="vpb-selected-format" data-pizza-selected-format role="status" hidden></p>
                     <div class="vpb-form-status quote-form-message vpb-form-status--<?php echo esc_attr($quote_status); ?>" role="status" aria-live="polite"<?php echo $quote_message ? '' : ' hidden'; ?>><?php echo esc_html($quote_message); ?></div>
                     <form class="vpb-form" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" method="post" data-session-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>">
@@ -88,7 +88,7 @@ get_header();
                         <?php if (function_exists('custom_box_quote_form_anti_spam_fields')) { custom_box_quote_form_anti_spam_fields('quote'); } ?>
                         <div class="vpb-form-grid">
                             <label class="vpb-email-field"><span>Email <b aria-hidden="true">*</b></span><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required></label>
-                            <label><span>Estimated quantity</span><input type="text" name="quantity" inputmode="numeric" placeholder="e.g. 10,000"></label>
+                            <label><span>Estimated quantity</span><input type="text" name="quantity" inputmode="numeric" placeholder="Box count"></label>
                             <label><span>Delivery country / region</span><input type="text" name="country" autocomplete="country-name" placeholder="Country / region"></label>
                             <button class="vpb-button vpb-submit" type="submit"><span>Get my quote</span><span class="vpb-arrow" aria-hidden="true">&rarr;</span></button>
                         </div>
@@ -107,7 +107,9 @@ get_header();
     </section>
 
     <section class="vpb-proof-strip" aria-label="Pizza box project considerations"><div class="vpb-shell"><span><strong>Made in Vietnam</strong> For buyers worldwide</span><span><strong>Custom size &amp; print</strong> Built around your menu</span><span><strong>Sample before bulk</strong> Agree the details first</span><a href="#vpb-factory">Meet the team &amp; workshop &rarr;</a></div></section>
-    <nav class="vpb-page-nav" aria-label="Explore pizza box manufacturing"><div class="vpb-shell"><a href="#vpb-products">Choose a format</a><a href="#vpb-factory">Our workshop</a><a href="#vpb-ordering">MOQ &amp; samples</a><a href="#vpb-quality">Sample checks</a><a href="#vpb-faq">FAQs</a></div></nav>
+    <nav class="vpb-page-nav" aria-label="Explore pizza box manufacturing"><div class="vpb-shell"><a href="#vpb-products">Choose a format</a><a href="#vpb-factory">Our workshop</a><a href="#vpb-ordering">Orders &amp; samples</a><a href="#vpb-quality">Sample checks</a><a href="#vpb-export">Freight &amp; CBM</a><a href="#vpb-faq">FAQs</a></div></nav>
+
+    <?php get_template_part('template-parts/pizza-order-planner', null, array('category_url' => $category_url)); ?>
 
     <section class="vpb-section" id="vpb-products">
         <div class="vpb-shell">
@@ -168,19 +170,28 @@ get_header();
     </section>
 
     <section class="vpb-section vpb-section--soft" id="vpb-ordering" aria-labelledby="vpb-ordering-title"><div class="vpb-shell">
-        <div class="vpb-section-heading"><p class="vpb-eyebrow">Before you order</p><h2 id="vpb-ordering-title">Clear sample and production steps.</h2><p>For a bulk or repeat order, tell us the quantity for each size and artwork. Your written quotation sets out the specification, sample charges and delivery scope.</p></div>
-        <dl class="vpb-order-facts"><div><dt>General minimum order</dt><dd>1,000 <span>boxes</span></dd><dd class="vpb-fact-note">Confirm the minimum for each size and artwork in your quote.</dd></div><div><dt>Custom sampling</dt><dd>7–15 <span>days</span></dd><dd class="vpb-fact-note">Depending on the order. Design support is available; fees depend on the requested design.</dd></div><div><dt>Production after sample approval</dt><dd>7–45 <span>days</span></dd><dd class="vpb-fact-note">Depending on the order. Shipping time is quoted separately.</dd></div></dl>
+        <div class="vpb-section-heading"><p class="vpb-eyebrow">Before you order</p><h2 id="vpb-ordering-title">Planning a large pizza box order</h2><p>List the volume for each size and print version. If you supply multiple locations, include the delivery dates and quantities for each destination.</p></div>
+        <dl class="vpb-order-facts"><div><dt>Order volume</dt><dd>By size</dd><dd class="vpb-fact-note">We quote each size and print version separately and confirm which runs can be combined.</dd></div><div><dt>Custom sampling</dt><dd>7–15 <span>days</span></dd><dd class="vpb-fact-note">Depending on the order. Design support is available; fees depend on the requested design.</dd></div><div><dt>Production after sample approval</dt><dd>7–45 <span>days</span></dd><dd class="vpb-fact-note">Depending on the order. Shipping time is quoted separately.</dd></div></dl>
         <div class="vpb-sample-refund"><div><strong>50% sample-fee refund</strong><p>Orders over 5,000 pieces qualify for a refund of 50% of the sample fee. Confirm the terms in your quotation.</p></div><a class="vpb-button" href="#vpb-quote"><span>Discuss your order</span><span class="vpb-arrow" aria-hidden="true">&rarr;</span></a></div>
         <p class="vpb-caption">Carton packing or shrink-wrapped bundles can be agreed for the order. For international enquiries, include the delivery city, postal code and required receiving date; confirm freight, delivery terms and applicable duties or taxes in the quote.</p>
     </div></section>
 
     <section class="vpb-section vpb-section--soft" id="vpb-specification"><div class="vpb-shell">
-        <div class="vpb-section-heading"><p class="vpb-eyebrow">Plan the specification</p><h2>Build the Box Around the Pizza and the Delivery Route</h2><p>A useful brief connects the product dimensions to how it is packed, carried, stacked and delivered. The options below are discussion points, not performance promises.</p></div>
+        <div class="vpb-section-heading"><p class="vpb-eyebrow">Plan the specification</p><h2>Build the Box Around the Pizza and the Delivery Route</h2><p>Start with the largest baked pizza you serve. A box that fits on the counter still needs to close over the toppings and slide into a loaded delivery bag.</p></div>
         <div class="vpb-spec-grid">
             <article><span class="vpb-number">01</span><h3>Internal dimensions</h3><p>Share the maximum finished diameter or length and width, topping height, edge irregularities and any liner or serving board. Confirm usable inside dimensions on the dieline.</p></article>
-            <article><span class="vpb-number">02</span><h3>Board and construction</h3><p>Discuss paperboard or corrugated directions against the selected footprint, stacking, handling and shipment plan. Confirm the exact grade, flute or caliper in the written specification.</p></article>
+            <article><span class="vpb-number">02</span><h3>Board and construction</h3><p>Compare E-flute and B-flute options for our <a href="<?php echo esc_url(home_url('/product/custom-pizza-packaging-box/')); ?>">custom pizza packaging box</a>. Check the folded sample in your delivery bag and confirm the board grade for your stacking needs.</p></article>
             <article><span class="vpb-number">03</span><h3>Closure and airflow</h3><p>Review lid, tab, corner and opening details. If vents or a barrier are requested, define the location and intended purpose, then assess them on a prototype for the actual menu and route.</p></article>
             <article><span class="vpb-number">04</span><h3>Print and food contact</h3><p>Provide artwork and target colors. Specify which surfaces may contact food and the destination market so the proposed materials, coatings and any liner can be checked before approval.</p></article>
+        </div>
+        <div class="vpn-board">
+            <h3>Should you choose E-flute or B-flute for a printed pizza box?</h3>
+            <p>Compare both samples at the same usable inside size. The corrugated layer changes the depth of the board, so the outside measurements and the cuts around the tabs may need to change too.</p>
+            <div class="vpn-buy-grid">
+                <div><h4>E-flute · Lower profile</h4><p>If your delivery bags or storage shelves are tight, measure the folded outside height and a stack of flat blanks. Check that the front lock stays engaged when you lift the filled box.</p></div>
+                <div><h4>B-flute · Deeper profile</h4><p>Check the space taken by the side folds and the fit of the locking tabs. Test the full stack on your longest delivery route before specifying how many boxes to carry together.</p></div>
+            </div>
+            <p><strong>For both options,</strong> compare the logo on your chosen white or kraft surface, then fold the proof to check the print near creases, vents and the front edge. Approve the liner, artwork version and finished box together. See <a href="https://www.fefco.org/download/file/fid/2136#page=10" rel="noopener" target="_blank">FEFCO’s flute profiles (PDF, Table 1) ↗</a> for general board geometry.</p>
         </div>
         <aside class="vpb-expert-note"><strong>Food-contact requirements depend on the intended use</strong><p>Tell us the food-contact surfaces, temperature at packing, contact time and destination. Review the proposed board, inks, adhesive and any liner or barrier against that brief. The <a href="https://www.fda.gov/food/packaging-food-contact-substances-fcs/food-types-conditions-use-food-contact-substances" target="_blank" rel="noopener">FDA food types and conditions of use</a> explain why these details matter. This reference is not certification of VPN’s products.</p></aside>
     </div></section>
@@ -191,7 +202,9 @@ get_header();
         <div class="vpb-quality-footer"><a class="vpb-button" href="#vpb-quote"><span>Plan my pizza box sample</span><span class="vpb-arrow" aria-hidden="true">&rarr;</span></a><?php if ($size_guide && 'publish' === $size_guide->post_status) : ?><a class="vpb-text-link" href="<?php echo esc_url(get_permalink($size_guide)); ?>">Read the pizza box size guide &rarr;</a><?php endif; ?></div>
     </div></section>
 
-    <section class="vpb-section vpb-process-section" id="vpb-process"><div class="vpb-shell vpb-process-layout"><div><p class="vpb-eyebrow">How a project moves forward</p><h2>From Brief to Approved Pizza Box</h2><p class="vpb-section-intro">The order scope and schedule are agreed after requirements are reviewed.</p><a class="vpb-button" href="#vpb-quote">Start Your Project Brief <span aria-hidden="true">&rarr;</span></a></div><ol class="vpb-steps"><li><span>01</span><div><h3>Share product and route details</h3><p>Send product measurements, desired quantities, delivery country and any known artwork or timing needs.</p></div></li><li><span>02</span><div><h3>Review structure and quotation</h3><p>Confirm internal dimensions, board, closure, print, accessories, per-version quantities and any open requirements.</p></div></li><li><span>03</span><div><h3>Approve proof and sample scope</h3><p>Review the dieline and print proof; define a physical sample or filled-box trial when the project calls for one.</p></div></li><li><span>04</span><div><h3>Confirm production and delivery plan</h3><p>Proceed against the approved order specification, packing details and written schedule.</p></div></li></ol></div></section>
+    <?php get_template_part('template-parts/pizza-shipping'); ?>
+
+    <section class="vpb-section vpb-process-section" id="vpb-process"><div class="vpb-shell vpb-process-layout"><div><p class="vpb-eyebrow">How a project moves forward</p><h2>Keep repeat orders consistent across locations</h2><p class="vpb-section-intro">For each reorder, send the previous order reference and flag changes before requesting a production date. Keep the signed sample and print proof together.</p><a class="vpb-button" href="#vpb-quote">Start Your Project Brief <span aria-hidden="true">&rarr;</span></a></div><ol class="vpb-steps"><li><span>01</span><div><h3>Identify the approved version</h3><p>Match each size to a drawing revision, logo file and destination. Mark any seasonal print that must stop after this run.</p></div></li><li><span>02</span><div><h3>Separate repeat and new work</h3><p>Ask for setup costs and unit prices by version. A new liner, board grade or artwork may need another proof even if the size stays the same.</p></div></li><li><span>03</span><div><h3>Record sample acceptance</h3><p>Record who approved the sample, the test load, the delivery time and any changes to the fold or print. Use the same checks at the next delivery.</p></div></li><li><span>04</span><div><h3>Check the receiving plan</h3><p>Match the carton label, artwork revision, pack count and release date to each warehouse. Keep future forecasts separate from purchase orders.</p></div></li></ol></div></section>
 
     <section class="vpb-section vpb-section--soft" id="vpb-quote-checklist"><div class="vpb-shell"><details class="vpb-rfq-details"><summary><span>Preparing a detailed brief?</span><strong>See what to include in your pizza box enquiry</strong><span class="vpb-rfq-plus" aria-hidden="true">+</span></summary><p>Send what you have; the remaining requirements can be discussed before sampling.</p><div class="vpb-checklist-grid"><ul><li>Pizza, flatbread or food item: maximum finished size and height</li><li>Desired box inside dimensions and opening style, if specified</li><li>Estimated quantity and number of sizes or artwork versions</li><li>Artwork files, target colors and required print coverage</li></ul><ul><li>Delivery country, food-contact surface and applicable market needs</li><li>Delivery bag dimensions, stack height and storage conditions</li><li>Sample, prototype or filled-box trial required before bulk</li><li>Target delivery window, packing and shipping preferences</li></ul></div></details></div></section>
 

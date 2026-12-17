@@ -28,6 +28,10 @@ $quote_product_example = $quote_is_paper_bag ? 'For example: kraft retail bag wi
 $quote_message_hint = $quote_is_paper_bag
     ? 'Product use, paper, handles, artwork, printing, packing, delivery destination or other requirements'
     : 'Product use, delivery destination, timeline, references or other requirements';
+if (!$quote_is_paper_bag && !$quote_is_nesting_set && (is_front_page() || is_page('contact')
+    || (is_singular('product') && has_term('pizza-boxes', 'product_cat', get_queried_object_id())))) {
+    $quote_quantity_example = 'Total quantity';
+}
 if (is_front_page() && 'quote' === $quote_section_id && !$quote_is_paper_bag) {
     $quote_product_example = 'Retail folding carton or 12-inch pizza box';
     $quote_message_hint = 'Quantity by size and artwork, product use, delivery city and deadline. For sampling, note whether you need to check fit, print or both.';

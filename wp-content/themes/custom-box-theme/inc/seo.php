@@ -387,7 +387,7 @@ function custom_box_get_home_seo_title() {
 }
 
 function custom_box_get_home_seo_description() {
-    return 'Custom paper box manufacturer in Vietnam for bulk folding cartons and printed pizza boxes. MOQ 1,000 pieces. Request a sample or a factory quote.';
+    return 'Custom paper box manufacturer in Vietnam for bulk folding cartons and printed pizza boxes. Request a sample or a quote for large or repeat orders.';
 }
 
 function custom_box_get_products_hub_title() {

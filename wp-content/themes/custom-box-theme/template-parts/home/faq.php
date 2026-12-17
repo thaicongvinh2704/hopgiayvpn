@@ -23,7 +23,7 @@
                 <!-- ITEM -->
                 <?php 
                 $faqs = is_front_page() ? [
-                    ["01","What is the MOQ for bulk custom paper boxes?","Our general minimum order quantity is 1,000 pieces. The final minimum depends on the size, artwork and specification. Send the quantity per size and artwork so we can confirm your order minimum in writing."],
+                    ["01","What is the MOQ for bulk custom paper boxes?","We confirm the minimum order quantity for each size and design after reviewing your specifications. For a large order, send quantities by design, your delivery destination and the date you need the first shipment. For repeat orders, include expected monthly volume and delivery frequency."],
                     ["02","How long do sampling and bulk production take?","Sampling takes 7–15 days; production takes 7–45 days after sample approval. Timing depends on the design and order. Shipping time is separate and varies by transport method and destination. Tell us when the packaging needs to arrive so we can review the schedule."],
                     ["03","What changes the price of a bulk custom paper box order?","Size, board grade, print colors, finish and quantity per design affect the price of a box. Ask for unit pricing and confirm sample, tooling, packing and freight charges separately so you can compare quotes for the same specification."],
                     ["04","Can I specify pizza boxes for direct food contact?","We review suitability for your specific board, inks, adhesive and any liner. Tell us which surfaces touch food, the temperature at packing, the contact time and the destination market. Confirm which material documents are available before you approve the sample."],

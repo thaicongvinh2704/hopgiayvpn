@@ -26,7 +26,7 @@ $priority_boxes = array(
         'quote'       => 'Send the pizza diameter and height, required inside box size, quantity per size and artwork, and typical time from packing to delivery. Specify direct food contact or a liner and the destination market.',
         'sample'      => 'Stack the filled boxes in your delivery bag for a typical trip. Check lid clearance, whether the tabs stay closed, and whether steam or grease softens the base.',
         'path'        => '/custom-pizza-boxes-manufacturer/',
-        'link'        => 'Explore pizza box options',
+        'link'        => 'See how we manufacture pizza boxes',
     ),
 );
 ?>

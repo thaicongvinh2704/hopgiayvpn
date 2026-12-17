@@ -20,7 +20,7 @@ function custom_box_pizza_boxes_category_data(): array {
             'Kraft-look, white-print, personal and elongated formats',
             'Dimensions and print developed from an approved product brief',
             'Liners, barriers and vents specified by application',
-            'Minimum order quantity: 1,000 boxes',
+            'High-volume production and repeat orders',
         ),
         'hero_alt'         => 'Kraft pizza delivery box concept visualization for pizzeria and food-service packaging',
         'primary_cta'      => array(
