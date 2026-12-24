@@ -1,14 +1,14 @@
 /* Pizza category. The shared catalog, header and quotation flow stay in use. */
 .tax-product_cat.term-pizza-boxes {
-    --vpc-ink: #102e43;
-    --vpc-blue: #07568c;
-    --vpc-blue-hover: #06426d;
-    --vpc-navy: #112f44;
-    --vpc-muted: #4b6271;
-    --vpc-line: #d5e1e8;
-    --vpc-wash: #f2f6f8;
-    --vpc-kraft: #f1e8dc;
-    --vpc-paper: #fffdf8;
+    --vpc-ink: var(--color-ink, #17313b);
+    --vpc-blue: var(--color-primary, #2a6a92);
+    --vpc-blue-hover: var(--color-primary-dark, #164c6d);
+    --vpc-muted: var(--color-muted, #5d6b73);
+    --vpc-line: var(--color-line, #dce8ee);
+    --vpc-wash: var(--color-surface-soft, #f7fafc);
+    --vpc-soft: var(--color-primary-soft, #e9f3f8);
+    --vpc-paper: var(--color-surface, #fff);
+    --vpc-cream: #fbf6f0; /* Shared product archive hero background. */
 }
 
 .term-pizza-boxes .product-archive-page {
@@ -18,7 +18,7 @@
 
 .vpc-hero {
     padding: 20px 0 28px;
-    background: var(--vpc-wash);
+    background: var(--vpc-cream);
 }
 
 .vpc-breadcrumb {
@@ -40,8 +40,8 @@
     grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
     overflow: hidden;
     border-radius: 20px;
-    background: var(--vpc-kraft);
-    box-shadow: 0 12px 30px rgb(17 47 68 / 10%);
+    background: var(--vpc-paper);
+    box-shadow: 0 12px 30px rgb(23 49 59 / 10%);
 }
 
 .vpc-hero-copy {
@@ -49,8 +49,8 @@
     flex-direction: column;
     justify-content: center;
     padding: clamp(26px, 3.6vw, 58px);
-    background: var(--vpc-navy);
-    color: #fff;
+    background: var(--vpc-paper);
+    color: var(--vpc-ink);
 }
 
 .vpc-eyebrow {
@@ -63,11 +63,9 @@
     text-transform: uppercase;
 }
 
-.vpc-hero-copy .vpc-eyebrow { color: #a8d0e8; }
-
 .vpc-hero h1 {
     margin: 0 0 18px;
-    color: #fff;
+    color: var(--vpc-ink);
     font-size: clamp(35px, 3.55vw, 54px);
     line-height: 1.05;
     letter-spacing: -.035em;
@@ -75,13 +73,13 @@
 
 .vpc-hero h1 span {
     display: block;
-    color: #b4d9ee;
+    color: var(--vpc-blue);
 }
 
 .vpc-lead {
     max-width: 50ch;
     margin: 0 0 20px;
-    color: #d8e6ee;
+    color: var(--vpc-muted);
     font-size: 16px;
     line-height: 1.65;
 }
@@ -92,19 +90,19 @@
     gap: 12px;
     margin: 0 0 21px;
     padding: 15px 0;
-    border-block: 1px solid #567184;
+    border-block: 1px solid var(--vpc-line);
 }
 
 .vpc-quick-facts dt {
     margin-bottom: 4px;
-    color: #c1d7e4;
+    color: var(--vpc-muted);
     font-size: 12px;
     line-height: 1.4;
 }
 
 .vpc-quick-facts dd {
     margin: 0;
-    color: #fff;
+    color: var(--vpc-ink);
     font-size: 15px;
     font-weight: 730;
     line-height: 1.35;
@@ -150,26 +148,13 @@
 .term-pizza-boxes .vpc-secondary { color: var(--vpc-blue); }
 .term-pizza-boxes .vpc-secondary:hover { text-decoration: underline; }
 
-.term-pizza-boxes .vpc-hero-copy .vpc-button {
-    border-color: #c9e6f7;
-    background: #c9e6f7;
-    color: var(--vpc-navy);
-}
-
-.term-pizza-boxes .vpc-hero-copy .vpc-button:hover {
-    border-color: #fff;
-    background: #fff;
-    color: var(--vpc-navy);
-}
-
 .term-pizza-boxes .vpc-hero-copy .vpc-secondary {
-    border-color: #688396;
-    color: #fff;
+    border-color: var(--vpc-blue);
 }
 
 .vpc-small {
     margin: 10px 0 0;
-    color: #c1d7e4;
+    color: var(--vpc-muted);
     font-size: 12px;
     line-height: 1.5;
 }
@@ -228,7 +213,7 @@
     width: 74px;
     min-height: 48px;
     padding: 2px;
-    border: 1px solid #a89685;
+    border: 1px solid var(--vpc-muted);
     border-radius: 8px;
     background: var(--vpc-paper);
     cursor: pointer;
@@ -250,7 +235,7 @@
 
 .vpc-gallery-note {
     margin: 0 0 12px;
-    color: #534739;
+    color: var(--vpc-muted);
     font-size: 12px;
     line-height: 1.5;
     text-align: center;
@@ -262,7 +247,7 @@
     gap: 12px;
     align-items: center;
     padding: 8px 12px 8px 8px;
-    border: 1px solid #ddcdbb;
+    border: 1px solid var(--vpc-line);
     border-radius: 11px;
     background: var(--vpc-paper);
     color: var(--vpc-ink);
@@ -367,7 +352,7 @@
     transform: none;
 }
 
-.term-pizza-boxes .product-listing-category-section .custom-product-card:hover { border-color: #81a6bc; }
+.term-pizza-boxes .product-listing-category-section .custom-product-card:hover { border-color: var(--vpc-blue); }
 
 .term-pizza-boxes .product-listing-category-section .custom-product-card-link {
     display: block;
@@ -433,18 +418,6 @@
     font-size: 13px;
 }
 
-.term-pizza-boxes .vpc-card-actions .vpc-button {
-    border-color: #b3cddc;
-    background: #e8f3f9;
-    color: var(--vpc-blue);
-}
-
-.term-pizza-boxes .vpc-card-actions .vpc-button:hover {
-    border-color: var(--vpc-blue);
-    background: var(--vpc-blue);
-    color: #fff;
-}
-
 .term-pizza-boxes .vpc-card-actions .vpc-secondary {
     border-color: var(--vpc-line);
     background: #fff;
@@ -454,9 +427,9 @@
 .term-pizza-boxes #pizza-format-comparison {
     margin-block: 0 clamp(36px, 6vw, 74px);
     padding: clamp(22px, 4vw, 44px);
-    border: 1px solid #e3d7c8;
+    border: 1px solid var(--vpc-line);
     border-radius: 18px;
-    background: #f8f3eb;
+    background: var(--vpc-cream);
     color: var(--vpc-ink);
 }
 
@@ -476,7 +449,7 @@
 
 .term-pizza-boxes #pizza-format-comparison .vpn-review-formats article {
     padding: 18px;
-    border: 1px solid #e4d8c8;
+    border: 1px solid var(--vpc-line);
     border-radius: 11px;
     background: var(--vpc-paper);
 }
@@ -491,7 +464,7 @@
 .term-pizza-boxes #pizza-format-comparison a:not(.vpc-button) {
     color: var(--vpc-blue);
     text-decoration: underline;
-    text-decoration-color: #799bb0;
+    text-decoration-color: var(--vpc-blue);
     text-underline-offset: .22em;
 }
 
@@ -509,7 +482,7 @@
     align-items: center;
     padding: 19px;
     border-radius: 10px;
-    background: #e9f0f4;
+    background: var(--vpc-soft);
 }
 
 .vpc-comparison-actions {
@@ -540,7 +513,7 @@
     aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 12px;
-    background: var(--vpc-navy);
+    background: var(--vpc-blue-hover);
 }
 
 .term-pizza-boxes .vpc-video::before { display: none; }
@@ -585,7 +558,7 @@
     left: 12px;
     padding: 7px 12px;
     border-radius: 6px;
-    background: var(--vpc-navy);
+    background: var(--vpc-blue-hover);
     color: #fff;
     font-size: 13px;
     font-weight: 700;
@@ -670,7 +643,7 @@
 
 .vpc-order-steps li {
     padding: 18px;
-    border-top: 3px solid #72a8c7;
+    border-top: 3px solid var(--vpc-blue);
     border-radius: 8px;
     background: var(--vpc-wash);
 }
@@ -731,11 +704,10 @@
 .vpc-guide-details > div { padding-top: 10px; }
 
 .term-pizza-boxes .product-archive-page :is(a, button, select, summary, [tabindex]):focus-visible {
-    outline: 3px solid #0878b0;
+    outline: 3px solid var(--vpc-blue);
     outline-offset: 3px;
 }
 
-.term-pizza-boxes .vpc-hero-copy a:focus-visible { outline-color: #d6f0ff; }
 .term-pizza-boxes :is(.vpc-gallery-track, .vpc-video .factory-video-launch):focus-visible { outline-offset: -4px; }
 .term-pizza-boxes #vpn-chat-greeting { display: none !important; }
 
@@ -761,12 +733,21 @@
     .vpc-hero { padding: 13px 0 19px; }
     .vpc-breadcrumb { margin-bottom: 12px; font-size: 12px; }
     .vpc-hero-grid { border-radius: 14px; }
-    .vpc-hero-copy { padding: 21px 17px; }
-    .vpc-hero-copy .vpc-eyebrow { margin-bottom: 8px; font-size: 11px; }
+    .vpc-hero-copy { padding: 20px 14px 4px; }
+    .vpc-hero-copy :is(.vpc-eyebrow, .vpc-lead, .vpc-small) { display: none; }
     .vpc-hero h1 { margin-bottom: 12px; font-size: clamp(29px, 8vw, 41px); }
-    .vpc-lead { margin-bottom: 13px; font-size: 15px; }
-    .vpc-quick-facts { gap: 6px; padding-block: 11px; margin-bottom: 12px; }
-    .vpc-quick-facts dd { font-size: 13px; }
+    .vpc-quick-facts {
+        grid-template-columns: 0.9fr 1fr 1.1fr;
+        gap: 0 6px;
+        padding-block: 11px;
+        margin-bottom: 12px;
+    }
+    .vpc-quick-facts > div {
+        display: grid;
+        grid-row: span 2;
+        grid-template-rows: subgrid;
+    }
+    .vpc-quick-facts dd { font-size: 13px; text-wrap: balance; }
     .vpc-quick-facts dt { font-size: 11px; }
     .vpc-actions {
         display: grid;
@@ -777,10 +758,11 @@
 
     .term-pizza-boxes .vpc-actions :is(.vpc-button, .vpc-secondary) {
         min-height: 44px;
-        padding: 8px 6px;
+        padding: 8px 4px;
         font-size: 13px;
+        text-wrap: balance;
     }
-    .vpc-small { margin-top: 8px; }
+    .vpc-hero-copy .vpc-actions [aria-hidden="true"] { display: none; }
     .vpc-hero-media { padding: 8px 12px 12px; }
 
     .term-pizza-boxes .product-listing-category-section .custom-product-grid { gap: 12px !important; }
