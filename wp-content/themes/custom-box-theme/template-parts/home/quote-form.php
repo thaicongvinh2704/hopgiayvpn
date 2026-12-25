@@ -417,7 +417,12 @@ $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[
             <script>
                 (function() {
                     var statusMessages = {
-                        success: 'Thank you. Your quote request has been sent successfully.',
+                        success: 'Thank you. We have received your quote request.',
+                        pending: 'Sending your request...',
+                        uncertain: 'We could not confirm receipt. Your details are still here. Please retry or email sales.vpn@hopgiayvpn.com.',
+                        duplicate: 'We already received a similar request. Please contact us if you need to make changes.',
+                        consent: 'Please review the privacy notice and confirm your consent.',
+                        quantity: 'Please check the required quantity.',
                         failed: 'Sorry, we could not send your request right now. Please try again later.',
                         missing: 'Please fill in your name, email, and product name.',
                         invalid: 'The form session expired. Please refresh the page and try again.',
@@ -534,34 +539,53 @@ $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[
                                 return;
                             }
 
-                            if (!validateQuoteForm(form)) {
+                            if (form.dataset.submitting === 'true' || !validateQuoteForm(form)) {
                                 event.preventDefault();
                                 event.stopImmediatePropagation();
                             }
                         }, true);
                     }
 
-                    document.querySelectorAll('.quote-form[data-primary-quote-form]').forEach(function(form, index) {
-                        if (form.dataset.quoteIframeReady) {
+                    document.querySelectorAll('.quote-form[data-primary-quote-form]').forEach(function(form) {
+                        // Keep the native multipart POST for browsers without fetch.
+                        if (form.dataset.quoteReady || !window.fetch || !window.FormData || !window.AbortController || !window.crypto || !window.crypto.getRandomValues) {
                             return;
                         }
 
-                        form.dataset.quoteIframeReady = '1';
-                        var submitted = false;
-                        var restoreTimer = null;
-                        var iframeName = 'custom_box_quote_submit_' + index + '_' + Date.now();
-                        var iframe = document.createElement('iframe');
-                        var summary = form.parentNode.querySelector('[data-form-error-summary]');
+                        form.dataset.quoteReady = '1';
+                        var requestId = '';
                         var message = form.parentNode.querySelector('[data-quote-status]');
                         var button = form.querySelector('button[type="submit"]');
                         var buttonLabel = button ? button.querySelector('span') : null;
                         var defaultButtonText = buttonLabel ? buttonLabel.textContent : 'Submit Quote';
 
-                        iframe.name = iframeName;
-                        iframe.title = 'Quote form submission';
-                        iframe.hidden = true;
-                        iframe.style.display = 'none';
-                        form.parentNode.appendChild(iframe);
+                        function showStatus(status, text) {
+                            if (!message) return;
+                            message.hidden = false;
+                            message.className = 'quote-form-message quote-form-message-' +
+                                (status === 'uncertain' ? 'pending' : status);
+                            message.textContent = text || statusMessages[status];
+                        }
+
+                        function setBusy(busy) {
+                            form.dataset.submitting = String(busy);
+                            if (button) {
+                                button.disabled = busy;
+                                button.setAttribute('aria-disabled', String(busy));
+                            }
+                            if (buttonLabel) buttonLabel.textContent = busy ? 'Sending...' : defaultButtonText;
+                        }
+
+                        function newRequestId() {
+                            var bytes = window.crypto.getRandomValues(new Uint8Array(16));
+                            return Array.from(bytes, function(n) { return ('0' + n.toString(16)).slice(-2); }).join('');
+                        }
+
+                        // Keep the key for an unchanged retry, never for edited details or a new artwork file.
+                        function changed() { requestId = ''; }
+                        form.addEventListener('input', changed);
+                        form.addEventListener('change', changed);
+                        form.addEventListener('reset', changed);
 
                         form.querySelectorAll('input, select, textarea').forEach(function(field) {
                             field.addEventListener('input', function() {
@@ -576,108 +600,59 @@ $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[
                             });
                         });
 
-                        form.addEventListener('submit', function(event) {
+                        form.addEventListener('submit', async function(event) {
                             event.preventDefault();
+                            if (form.dataset.submitting === 'true' || !validateQuoteForm(form)) return;
 
-                            if (submitted || 'true' === form.dataset.submitting) {
-                                return;
-                            }
+                            var controller = new AbortController();
+                            var body = new FormData(form);
+                            var sentId = requestId || newRequestId();
+                            requestId = sentId;
+                            body.set('quote_request_id', sentId);
+                            body.set('response_format', 'primary_quote_json');
+                            setBusy(true);
+                            if (message && button) button.before(message);
+                            showStatus('pending');
 
-                            if (!validateQuoteForm(form)) {
-                                return;
-                            }
-
-                            submitted = true;
-                            form.dataset.submitting = 'true';
-                            form.target = iframeName;
-
-                            if (message) {
-                                message.hidden = false;
-                                message.className = 'quote-form-message quote-form-message-pending';
-                                message.textContent = 'Sending your request...';
-                            }
-
-                            if (button) {
-                                button.disabled = true;
-                                button.setAttribute('aria-disabled', 'true');
-                            }
-                            if (buttonLabel) {
-                                buttonLabel.textContent = 'Sending...';
-                            }
-
-                            window.clearTimeout(restoreTimer);
-                            restoreTimer = window.setTimeout(function() {
-                                if (!submitted) return;
-                                submitted = false;
-                                form.dataset.submitting = 'false';
-                                if (button) {
-                                    button.disabled = false;
-                                    button.removeAttribute('aria-disabled');
-                                }
-                                if (buttonLabel) {
-                                    buttonLabel.textContent = defaultButtonText;
-                                }
-                                if (message) {
-                                    message.hidden = false;
-                                    message.className = 'quote-form-message quote-form-message-failed';
-                                    message.textContent = statusMessages.failed;
-                                }
-                            }, 30000);
-
-                            HTMLFormElement.prototype.submit.call(form);
-                        });
-
-                        iframe.addEventListener('load', function() {
-                            var status = '';
-
-                            if (!submitted) {
-                                return;
-                            }
-
-                            window.clearTimeout(restoreTimer);
-
+                            // A slow network is not a rejection. Keep listening for the server's acknowledgement.
+                            var slow = window.setTimeout(function() {
+                                showStatus('pending', 'Still waiting for confirmation. Please keep this page open.');
+                            }, 12000);
+                            var timeout = window.setTimeout(function() { controller.abort(); }, 120000);
+                            var status = 'uncertain';
                             try {
-                                status = new URL(iframe.contentWindow.location.href).searchParams.get('quote_status') || '';
-                                if (!status && iframe.contentWindow.document.body && iframe.contentWindow.document.body.textContent.indexOf('Too many quote requests') !== -1) {
-                                    status = 'rate_limited';
+                                var response = await fetch(form.getAttribute('action'), {
+                                    method: 'POST',
+                                    body: body,
+                                    credentials: 'same-origin',
+                                    mode: 'same-origin',
+                                    redirect: 'error',
+                                    signal: controller.signal
+                                });
+                                var result = await response.json();
+                                var code = result && result.data && result.data.status;
+                                if (response.ok && result.success === true && code === 'received') {
+                                    status = 'success';
+                                } else if (result.success === false && code !== 'success' &&
+                                    Object.prototype.hasOwnProperty.call(statusMessages, code)) {
+                                    status = code;
                                 }
                             } catch (error) {
-                                status = '';
+                                // A dropped connection or unexpected HTML cannot tell us whether the save succeeded.
+                            } finally {
+                                window.clearTimeout(slow);
+                                window.clearTimeout(timeout);
+                                setBusy(false);
                             }
 
-                            if (!status) {
-                                status = 'failed';
-                            }
-
-                            if (message) {
-                                message.hidden = false;
-                                message.className = 'quote-form-message quote-form-message-' + status;
-                                message.textContent = statusMessages[status] || statusMessages.failed;
-                            }
-
-                            if ('success' === status) {
-                                if (
-                                    !window.__vpnGoogleAdsQuoteConversionSent &&
-                                    typeof window.gtag === 'function'
-                                ) {
-                                    window.gtag('event', 'conversion', {
-                                        send_to: 'AW-18190091085/6FzwCNKm0NscEM2G2-FD'
-                                    });
-
-                                    window.__vpnGoogleAdsQuoteConversionSent = true;
-                                }
-
-                                form.reset();
-                            }
-
-                            submitted = false;
-                            form.dataset.submitting = 'false';
-                            if (button) {
-                                button.disabled = false;
-                                button.removeAttribute('aria-disabled');
-                            }
-                            if (buttonLabel) {
-                                buttonLabel.textContent = defaultButtonText;
+                            showStatus(status);
+                            if (status !== 'success') return;
+                            if (requestId === sentId) form.reset();
+                            if (!window.__vpnGoogleAdsQuoteConversionSent && typeof window.gtag === 'function') {
+                                window.gtag('event', 'conversion', {
+                                    send_to: 'AW-18190091085/6FzwCNKm0NscEM2G2-FD'
+                                });
+                                window.__vpnGoogleAdsQuoteConversionSent = true;
                             }
                         });
                     });

@@ -54,9 +54,18 @@ function custom_box_quote_form_log($event, $context = array()) {
     error_log('[custom_box_quote_form] ' . wp_json_encode($payload));
 }
 
-/** Explicit source/format pairs opt into JSON; other quote flows retain redirects. */
+// The shared primary form can have a product-specific source or no source.
+function custom_box_primary_quote_json_request() {
+    return isset($_POST['response_format']) && is_string($_POST['response_format'])
+        && 'primary_quote_json' === wp_unslash($_POST['response_format']);
+}
+
+function custom_box_primary_quote_received() {
+    nocache_headers();
+    wp_send_json_success(array('status' => 'received'));
+}
 function custom_box_quote_json_request() {
-    return custom_box_paper_bag_json_request() || (
+    return custom_box_primary_quote_json_request() || custom_box_paper_bag_json_request() || (
         isset($_POST['response_format'], $_POST['quote_source'])
         && !is_array($_POST['response_format']) && !is_array($_POST['quote_source'])
         && 'email_popup_json' === wp_unslash($_POST['response_format'])
@@ -1725,6 +1734,19 @@ function custom_box_handle_quote_form() {
         custom_box_quote_form_reject('missing', 400, array('validation' => 'quote_required_fields'));
     }
 
+    // Reuse a saved submission on retry after a lost response. A new form
+    // submission gets its own key, even for the same product and email.
+    $retry_key = '';
+    if (custom_box_primary_quote_json_request()) {
+        $request_id = custom_box_quote_form_post_key('quote_request_id', 40);
+        if (preg_match('/^[a-f0-9]{32}$/', $request_id)) {
+            $retry_key = 'cb_rfq_' . wp_hash($request_id . wp_json_encode($quote_data));
+            if (get_transient($retry_key)) {
+                custom_box_primary_quote_received();
+            }
+        }
+    }
+
     if (in_array($quote_source, array('paper_bag_ads_landing', 'custom_paper_bags_manufacturer', 'website_email_popup'), true)) {
         $duplicate_key = custom_box_quote_form_duplicate_key($email, $phone, $product_name, $quantity);
 
@@ -1798,6 +1820,10 @@ function custom_box_handle_quote_form() {
         custom_box_quote_form_reject('failed', 500, array('save_error' => $quote_id->get_error_code()));
     }
 
+    if ($retry_key) {
+        set_transient($retry_key, (int) $quote_id, 15 * MINUTE_IN_SECONDS);
+    }
+
     if ($duplicate_key) {
         set_transient($duplicate_key, (int) $quote_id, 15 * MINUTE_IN_SECONDS);
     }
@@ -1812,6 +1838,10 @@ function custom_box_handle_quote_form() {
     }
 
     // A saved lead is received even when email needs retrying. Return only a receipt, never contact data.
+    if (custom_box_primary_quote_json_request()) {
+        custom_box_primary_quote_received();
+    }
+
     if (in_array($quote_source, array('custom_paper_bags_manufacturer', 'website_email_popup'), true)) {
         if (custom_box_quote_json_request()) {
             nocache_headers();
