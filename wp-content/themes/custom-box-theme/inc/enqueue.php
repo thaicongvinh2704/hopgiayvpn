@@ -517,3 +517,27 @@ function custom_box_dequeue_orphan_jquery() {
 }
 add_action('wp_enqueue_scripts', 'custom_box_dequeue_orphan_jquery', PHP_INT_MAX);
 add_action('wp_print_scripts', 'custom_box_dequeue_orphan_jquery', PHP_INT_MAX);
+
+// Load after the shared catalog form styles, only on the storefront homepage.
+function custom_box_home_layout_assets() {
+    if (!is_front_page()) {
+        return;
+    }
+
+    $style = '/assets/css/home-layout.css';
+    $script = '/assets/js/home-layout.js';
+    wp_enqueue_style(
+        'custom-box-home-layout',
+        get_template_directory_uri() . $style,
+        array('home-factory-tour', 'home-hero-slideshow', 'featured-paper-bags-style'),
+        filemtime(get_template_directory() . $style)
+    );
+    wp_enqueue_script(
+        'custom-box-home-layout',
+        get_template_directory_uri() . $script,
+        array(),
+        filemtime(get_template_directory() . $script),
+        true
+    );
+}
+add_action('wp_enqueue_scripts', 'custom_box_home_layout_assets', 110);

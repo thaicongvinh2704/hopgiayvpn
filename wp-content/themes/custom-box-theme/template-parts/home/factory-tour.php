@@ -8,6 +8,7 @@ $factory_address    = $factory_business['address'];
 $priority_boxes = array(
     array(
         'title'       => 'Custom Folding Cartons',
+        'destination' => '/products/folding-carton-boxes/',
         'image'       => 'folding-carton-boxes-v2.webp',
         'alt'         => 'Assembled folding carton and its flat dieline',
         'description' => 'Printed paperboard cartons for retail products.',
@@ -19,6 +20,7 @@ $priority_boxes = array(
     ),
     array(
         'title'       => 'Custom Pizza Boxes',
+        'destination' => '/product/kraft-pizza-delivery-box/',
         'image'       => 'pizza-boxes.webp',
         'alt'         => 'Closed kraft pizza box with sample logo artwork',
         'description' => 'Custom printed corrugated boxes for pizzerias, delivery kitchens and distributors.',
@@ -35,12 +37,15 @@ $priority_boxes = array(
     <div class="container">
         <div class="home-factory-tour__intro">
             <h2 id="home-factory-tour-title">Inside Our Paper Box Factory in Vietnam</h2>
-            <p>VPN Paper Box is the packaging brand of <?php echo esc_html($factory_business['legalName']); ?>. At our Ho Chi Minh City factory, our team handles structural design, sampling, offset printing, die cutting, finishing, assembly, quality checks and packing in-house. <a href="<?php echo esc_url(home_url('/about/')); ?>">About VPN’s manufacturing business</a>.</p>
             <address>
                 <a href="<?php echo esc_url($factory_business['hasMap']); ?>">
                     <?php echo esc_html($factory_address['streetAddress'] . ', ' . $factory_address['addressRegion'] . ', Vietnam'); ?>
                 </a>
             </address>
+            <details class="factory-text">
+                <summary>What we do in-house</summary>
+                <p>VPN Paper Box is the packaging brand of <?php echo esc_html($factory_business['legalName']); ?>. At our Ho Chi Minh City factory, our team handles structural design, sampling, offset printing, die cutting, finishing, assembly, quality checks and packing in-house. <a href="<?php echo esc_url(home_url('/about/')); ?>">About VPN’s manufacturing business</a>.</p>
+            </details>
         </div>
 
         <div class="home-factory-tour__media">
@@ -64,13 +69,17 @@ $priority_boxes = array(
 
             <div class="home-factory-tour__photos">
                 <figure>
-                    <img src="<?php echo esc_url($factory_images_url . 'anh-nha-may-1.webp'); ?>"
-                        alt="VPN technician operating a Ryobi offset press at the workshop" width="1280" height="720" loading="lazy" decoding="async">
+                    <a class="image-link" href="<?php echo esc_url(home_url('/custom-packaging-boxes-manufacturer/#manufacturing-workshop')); ?>" aria-label="See printing and die-cutting equipment">
+                        <img src="<?php echo esc_url($factory_images_url . 'anh-nha-may-1.webp'); ?>"
+                            alt="VPN technician operating a Ryobi offset press at the workshop" width="1280" height="720" loading="lazy" decoding="async">
+                    </a>
                     <figcaption>Offset printing</figcaption>
                 </figure>
                 <figure>
-                    <img src="<?php echo esc_url($factory_images_url . 'anh-nha-may-fly.webp'); ?>"
-                        alt="Aerial view of the VPN facility and surrounding buildings" width="998" height="561" loading="lazy" decoding="async">
+                    <a class="image-link" href="<?php echo esc_url($factory_business['hasMap']); ?>" aria-label="View our factory on the map">
+                        <img src="<?php echo esc_url($factory_images_url . 'anh-nha-may-fly.webp'); ?>"
+                            alt="Aerial view of the VPN facility and surrounding buildings" width="998" height="561" loading="lazy" decoding="async">
+                    </a>
                     <figcaption>VPN facility in Ho Chi Minh City</figcaption>
                 </figure>
             </div>
@@ -81,33 +90,35 @@ $priority_boxes = array(
             <p>Build your quote around the box you need, then check the physical sample in your own packing or delivery process.</p>
             <div class="home-factory-tour__products-grid">
                 <?php foreach ($priority_boxes as $box) : ?>
-                    <article class="home-factory-tour__product">
+                    <article class="home-factory-tour__product compact-box">
                         <figure>
-                            <img src="<?php echo esc_url($factory_images_url . 'category-studio-20261010/' . $box['image']); ?>"
-                                alt="<?php echo esc_attr($box['alt']); ?>" width="450" height="570" loading="lazy" decoding="async">
-                            <figcaption>Design illustration</figcaption>
+                            <a class="image-link" href="<?php echo esc_url(home_url($box['destination'])); ?>">
+                                <img src="<?php echo esc_url($factory_images_url . 'category-studio-20261010/' . $box['image']); ?>"
+                                    alt="<?php echo esc_attr($box['alt']); ?>" width="450" height="570" loading="lazy" decoding="async">
+                            </a>
                         </figure>
                         <div class="home-factory-tour__product-intro">
-                            <h3><?php echo esc_html($box['title']); ?></h3>
-                            <p><?php echo esc_html($box['description']); ?></p>
+                            <h3><a class="product-name" href="<?php echo esc_url(home_url($box['destination'])); ?>"><?php echo esc_html($box['title']); ?></a></h3>
+                            <details class="home-factory-tour__product-details">
+                                <summary>Quote &amp; sample details</summary>
+                                <div class="home-factory-tour__product-details-body">
+                                    <span class="design-note">Design illustration</span>
+                                    <p><?php echo esc_html($box['description']); ?></p>
+                                    <p><?php echo esc_html($box['options']); ?></p>
+                                    <dl>
+                                        <div>
+                                            <dt>For your quote</dt>
+                                            <dd><?php echo esc_html($box['quote']); ?></dd>
+                                        </div>
+                                        <div>
+                                            <dt>On your sample</dt>
+                                            <dd><?php echo esc_html($box['sample']); ?></dd>
+                                        </div>
+                                    </dl>
+                                    <a href="<?php echo esc_url(home_url($box['path'])); ?>"><?php echo esc_html($box['link']); ?></a>
+                                </div>
+                            </details>
                         </div>
-                        <details class="home-factory-tour__product-details">
-                            <summary>Quote &amp; sample details</summary>
-                            <div class="home-factory-tour__product-details-body">
-                                <p><?php echo esc_html($box['options']); ?></p>
-                                <dl>
-                                    <div>
-                                        <dt>For your quote</dt>
-                                        <dd><?php echo esc_html($box['quote']); ?></dd>
-                                    </div>
-                                    <div>
-                                        <dt>On your sample</dt>
-                                        <dd><?php echo esc_html($box['sample']); ?></dd>
-                                    </div>
-                                </dl>
-                            </div>
-                        </details>
-                        <a href="<?php echo esc_url(home_url($box['path'])); ?>"><?php echo esc_html($box['link']); ?></a>
                     </article>
                 <?php endforeach; ?>
             </div>

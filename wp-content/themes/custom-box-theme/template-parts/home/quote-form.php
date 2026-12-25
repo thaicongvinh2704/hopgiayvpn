@@ -32,7 +32,8 @@ if (!$quote_is_paper_bag && !$quote_is_nesting_set && (is_front_page() || is_pag
     || (is_singular('product') && has_term('pizza-boxes', 'product_cat', get_queried_object_id())))) {
     $quote_quantity_example = 'Total quantity';
 }
-if (is_front_page() && 'quote' === $quote_section_id && !$quote_is_paper_bag) {
+$home_quote_layout = is_front_page() && 'quote' === $quote_section_id && !$quote_is_paper_bag;
+if ($home_quote_layout) {
     $quote_product_example = 'Retail folding carton or 12-inch pizza box';
     $quote_message_hint = 'Quantity by size and artwork, product use, delivery city and deadline. For sampling, note whether you need to check fit, print or both.';
 }
@@ -170,7 +171,7 @@ $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[
 <section class="quote-section" id="<?php echo esc_attr($quote_section_id); ?>" aria-labelledby="<?php echo esc_attr($quote_heading_id); ?>">
     <div class="container quote-wrapper">
         <div class="quote-left">
-            <?php if ($compact_flow) : ?><details class="vpn-brief" open data-responsive-disclosure><summary>How to prepare your quote request</summary><?php endif; ?>
+            <?php if ($compact_flow && !$home_quote_layout) : ?><details class="vpn-brief" open data-responsive-disclosure><summary>How to prepare your quote request</summary><?php endif; ?>
             <h2 id="<?php echo esc_attr($quote_heading_id); ?>">
                 <?php if ($quote_is_paper_bag) : ?>
                     Prepare a Clear Brief for
@@ -181,11 +182,24 @@ $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[
                 <?php endif; ?>
             </h2>
 
+            <?php if ($compact_flow && $home_quote_layout) : ?>
+                <details class="vpn-brief" open data-responsive-disclosure>
+                    <summary>How to prepare your quote request</summary>
+            <?php endif; ?>
             <ul class="quote-list">
                 <?php foreach ($quote_brief_points as $quote_brief_point) : ?>
                     <li>
                         <i class="fas fa-check-circle" aria-hidden="true"></i>
-                        <div><strong><?php echo esc_html($quote_brief_point['title']); ?></strong><p><?php echo esc_html($quote_brief_point['text']); ?></p></div>
+                        <div>
+                            <?php if ($home_quote_layout) : ?>
+                                <details class="read-more">
+                                    <summary><strong><?php echo esc_html($quote_brief_point['title']); ?></strong></summary>
+                                    <p><?php echo esc_html($quote_brief_point['text']); ?></p>
+                                </details>
+                            <?php else : ?>
+                                <strong><?php echo esc_html($quote_brief_point['title']); ?></strong><p><?php echo esc_html($quote_brief_point['text']); ?></p>
+                            <?php endif; ?>
+                        </div>
                     </li>
                 <?php endforeach; ?>
             </ul>
@@ -370,6 +384,10 @@ $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[
                     </div>
                 </fieldset>
 
+                <?php if ($home_quote_layout) : ?>
+                    <details class="quote-optional-disclosure artwork"<?php echo 'file' === $quote_status ? ' open' : ''; ?>>
+                        <summary>Add artwork or notes (optional)</summary>
+                <?php endif; ?>
                 <fieldset class="quote-fieldset">
                     <legend>Artwork and project notes</legend>
                     <div class="quote-field">
@@ -388,6 +406,8 @@ $quote_status_message = isset($quote_messages[$quote_status]) ? $quote_messages[
                         <textarea id="<?php echo esc_attr($quote_id_prefix); ?>-message" name="message" rows="5" placeholder="<?php echo esc_attr($quote_message_hint); ?>"></textarea>
                     </div>
                 </fieldset>
+
+                <?php if ($home_quote_layout) : ?></details><?php endif; ?>
 
                 <?php if ($quote_require_privacy_consent) : ?>
                     <fieldset class="quote-fieldset quote-consent-fieldset">

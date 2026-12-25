@@ -183,5 +183,6 @@ $resolve_local_image = static function ($image_url) use ($fallback_image_url, $f
                 </a>
             <?php endforeach; ?>
         </div>
+        <button class="more-cats" type="button" aria-expanded="false" aria-controls="home-packaging-category-cards" hidden>Show all categories</button>
     </div>
 </section>

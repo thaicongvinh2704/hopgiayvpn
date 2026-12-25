@@ -152,7 +152,10 @@ $fallback_image_url = get_template_directory_uri() . '/assets/images/Cardboard-P
             <?php endforeach; ?>
                 </div>
             </div>
-            <div class="featured-paper-bags-dots" aria-label="Featured custom bag products navigation"></div>
+            <div class="home-bag-controls" role="group" aria-label="Featured custom bag products navigation" hidden>
+                <button type="button" aria-label="Previous bags" data-step="-1">&larr;</button>
+                <button type="button" aria-label="Next bags" data-step="1">&rarr;</button>
+            </div>
         </div>
     </div>
 </section>

@@ -4,14 +4,20 @@
 
         <!-- LEFT IMAGE -->
         <div class="faq-left">
-            <img
-                src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/Faq-Section-Image.jpg'); ?>"
-                alt="Packaging support team reviewing custom box questions"
-                width="512"
-                height="512"
-                loading="lazy"
-                decoding="async"
-            >
+            <?php if (is_front_page()) : ?>
+                <a class="image-link" href="<?php echo esc_url(home_url('/catalog/')); ?>" aria-label="Browse our paper box catalog">
+            <?php endif; ?>
+                <img
+                    src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/Faq-Section-Image.jpg'); ?>"
+                    alt="Packaging support team reviewing custom box questions"
+                    width="512"
+                    height="512"
+                    loading="lazy"
+                    decoding="async"
+                >
+            <?php if (is_front_page()) : ?>
+                </a>
+            <?php endif; ?>
         </div>
 
         <!-- RIGHT FAQ -->
