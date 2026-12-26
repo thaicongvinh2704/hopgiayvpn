@@ -1,5 +1,9 @@
 # Điều phối công việc cho VPN Packaging
 
+## Bảo vệ WordPress trên hosting
+
+Khi được phép đẩy thay đổi cho website, đọc `docs/plesk-wp-content.md`. Kiểm thử rồi dùng `python tools/publish-plesk.py --push` từ commit đã duyệt để đưa main và nhánh phát hành lên Git cùng lúc. Plesk chỉ nhận `plesk-wp-content` tại `/httpdocs/wp-content`. Không deploy main vào thư mục web. Báo riêng mọi thay đổi cần triển khai nằm ngoài bốn thư mục được phép.
+
 Áp dụng với hopgiayvpn.com và các bản local, QA, Git của dự án. Xác định mục đích từ yêu cầu và ngữ cảnh gần nhất, kể cả câu hỏi ngắn, không dấu hoặc tình huống giả định. Với mỗi phần việc khớp bên dưới, **dùng công cụ đọc tệp SKILL.md của skill tương ứng trước khi phân tích hoặc trả lời**, dù có thể trả lời bằng kiến thức sẵn có. Tìm theo đường dẫn trong danh mục skill của phiên. Dùng lại bản đã đọc nếu còn trong ngữ cảnh và chưa đổi. Chỉ đọc tài liệu con cần thiết.
 
 Nếu có nhiều phần việc độc lập, áp dụng đúng quy trình cho từng phần. Không nạp cả bộ chỉ vì thấy từ SEO, AI hay Vietnam. Nếu người dùng chỉ định skill, ưu tiên yêu cầu đó. Nếu thiếu hoặc không đọc được tệp, nêu giới hạn và tiếp tục phần kiểm chứng được. Câu hỏi ngoài dự án, việc Git thuần túy và việc quản lý chính các skill không tự kích hoạt quy trình SEO.
