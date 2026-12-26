@@ -3,8 +3,9 @@
   const form = document.querySelector('#quote form[data-primary-quote-form]');
   if (!form) return;
   const key = 'vpn:product-brief:';
+  const brief = document.body.classList.contains('vpn-product-brief');
   // Carry only the published catalog label, never the visitor's input.
-  if (!document.body.classList.contains('vpn-product-brief')) {
+  if (!brief && !document.body.classList.contains('single-product')) {
     try {
       const saved = sessionStorage.getItem(key + location.pathname);
       if (!saved) return;
@@ -23,7 +24,7 @@
   }
 
   function saveSelection(link) {
-    if (link.search || (link.target && link.target !== '_self') || !link.pathname.endsWith('/contact/')) return;
+    if (link.search || link.hasAttribute('download') || (link.target && link.target !== '_self') || !link.pathname.endsWith('/contact/')) return;
     const name = form.elements.product_name?.defaultValue;
     if (!name) return;
     try {
@@ -65,7 +66,7 @@
       saveSelection(link);
       return;
     }
-    if (!form || !document.getElementById(link.hash.slice(1))?.contains(form)) return;
+    if (!brief || !document.getElementById(link.hash.slice(1))?.contains(form)) return;
     intent(link);
     const panel = form.closest('.quote-form-box');
     if (panel) {
@@ -73,6 +74,7 @@
       requestAnimationFrame(() => panel.focus({preventScroll: true}));
     }
   });
+  if (!brief) return;
   form.addEventListener('invalid', event => {
     const details = event.target.closest('details');
     if (details) details.open = true;
