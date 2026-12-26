@@ -1,0 +1,38 @@
+{
+  "version": "2026-10-23.2",
+  "slug": "custom-kraft-paper-bags",
+  "name": "Custom Kraft Paper Bags",
+  "parent_slug": "paper-bags-with-logo",
+  "title": "Custom Kraft Paper Bags for Bread & Bakery | VPN",
+  "description": "Order custom kraft paper bags for bread and bakery wholesale. Compare SOS, square-bottom, baguette and window bags with your logo. Made in Vietnam. Get a quote.",
+  "keyword": "custom kraft paper bags",
+  "intro": "Custom kraft paper bags for bread, bakery counters, grocery and food-service orders. Compare no-handle SOS bags, square-bottom bags, baguette sleeves and window bread bags. Made to order in Vietnam with your logo and dimensions for wholesale and repeat supply.",
+  "hero_product": "custom-brown-kraft-bakery-paper-bags",
+  "hero_alt": "Brown kraft bakery paper bag with an open top and croissants, from the VPN product catalog",
+  "products": [
+    {"slug": "custom-brown-kraft-grocery-bags", "group": "sos", "reason": "Paper Type: brown kraft; handle-free grocery format"},
+    {"slug": "custom-brown-kraft-bakery-paper-bags", "group": "sos", "reason": "Paper Type: brown kraft; open top and side gussets"},
+    {"slug": "custom-square-bottom-bakery-paper-bags", "group": "sos", "reason": "Paper Type includes kraft; square-bottom construction"},
+    {"slug": "custom-kraft-side-gusset-bread-bags", "group": "bread", "reason": "Paper Type includes natural kraft; side-gusset bread bag"},
+    {"slug": "custom-printed-flat-bread-paper-bags", "group": "bread", "reason": "Paper Type includes kraft; flat bread bag"},
+    {"slug": "custom-printed-baguette-paper-bags", "group": "bread", "reason": "Kraft option in existing baguette product specification"},
+    {"slug": "custom-paper-bread-bags-with-window", "group": "window", "reason": "Paper Type includes kraft with a project-specific window film"},
+    {"slug": "custom-flat-handle-kraft-paper-bags", "group": "handled", "reason": "Paper Type: brown kraft; folded paper handles"},
+    {"slug": "custom-twisted-handle-kraft-paper-bags", "group": "handled", "reason": "Paper Type: brown kraft; twisted paper handles"},
+    {"slug": "custom-white-kraft-paper-bags-twisted-handles", "group": "handled", "reason": "Paper Type: white kraft; twisted paper handles"},
+    {"slug": "custom-die-cut-handle-kraft-paper-bags", "group": "handled", "reason": "Paper Type: brown kraft; integrated handhold"},
+    {"slug": "custom-die-cut-handle-bakery-paper-bags", "group": "handled", "reason": "Paper Type includes kraft; integrated bakery carry handle"},
+    {"slug": "custom-twisted-handle-bakery-paper-bags", "group": "handled", "reason": "Paper Type includes kraft; bakery carry format"},
+    {"slug": "custom-kraft-paper-bag-for-supplement-packaging", "group": "handled", "reason": "Paper Type: brown, white or recycled kraft; retail carrier"}
+  ],
+  "faqs": [
+    {"question": "Can you print our logo on bread and bakery paper bags?", "answer": "Yes. We review your logo, artwork coverage and print colors with the bag size and paper. Brown or white kraft can be considered for your design. Design support is available, and the printed sample is reviewed before bulk production."},
+    {"question": "What is the difference between SOS bags and paper bread bags?", "answer": "SOS bags in this range are supplied without handles and open into a flat base with expandable side gussets. Bread bags can be flat sleeves, gusseted loaf bags or long baguette formats, with a window where specified. Choose the construction around the filled product, rather than the product name alone."},
+    {"question": "What is the minimum order for custom printed bags?", "answer": "The general minimum is 1,000 bags. Your quotation confirms the quantity per size and artwork, paper, printing and packing. For large-volume or recurring orders, share the total requirement, quantity per design and proposed delivery batches."},
+    {"question": "Can you make bags for baguettes, loaves and pastries?", "answer": "Yes. Start with the product dimensions and packing method so we can review a long baguette sleeve, flat bread bag, side-gusset bag or square-bottom bakery bag. Include any fold-over closure, display window and clearance needed around the product."},
+    {"question": "How do we specify a bag for direct food contact?", "answer": "Tell us which food touches the paper, its packing temperature, grease or moisture exposure and expected packing time. The paper, inks, adhesive and any window or liner are reviewed for that application and delivery destination. Grease resistance is specified separately from the kraft paper color."},
+    {"question": "How long do sampling and production take?", "answer": "Custom samples take 7–15 days depending on the order. Production takes 7–45 days after sample approval, depending on the order. Sample fees depend on the design; orders over 5,000 pieces qualify for a refund of 50% of the sample fee. Shipping time is separate."},
+    {"question": "Do you quote for international delivery and repeat supply?", "answer": "Yes. Share your country, city or postal code, required receiving date and expected order frequency. Production is based in Vietnam. Shipping arrangements, delivery terms and any duties or taxes are confirmed in the quotation for your destination."},
+    {"question": "How are the bags checked and packed?", "answer": "Quality is checked at each production stage against the approved specification. Review printing, dimensions, folds, seams and the filled sample. Finished bags can be packed in cartons or shrink-wrapped bundles according to the order requirements."}
+  ]
+}

@@ -1,0 +1,324 @@
+.vpn-bag-review {
+    box-sizing: border-box;
+    color: var(--color-ink, #163448);
+    padding-block: clamp(24px, 5vw, 48px);
+}
+
+.vpn-bag-review h2 {
+    line-height: 1.2;
+    margin-block: 0 0.65em;
+}
+
+.vpn-bag-review :is(p, li, td, th) {
+    overflow-wrap: anywhere;
+}
+
+.vpn-bag-review .vpn-bag-formats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 14px;
+    margin-block: 1.25rem;
+}
+
+.vpn-bag-review .vpn-bag-formats article {
+    background: #f4f8fb;
+    border: 1px solid #d8e4eb;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.vpn-bag-review .vpn-bag-formats h3 {
+    margin-block: 0 0.6rem;
+}
+
+.vpn-bag-review table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+    margin-block: 1.25rem;
+}
+
+.vpn-bag-review :is(th, td) {
+    border-bottom: 1px solid #d8e4eb;
+    padding: 0.7rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.vpn-bag-review :is(caption, thead) {
+    font-weight: 700;
+}
+
+.vpn-bag-review thead {
+    background: #f4f8fb;
+}
+
+.vpn-bag-review a:not(.btn-primary) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.vpn-bag-review .vpn-window-diagram figure {
+    background: #f4f8fb;
+    border: 1px solid #d8e4eb;
+    border-radius: 8px;
+    margin: 0;
+    padding: 1rem;
+}
+
+.vpn-bag-review .vpn-window-bag {
+    position: relative;
+    width: 92px;
+    height: 244px;
+    border: 2px solid #674628;
+    border-top-style: dashed;
+    margin: 0 auto 1rem;
+    background: #e4c89f;
+}
+
+.vpn-bag-review .vpn-window-logo {
+    position: absolute;
+    bottom: 62%;
+    inset-inline: 0;
+    color: #452a14;
+    text-align: center;
+    font-weight: 700;
+}
+
+.vpn-bag-review .vpn-window-opening {
+    position: absolute;
+    inset-inline-start: 28.4%;
+    bottom: 18.3%;
+    width: 43.9%;
+    height: 35.4%;
+    border: 1px solid #674628;
+    border-radius: 3px;
+    background: #f8f9fa;
+}
+
+.vpn-bag-review .vpn-window-bag-filled {
+    box-shadow: 10px 2px 0 #ba9262;
+}
+
+.vpn-bag-review .vpn-window-bag-filled .vpn-window-opening {
+    background: linear-gradient(110deg, #d19247 18%, #edbb70 64%, #bd7835 100%);
+}
+
+.vpn-bakery-tooling {
+    box-sizing: border-box;
+    color: var(--color-ink, #163448);
+    padding-block: clamp(28px, 5vw, 55px);
+}
+
+.vpn-bakery-tooling h2 {
+    line-height: 1.2;
+    margin-block: 0 0.65em;
+}
+
+.vpn-bakery-tooling p {
+    max-width: 78ch;
+}
+
+.vpn-bakery-tooling table {
+    border-collapse: collapse;
+    margin-block: 1.25rem;
+    table-layout: fixed;
+    width: 100%;
+}
+
+.vpn-bakery-tooling caption {
+    font-weight: 700;
+    text-align: left;
+}
+
+.vpn-bakery-tooling :is(th, td) {
+    border-bottom: 1px solid #d8e4eb;
+    overflow-wrap: anywhere;
+    padding: 0.65rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.vpn-bakery-tooling thead {
+    background: #f4f8fb;
+}
+
+.vpn-bakery-tooling a:not(.btn-primary) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.vpn-retail-set {
+    box-sizing: border-box;
+    color: var(--color-ink, #163448);
+    max-width: 1080px;
+    padding-block: clamp(25px, 5vw, 55px);
+}
+
+.vpn-retail-set h1 {
+    font-size: clamp(2rem, 4.5vw, 3.45rem);
+    line-height: 1.08;
+    margin: 0 0 0.6em;
+}
+
+.vpn-retail-set h2 {
+    line-height: 1.2;
+    margin-block: 1.1em 0.55em;
+}
+
+.vpn-retail-set p {
+    max-width: 76ch;
+}
+
+.vpn-retail-set table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+    margin-block: 1rem 1.5rem;
+}
+
+.vpn-retail-set caption {
+    font-weight: 700;
+    text-align: left;
+}
+
+.vpn-retail-set :is(th, td) {
+    border-bottom: 1px solid #d8e4eb;
+    overflow-wrap: anywhere;
+    padding: 0.65rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.vpn-retail-set thead {
+    background: #f4f8fb;
+}
+
+.vpn-retail-set a:not(.btn-primary) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.vpn-sku-brief {
+    width: min(calc(100% - 2rem), 68rem);
+    margin: 1.5rem auto;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid #d3e0db;
+    border-radius: 12px;
+    background: #f5f9f7;
+    color: #183029;
+    overflow-wrap: anywhere;
+}
+
+.vpn-carton-closures {
+    width: 100%;
+}
+
+.vpn-sku-brief h2,
+.vpn-sku-brief h3 {
+    margin: 0 0 .65rem;
+}
+
+.vpn-sku-brief table {
+    display: table;
+    width: 100%;
+    min-width: 0;
+    margin: 1rem 0;
+    border-collapse: collapse;
+    background: #fff;
+    table-layout: fixed;
+}
+
+.vpn-sku-brief th,
+.vpn-sku-brief td {
+    border: 1px solid #d3e0db;
+    padding: .6rem clamp(.4rem, 1.5vw, .85rem);
+    text-align: left;
+    vertical-align: top;
+}
+
+.vpn-sku-brief thead th {
+    background: #deebe5;
+}
+
+.vpn-sku-brief th:first-child {
+    width: 25%;
+}
+
+.vpn-sku-brief li + li {
+    margin-top: .45rem;
+}
+
+.vpn-sku-brief a.vpn-sku-brief-action {
+    display: inline-block;
+    padding: .6rem .9rem;
+    border-radius: 6px;
+    background: #175943;
+    color: #fff;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.vpn-sku-brief a.vpn-sku-brief-action:hover,
+.vpn-sku-brief a.vpn-sku-brief-action:focus-visible {
+    background: #104735;
+    text-decoration: underline;
+}
+
+.vpn-commercial-brief {
+    width: min(calc(100% - 2rem), 68rem);
+    margin: 1.5rem auto;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid #d3e0db;
+    border-radius: 12px;
+    background: #f5f9f7;
+    color: #183029;
+    overflow-wrap: anywhere;
+}
+
+.vpn-commercial-brief dl {
+    margin: 1rem 0;
+    border-block: 1px solid #d3e0db;
+}
+
+.vpn-commercial-brief dl div {
+    display: grid;
+    grid-template-columns: minmax(7rem, 1fr) 3fr;
+    gap: .75rem;
+    padding: .75rem 0;
+}
+
+.vpn-commercial-brief dl div + div {
+    border-top: 1px solid #d3e0db;
+}
+
+.vpn-commercial-brief dt {
+    font-weight: 650;
+}
+
+.vpn-commercial-brief dd {
+    margin: 0;
+}
+
+.vpn-commercial-brief a.vpn-commercial-brief-action {
+    display: inline-block;
+    padding: .6rem .9rem;
+    border-radius: 6px;
+    background: #175943;
+    color: #fff;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.vpn-commercial-brief a.vpn-commercial-brief-action:hover,
+.vpn-commercial-brief a.vpn-commercial-brief-action:focus-visible {
+    background: #104735;
+    text-decoration: underline;
+}
+
+@media (max-width: 540px) {
+    .vpn-commercial-brief dl div {
+        grid-template-columns: 1fr;
+        gap: .2rem;
+    }
+}

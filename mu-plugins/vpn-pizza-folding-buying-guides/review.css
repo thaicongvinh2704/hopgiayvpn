@@ -1,0 +1,64 @@
+.vpn-buying-review {
+    box-sizing: border-box;
+    color: var(--color-ink, #163448);
+    padding-block: clamp(24px, 5vw, 52px);
+}
+
+.vpn-buying-review h2,
+.vpn-buying-review h3 {
+    line-height: 1.25;
+}
+
+.vpn-buying-review h2 {
+    margin-block: 0 0.6em;
+}
+
+.vpn-buying-review :is(p, li, td, th) {
+    overflow-wrap: anywhere;
+}
+
+.vpn-buying-review .vpn-review-formats {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    margin-block: 1.25rem;
+}
+
+.vpn-buying-review .vpn-review-formats article {
+    background: #f4f8fb;
+    border: 1px solid #d8e4eb;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.vpn-buying-review .vpn-review-formats h3 {
+    margin: 0 0 0.65rem;
+}
+
+.vpn-buying-review table {
+    border-collapse: collapse;
+    margin-block: 1rem;
+    table-layout: fixed;
+    width: 100%;
+}
+
+.vpn-buying-review caption {
+    font-weight: 700;
+    text-align: left;
+}
+
+.vpn-buying-review :is(th, td) {
+    border-bottom: 1px solid #d8e4eb;
+    padding: 0.7rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.vpn-buying-review thead {
+    background: #f4f8fb;
+}
+
+.vpn-buying-review a:not(.btn-primary) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}

@@ -1,0 +1,71 @@
+{
+  "slug": "paper-bag-sizes-retail-chains",
+  "title": "How Retail Chains Plan a Bulk Paper Bag Order by Size",
+  "excerpt": "Use actual checkout baskets to choose a paper bag size range, test loaded samples and split a bulk order by size.",
+  "seo_title": "Paper Bag Sizes for Retail Chains | Bulk Order Guide",
+  "meta_description": "Choose paper bag sizes for retail chains using real checkout baskets. Measure width, gusset and height, check filled samples, and plan bulk quantities.",
+  "focus_keyword": "paper bag sizes for retail chains, paper shopping bag sizes, custom paper bag dimensions",
+  "images": [
+    {
+      "key": "cover",
+      "file": "paper-bag-sizes-retail-chains-cover.webp",
+      "role": "featured",
+      "title": "Paper Bag Sizes for Retail Chains",
+      "alt": "Three kraft paper shopping bags in different sizes",
+      "caption": "Illustration of a size range for kraft paper shopping bags.",
+      "slot": 0,
+      "origin": "AI illustration",
+      "sha256": "26efe4c1324cc175ad3337f13537e9476e06dbd61027442ac815e18a80830e90"
+    },
+    {
+      "key": "pilot",
+      "file": "retail-checkout-baskets.webp",
+      "role": "inline",
+      "title": "Checkout Loads for a Paper Bag Size Trial",
+      "alt": "A garment, a cosmetics carton and a flat gift box beside two kraft shopping bags at a counter",
+      "caption": "Illustration of three checkout loads to test: a folded garment, a cosmetics carton and a flat gift box.",
+      "slot": 1,
+      "origin": "AI illustration",
+      "sha256": "603674fd1f261e32d54a8a3c2bbe723105c351936f14f18eaa87fb2aa9517dc5",
+      "anchor": "retail-basket-examples"
+    },
+    {
+      "key": "material",
+      "file": "paper-bag-folded-base-reference.webp",
+      "role": "inline",
+      "title": "Folded Paper Bag Base Reference",
+      "alt": "Folded paper bag bases and material samples laid out on a worktable",
+      "caption": "VPN catalog reference showing folded bag bases. Open the finished sample before measuring the gusset.",
+      "slot": 2,
+      "origin": "VPN Packaging catalog reference",
+      "sha256": "6f029a6227b8953e444f9106432089c6ea5757908a1d78a7ce4cdca78d0e4070",
+      "anchor": "opened-bag-reference"
+    },
+    {
+      "key": "fit",
+      "file": "gift-box-fit-wide-gusset-paper-bag.webp",
+      "role": "inline",
+      "title": "Gift Box Fit in a Wide-Gusset Paper Bag",
+      "alt": "Flat gift box inside a wide-gusset kraft shopping bag beside a shallower empty bag",
+      "caption": "Illustration of a gift box seated flat in a wider paper bag. Check depth at the base and clearance at the opening.",
+      "slot": 3,
+      "origin": "AI illustration",
+      "sha256": "f86ba3ce8e9120fc741f6dbd5dd41de5e1f6c0f8c1c89ee9a487ae87b4ea3a70",
+      "anchor": "gift-box-fit"
+    },
+    {
+      "key": "factory",
+      "file": "vpn-offset-printing-operator.webp",
+      "role": "inline",
+      "title": "Offset Printing at the VPN Packaging Workshop",
+      "alt": "VPN Packaging operator working at a Ryobi offset press in Ho Chi Minh City",
+      "caption": "Offset printing at the VPN Packaging workshop in Ho Chi Minh City, Vietnam. Confirm the proposed print method for each bag artwork.",
+      "slot": 4,
+      "origin": "VPN Packaging workshop photograph",
+      "sha256": "c95fd1dd2bc645c7e3bd2e539d7c30bbf630296d90ad25e0f83398fb13466c85",
+      "anchor": "vpn-workshop-printing"
+    }
+  ],
+  "category": "blog-packaging-production-guide",
+  "content_sha256": "1a1f56175e4defb28cefd71e97e49af541f050cff9de090db38d6ea904bc2359"
+}

@@ -1,0 +1,384 @@
+.vpn-bakery-category {
+    --bakery-ink: var(--color-ink, #123243);
+    --bakery-text: #425b66;
+    --bakery-link: #125b53;
+    --bakery-line: #dce6e3;
+    --bakery-soft: #f1f7f5;
+}
+
+.vpn-bakery-category :is(#bakery-box-products, #manufacturing-workshop, #bakery-box-buyer, #bakery-liner-and-ventilation) {
+    scroll-margin-top: 6rem;
+}
+
+.vpn-bakery-category .product-archive-hero {
+    background: #f8f6f1;
+    border-bottom: 1px solid #eae5dc;
+    padding-block: clamp(20px, 2.3vw, 34px) clamp(24px, 3vw, 40px);
+}
+
+.vpn-bakery-category .product-archive-breadcrumb {
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 14px;
+}
+
+.vpn-bakery-category .product-archive-breadcrumb :is(a, span:last-child) {
+    background: transparent;
+    border: 0;
+    color: var(--bakery-text);
+    line-height: 1.35;
+    margin: 0;
+    padding: 3px 0;
+}
+
+.vpn-bakery-category .product-archive-breadcrumb :is(a, span):not(:first-child)::before {
+    color: #617b83;
+    content: "/";
+    margin-inline-end: 5px;
+}
+
+.vpn-bakery-category .product-archive-breadcrumb span:last-child {
+    color: var(--bakery-ink);
+}
+
+.vpn-bakery-category .product-archive-breadcrumb a:hover {
+    color: var(--bakery-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.vpn-bakery-category .product-category-hero-grid {
+    gap: clamp(22px, 4vw, 56px);
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.65fr);
+}
+
+.vpn-bakery-category .product-archive-hero-content h1 {
+    font-size: clamp(30px, 3.65vw, 46px);
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    margin: 0 0 10px;
+    text-wrap: balance;
+}
+
+.vpn-bakery-category .product-archive-hero-content p {
+    color: var(--bakery-text);
+    font-size: 1rem;
+    line-height: 1.55;
+    margin: 0;
+    max-width: 60ch;
+}
+
+.vpn-bakery-category .product-archive-hero-content .product-eyebrow {
+    color: var(--bakery-link);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    line-height: 1.35;
+    margin-bottom: 7px;
+}
+
+.vpn-bakery-category .product-category-hero-actions {
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.vpn-bakery-category .product-category-hero-actions :is(.btn-primary, .btn-outline) {
+    align-items: center;
+    display: inline-flex;
+    font-size: 0.875rem;
+    justify-content: center;
+    line-height: 1.3;
+    min-height: 44px;
+    padding: 8px 13px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.vpn-bakery-category .product-category-hero-proof {
+    gap: 5px 12px;
+    margin-top: 12px;
+}
+
+.vpn-bakery-category .product-category-hero-proof li {
+    font-size: 0.8125rem;
+}
+
+.vpn-bakery-category .product-category-hero-image {
+    aspect-ratio: auto;
+    background: #eee9df;
+    border: 1px solid #e4dfd4;
+    border-radius: 12px;
+    height: clamp(204px, 22vw, 288px);
+    justify-self: center;
+    min-height: 0;
+    width: min(100%, 392px);
+}
+
+.vpn-bakery-category .product-category-hero-image img {
+    height: 100%;
+    object-fit: contain;
+    width: 100%;
+}
+
+.vpn-bakery-category .vpn-bakery-workshop-preview {
+    align-items: center;
+    background: #fff;
+    border: 1px solid #cbded7;
+    border-radius: 8px;
+    color: var(--bakery-link);
+    display: inline-flex;
+    gap: 9px;
+    line-height: 1.25;
+    margin-top: 12px;
+    min-height: 44px;
+    padding: 4px 10px 4px 4px;
+    text-decoration: none;
+}
+
+.vpn-bakery-category .vpn-bakery-workshop-preview:hover {
+    background: var(--bakery-soft);
+    border-color: #83a99d;
+}
+
+.vpn-bakery-category .vpn-bakery-workshop-preview img {
+    border-radius: 4px;
+    flex: 0 0 54px;
+    height: 36px;
+    object-fit: cover;
+    width: 54px;
+}
+
+.vpn-bakery-category .vpn-bakery-workshop-preview strong {
+    display: block;
+    font-size: 0.875rem;
+}
+
+.vpn-bakery-category .vpn-bakery-workshop-preview small {
+    color: var(--bakery-text);
+    display: block;
+    font-size: 0.75rem;
+    margin-top: 2px;
+}
+
+.vpn-bakery-category .product-listing-category-section {
+    padding-block: clamp(24px, 3.4vw, 46px) clamp(36px, 5vw, 60px);
+}
+
+.vpn-bakery-category .vpn-bakery-catalog-heading {
+    margin-bottom: 15px;
+}
+
+.vpn-bakery-category .vpn-bakery-catalog-heading h2 {
+    color: var(--bakery-ink);
+    font-size: clamp(24px, 3.1vw, 35px);
+    line-height: 1.17;
+    margin: 0;
+}
+
+.vpn-bakery-category .product-listing-category-section .product-archive-toolbar {
+    background: #f7faf9;
+    border-color: var(--bakery-line);
+    margin-bottom: 15px;
+}
+
+.vpn-bakery-category .vpn-factory-gallery {
+    background: var(--bakery-soft);
+    border-color: var(--bakery-line);
+    padding-block: clamp(28px, 4.5vw, 58px);
+}
+
+.vpn-bakery-category .vpn-factory-gallery__heading {
+    margin-bottom: 18px;
+}
+
+.vpn-bakery-category .vpn-factory-gallery__eyebrow {
+    color: var(--bakery-link);
+}
+
+.vpn-bakery-category .vpn-factory-gallery__cta a {
+    background: #fff;
+    border: 1px solid #a9c5bb;
+    border-radius: 7px;
+    color: var(--bakery-link);
+    min-height: 44px;
+    padding: 7px 13px;
+    text-decoration: none;
+}
+
+.vpn-bakery-category .vpn-factory-gallery__cta a:hover {
+    background: #e2eee9;
+}
+
+.vpn-bakery-category #bakery-box-buyer {
+    color: var(--bakery-text);
+    padding-block: clamp(28px, 5vw, 52px);
+}
+
+.vpn-bakery-category #bakery-box-buyer h2 {
+    color: var(--bakery-ink);
+    font-size: clamp(22px, 2.55vw, 32px);
+    line-height: 1.24;
+    margin: 0 0 12px;
+}
+
+.vpn-bakery-category #bakery-box-buyer h3 {
+    color: var(--bakery-ink);
+    font-size: 1.125rem;
+    line-height: 1.3;
+    margin: 22px 0 8px;
+}
+
+.vpn-bakery-category #bakery-box-buyer :is(p, li) {
+    font-size: 1rem;
+    line-height: 1.65;
+    max-width: 76ch;
+}
+
+.vpn-bakery-category #bakery-box-buyer p {
+    margin: 0 0 12px;
+}
+
+.vpn-bakery-category .vpn-bakery-formats {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+    margin-block: 18px 24px;
+}
+
+.vpn-bakery-category .vpn-bakery-formats article {
+    background: #f7faf9;
+    border: 1px solid var(--bakery-line);
+    border-radius: 9px;
+    min-width: 0;
+    padding: 13px;
+}
+
+.vpn-bakery-category .vpn-bakery-format-link {
+    display: block;
+}
+
+.vpn-bakery-category .vpn-bakery-format-image {
+    aspect-ratio: 1;
+    background: #f2f3ee;
+    border-radius: 6px;
+    display: block;
+    height: auto;
+    object-fit: contain;
+    width: 100%;
+}
+
+.vpn-bakery-category #bakery-box-buyer .vpn-bakery-formats h3 {
+    margin: 12px 0 7px;
+}
+
+.vpn-bakery-category #bakery-box-buyer .vpn-bakery-format-link h3 {
+    color: inherit;
+}
+
+.vpn-bakery-category #bakery-box-buyer .vpn-bakery-formats p {
+    margin: 0;
+}
+
+.vpn-bakery-category .vpn-bakery-liner-options {
+    list-style: disc;
+    margin: 0 0 14px;
+    padding-inline-start: 1.25rem;
+}
+
+.vpn-bakery-category .vpn-bakery-liner-options li + li {
+    margin-top: 7px;
+}
+
+.vpn-bakery-category :is(#bakery-box-buyer, .product-category-copy-section, .faq-answer) a:not(.btn-primary, .btn-outline),
+.vpn-bakery-category .product-archive-hero-content > p a {
+    color: var(--bakery-link);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.vpn-bakery-category :is(#bakery-box-buyer, .product-category-copy-section, .faq-answer) a:not(.btn-primary, .btn-outline):hover,
+.vpn-bakery-category .product-archive-hero-content > p a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.vpn-bakery-category :is(a, select, summary):focus-visible {
+    outline: 2px solid #0a645b;
+    outline-offset: 3px;
+}
+
+.vpn-bakery-category .vpn-factory-gallery__card a:focus-visible {
+    outline-offset: -3px;
+}
+
+@media (max-width: 680px) {
+    .vpn-bakery-category .product-archive-hero {
+        padding-block: 18px 23px !important;
+    }
+
+    .vpn-bakery-category .product-archive-breadcrumb {
+        gap: 4px !important;
+        margin-bottom: 9px !important;
+    }
+
+    .vpn-bakery-category .product-archive-breadcrumb :is(a, span:last-child) {
+        min-height: 26px;
+        padding: 2px 0 !important;
+    }
+
+    .vpn-bakery-category .product-category-hero-grid {
+        --bakery-hero-thumb: clamp(76px, 24vw, 122px);
+        grid-template-columns: minmax(0, 1fr);
+        position: relative;
+    }
+
+    .vpn-bakery-category .product-archive-hero-content :is(h1, .product-eyebrow) {
+        max-width: calc(100% - var(--bakery-hero-thumb) - 10px);
+    }
+
+    .vpn-bakery-category .product-archive-hero-content h1 {
+        font-size: clamp(25px, 6.7vw, 33px);
+        min-height: 56px;
+        text-wrap: wrap;
+    }
+
+    .vpn-bakery-category .product-archive-hero-content > p:not(.product-eyebrow) {
+        font-size: 0.9375rem;
+    }
+
+    .vpn-bakery-category .product-category-hero-image {
+        border-radius: 7px;
+        height: 77px;
+        inset: 0 0 auto auto;
+        position: absolute;
+        width: var(--bakery-hero-thumb);
+    }
+
+    .vpn-bakery-category .product-category-hero-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vpn-bakery-category .product-category-hero-actions :is(.btn-primary, .btn-outline) {
+        font-size: 0.8125rem;
+        padding-inline: 7px;
+    }
+
+    .vpn-bakery-category .product-category-hero-proof {
+        display: flex;
+    }
+
+    .vpn-bakery-category .product-listing-category-section {
+        padding-block: 24px 36px !important;
+    }
+
+    .vpn-bakery-category .product-listing-category-section .product-archive-toolbar {
+        align-items: center !important;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) !important;
+        padding: 7px 10px !important;
+    }
+
+    .vpn-bakery-category .woocommerce-result-count {
+        font-size: 0.875rem;
+        line-height: 1.35;
+    }
+}

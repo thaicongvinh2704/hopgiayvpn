@@ -1,0 +1,92 @@
+.vpn-plan{scroll-margin-top:100px;--vp-edge:#c6d8e1;--vp-teal:#146454;color:var(--vpb-ink)}
+.vpn-plan [hidden]{display:none!important}
+.vpn-plan h2,.vpn-board h3{color:var(--vpb-ink);font-weight:750;line-height:1.15;letter-spacing:-.03em}
+.vpn-plan h2{font-size:clamp(26px,3vw,38px);margin:8px 0 14px}
+.vpn-plan :is(p:not(.vpb-eyebrow),label,.vpn-plan-foot a),.vpn-board p{font-size:16px;line-height:1.56;color:#435e6c;margin:0}
+.vpn-plan-heading{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-bottom:26px}
+.vpn-plan-heading>div{max-width:770px}
+.vpn-stack{width:185px;flex:none;margin-right:5%}
+.vpn-order-panel{display:grid;grid-template-columns:minmax(0,1fr) 31%;border-radius:18px;border:1px solid var(--vp-edge);overflow:clip;background:white}
+.vpn-order-panel>*,.vpn-ship-body{min-width:0;padding:clamp(20px,2.2vw,32px)}
+.vpn-plan .vpn-item,.vpn-fields{display:grid;gap:12px;align-items:end;margin-bottom:16px}
+.vpn-fields{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));margin-top:16px}
+.vpn-item{grid-template-columns:minmax(0,1.35fr) minmax(0,1.15fr) minmax(100px,.8fr) auto}
+.vpn-item+.vpn-item{border-top:1px solid var(--vpb-line);padding-top:16px}
+.vpn-plan label{display:block;font-size:14px!important;line-height:1.35!important;font-weight:650;color:var(--vpb-ink)!important;min-width:0}
+.vpn-plan .vpn-item label span,.vpn-total label span{font-weight:400}
+.vpn-plan :is(input,select){display:block;max-width:100%;width:100%;height:46px;margin:7px 0 0;padding:0 11px;line-height:1.3;font-family:inherit;font-size:16px;font-weight:400;color:var(--vpb-ink);background:white;border:1px solid #8ba9b8;border-radius:7px;scroll-margin:130px 0 100px}
+.vpn-plan input::placeholder{color:#637784;opacity:1}
+.vpn-plan button,.vpn-plan summary{cursor:pointer;touch-action:manipulation;font:inherit;font-weight:650;min-height:44px;background:none;color:#165e82;border:none}
+.vpn-plan .vpn-soft{background:#edf6fa;border:1px solid #c4ddea;padding:8px 16px;border-radius:8px;font-size:15px}
+.vpn-plan .vpn-soft:hover{background:#daecf6}
+.vpn-plan .vpn-soft:disabled{opacity:.6;cursor:default}
+.vpn-plan .vpn-remove{font-size:14px;padding:0 4px;color:#943c31}
+.vpn-plan .vpn-remove:hover{text-decoration:underline}
+.vpn-plan summary{display:flex;gap:16px;align-items:center;justify-content:space-between;list-style:none;line-height:1.35;padding:15px 0}
+.vpn-plan summary::-webkit-details-marker{display:none}
+.vpn-plan summary::after{content:"+";font-size:23px;font-weight:400}
+.vpn-plan details[open]>summary::after{content:"−"}
+.vpn-plan summary:hover{color:var(--vpb-cta-dark)}
+.vpn-fit,.vpn-load{border-top:1px solid var(--vpb-line);margin-top:22px}
+.vpn-plan .vpn-total{background:#12394c;color:white;display:flex;flex-direction:column;align-items:stretch}
+.vpn-plan .vpn-total .vpb-eyebrow{color:#95e0d5;margin:0}
+.vpn-total output{font-size:clamp(30px,3.2vw,44px);font-weight:700;line-height:1.15;letter-spacing:-.025em;margin:6px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.vpn-plan .vpn-total label{color:white!important;margin:18px 0!important}
+.vpn-plan .vpn-total .vpb-button{width:100%;color:#103a4d;background:#b5e6ed;border-radius:8px;display:flex;justify-content:center;align-items:center;gap:12px;padding:12px;font-size:16px}
+.vpn-plan .vpn-total .vpb-button:hover{background:#d6f4f7}
+.vpn-plan .vpn-note{font-size:14px!important;margin-top:12px!important}
+.vpn-plan .vpn-total p:not(.vpb-eyebrow){color:#e0edf2;font-size:14px}
+.vpn-plan input[aria-invalid=true]{border:2px solid #b34133}
+.vpn-plan p[role]:not(:empty){font-weight:600;color:var(--vp-teal);font-size:15px;margin:13px 0}
+.vpn-plan .vpn-total #vpn-order-alert:not(:empty){color:#ffe7b3}
+.vpn-plan details:has([aria-invalid=true])>p[role=status]{color:#a73222}
+.vpn-plan-foot{display:flex;justify-content:space-between;align-items:start;gap:16px;padding-top:18px}
+.vpn-plan-foot p{max-width:680px;font-size:15px!important}
+.vpn-plan-foot div{display:flex;gap:8px 20px;flex-wrap:wrap}
+.vpn-plan .vpn-plan-foot a{font-weight:650;color:var(--vpb-blue);font-size:15px;text-decoration:none}
+.vpn-plan .vpn-plan-foot a:hover,.vpn-pizza-page .vpn-board a:hover{text-decoration:underline}
+.vpn-export{background:#f3f7f9}
+.vpn-buy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);align-items:start}
+.vpn-plan .vpn-buy-grid h3,.vpn-board h3{font-size:21px;margin:0 0 12px;line-height:1.28}
+.vpn-buy-grid p+p{margin-top:12px!important}
+.vpn-example{padding:24px;background:white;border-radius:12px;border:1px solid var(--vpb-line);border-left:4px solid #257a72}
+.vpn-example strong{display:block;margin-top:12px;font-size:18px;color:var(--vp-teal)}
+.vpn-shipping-tool{border:1px solid var(--vp-edge);border-radius:12px;margin:22px 0 0;background:#fff}
+.vpn-plan .vpn-shipping-tool>summary{padding:17px 24px}
+.vpn-ship-body{padding-top:0}
+.vpn-load .vpn-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vpn-board{margin-top:28px;border:1px solid var(--vpb-line);border-radius:14px;background:#fff;padding:clamp(18px,2.5vw,30px)}
+.vpn-board .vpn-buy-grid{margin:18px 0;padding:18px 0;border-block:1px solid var(--vpb-line)}
+.vpn-board h4{margin:0 0 8px;font-size:17px;color:#145d77}
+.vpn-pizza-page .vpn-board a{font-weight:650;text-decoration:none}
+.vpb-microcopy a[href="#buying-brief"]{font-weight:700}
+@media(max-width:1030px){
+  .vpn-order-panel{grid-template-columns:minmax(0,1fr) 34%}
+  .vpn-item{grid-template-columns:1fr 1fr}
+  .vpn-plan .vpn-item label:first-child{grid-column:1/-1}
+  .vpn-plan .vpn-remove{grid-column:1/-1;justify-self:start}
+  .vpn-stack{width:130px;margin:0}
+  .vpn-plan-foot{flex-wrap:wrap}
+  .vpn-ship-body>.vpn-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .vpn-stack{display:none}
+  .vpn-order-panel,.vpn-buy-grid{grid-template-columns:minmax(0,1fr)}
+  .vpn-plan-heading{margin-bottom:18px}
+  .vpn-plan .vpn-item{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  .vpn-plan label{font-size:13px!important}
+  .vpn-plan .vpn-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vpn-order-panel>*,.vpn-ship-body,.vpn-example{padding:16px}
+  .vpn-plan .vpn-shipping-tool>summary{padding:16px}
+  .vpn-ship-body{padding-top:0}
+  .vpn-plan summary{font-size:15px}
+  .vpn-plan .vpn-remove{margin-top:-9px}
+  .vpn-plan .vpn-item label span{display:block;font-size:12px}
+  .vpn-plan input{padding:0 8px}
+  .vpn-plan .vpn-total .vpb-button{min-height:48px}
+}
+@media(max-width:360px){.vpn-plan .vpn-fields,.vpn-plan .vpn-item{grid-template-columns:minmax(0,1fr)}}
+
+/* Keep focused controls clear of the fixed header and bottom quote bar. */
+.vpn-plan :is(input,select,summary,button){scroll-margin-block:96px}
+@media(max-width:1024px){.vpn-plan :is(input,select,summary,button){scroll-margin-bottom:calc(112px + env(safe-area-inset-bottom,0px))}}

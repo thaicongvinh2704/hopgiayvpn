@@ -1,0 +1,375 @@
+.vpn-category-buying-archive {
+    --vpn-guide-ink: #143343;
+    --vpn-guide-link: #155b6e;
+    --vpn-guide-line: #d7e1e2;
+    --vpn-guide-muted: #455d66;
+    --vpn-guide-gutter: 20px;
+}
+
+.vpn-category-buying-archive .container {
+    max-width: 1200px;
+    padding-inline: var(--vpn-guide-gutter);
+}
+
+.vpn-category-buying-archive .vpn-factory-gallery { padding-inline: var(--vpn-guide-gutter); }
+.vpn-category-buying-archive .vpn-factory-gallery__inner {
+    max-width: calc(1200px - 2 * var(--vpn-guide-gutter));
+}
+
+.vpn-category-buying-archive .product-category-hero-image {
+    aspect-ratio: 4 / 3;
+    height: auto;
+    margin-inline: auto;
+    max-width: 460px;
+    min-height: 0;
+    width: 100%;
+}
+
+.vpn-category-buying-archive .product-category-hero-image img {
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+.vpn-category-buying-archive :is(.product-category-hero-actions, .vpn-drawer-hero-actions) > a {
+    align-items: center;
+    font-weight: 700;
+    justify-content: center;
+    min-height: 48px;
+    text-align: center;
+}
+
+@media (min-width: 960px) {
+    .vpn-category-buying-archive .product-category-hero-grid {
+        gap: clamp(32px, 4vw, 56px);
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) !important;
+    }
+
+    .vpn-category-buying-archive .product-category-hero-image { max-width: none; }
+}
+
+.vpn-category-buying {
+    color: var(--vpn-guide-ink);
+}
+
+.vpn-category-buying-archive :is(.product-archive-hero-content, .vpn-drawer-hero-copy) .product-eyebrow {
+    color: var(--vpn-guide-link);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .085em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.vpn-category-buying-archive a:focus-visible {
+    outline: 2px solid var(--vpn-guide-link);
+    outline-offset: 3px;
+}
+
+.vpn-category-buying__section {
+    padding-block: clamp(2rem, 5vw, 4rem);
+    border-top: 1px solid var(--vpn-guide-line);
+}
+
+.product-archive-page .vpn-category-buying__section,
+.product-archive-page .vpn-category-buying__intro[id],
+.product-archive-page.vpn-category-buying-archive #manufacturing-workshop,
+.product-archive-page .vpn-category-buying-catalog-section { scroll-margin-top: 5rem; }
+
+.vpn-category-buying__section h2,
+.vpn-category-buying-catalog h2 {
+    color: #143343;
+    font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+    line-height: 1.16;
+    margin: 0 0 1rem;
+}
+
+.vpn-category-buying__section h3 {
+    color: inherit;
+    font-size: 1.1rem;
+    line-height: 1.35;
+    margin: 0 0 .45rem;
+}
+
+.vpn-category-buying__section p {
+    color: #304b58;
+    line-height: 1.65;
+    margin: 0 0 .85rem;
+}
+
+.vpn-category-buying__intro { max-width: 72ch; }
+.vpn-category-buying-catalog { padding-bottom: .65rem; }
+
+.vpn-category-buying-archive .vpn-category-buying-catalog-section .custom-product-grid {
+    --catalog-columns: 3;
+    --catalog-gap: clamp(12px, 1.6vw, 22px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--catalog-gap) !important;
+    justify-content: center;
+}
+
+.vpn-category-buying-archive .vpn-category-buying-catalog-section .custom-product-card {
+    background: #fff;
+    border: 1px solid var(--vpn-guide-line);
+    border-radius: 9px;
+    box-shadow: none;
+    flex: 0 0 calc((100% - (var(--catalog-columns) - 1) * var(--catalog-gap)) / var(--catalog-columns));
+    min-width: 0;
+    overflow: hidden;
+}
+
+.vpn-category-buying-catalog-section .custom-product-card-link {
+    color: var(--vpn-guide-ink);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.vpn-category-buying-catalog-section .custom-product-card-link:focus-visible { outline-offset: -3px; }
+.vpn-category-buying-archive .vpn-category-buying-catalog-section .custom-product-card:hover {
+    box-shadow: 0 6px 18px rgba(20, 51, 67, .09);
+    transform: none;
+}
+.vpn-category-buying-archive .vpn-category-buying-catalog-section .custom-product-card:hover .custom-product-image img { transform: none; }
+.vpn-category-buying-archive .vpn-category-buying-catalog-section .custom-product-image { border-radius: 0; }
+
+.vpn-category-buying-archive .vpn-category-buying-catalog-section .custom-product-body {
+    align-content: start;
+    display: grid;
+    flex: 1;
+    gap: .38rem;
+    padding: .8rem;
+}
+
+.vpn-category-buying-archive .vpn-category-buying-catalog-section .custom-product-title {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: inherit;
+    display: block;
+    line-height: 1.4;
+    margin: 0 !important;
+    min-height: 0;
+    overflow-wrap: anywhere;
+    padding: 0 !important;
+    text-align: left;
+}
+
+.vpn-category-buying-catalog-section .custom-product-card-link:hover .custom-product-title { color: var(--vpn-guide-link); }
+.vpn-category-buying-archive .vpn-category-buying-catalog-section .custom-product-detail {
+    color: var(--vpn-guide-muted);
+    display: block;
+    font-size: .8125rem;
+    font-weight: 400;
+    line-height: 1.45;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Use the wider grid when it avoids a solitary card or produces two full rows. */
+@media (min-width: 1100px) {
+    .vpn-category-buying-archive .vpn-category-buying-catalog-section .custom-product-grid:has(> [data-product-card]:is(:nth-child(7), :nth-child(8), :nth-child(10)):last-child) {
+        --catalog-columns: 4;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1099px) {
+    .vpn-category-buying-archive .vpn-category-buying-catalog-section .custom-product-grid:has(> [data-product-card]:nth-child(3n + 1):nth-child(n + 7):last-child) {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    }
+
+    .vpn-category-buying-archive .vpn-category-buying-catalog-section .custom-product-grid:has(> [data-product-card]:nth-child(3n + 1):nth-child(n + 7):last-child) > [data-product-card] {
+        grid-column: span 2;
+    }
+
+    .vpn-category-buying-archive .vpn-category-buying-catalog-section .custom-product-grid:has(> [data-product-card]:nth-child(3n + 1):nth-child(n + 7):last-child) > [data-product-card]:is(:nth-last-child(4), :nth-last-child(2)) {
+        grid-column: 2 / span 2;
+    }
+}
+
+.vpn-category-buying__options,
+.vpn-category-buying__sample,
+.vpn-category-buying__order-grid {
+    display: grid;
+    gap: clamp(1rem, 3vw, 2rem);
+    margin-top: 1.45rem;
+    align-items: start;
+}
+
+.vpn-category-buying__options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1rem;
+}
+
+.vpn-category-buying__options--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.vpn-category-buying__options article,
+.vpn-category-buying__timing {
+    background: #f4f7f7;
+    border: 1px solid var(--vpn-guide-line);
+    border-radius: .65rem;
+    padding: 1.15rem;
+}
+
+.vpn-category-buying__options article { display: flex; flex-direction: column; }
+.vpn-category-buying__options article a { align-self: flex-start; margin-top: auto; }
+
+.vpn-category-buying__options a,
+.vpn-category-buying__reference a {
+    color: var(--vpn-guide-link);
+    font-weight: 700;
+    text-decoration: none;
+    text-underline-offset: .2em;
+}
+
+.vpn-category-buying__section :is(.vpn-category-buying__options, .vpn-category-buying__reference) a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+}
+
+.vpn-category-buying__sample,
+.vpn-category-buying__order-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+.vpn-category-buying__sample figure {
+    margin: 0;
+    background: #fff;
+    border: 1px solid var(--vpn-guide-line);
+    border-radius: .65rem;
+    overflow: hidden;
+}
+
+.vpn-category-buying__sample img { display: block; width: 100%; height: auto; }
+.vpn-category-buying__sample figcaption { padding: .85rem 1.05rem; font-size: .92rem; line-height: 1.45; }
+.vpn-category-buying__sample ol { margin: 0; padding-left: 1.5rem; }
+.vpn-category-buying__sample li { padding-left: .25rem; }
+.vpn-category-buying__sample li + li { border-top: 1px solid var(--vpn-guide-line); padding-top: .85rem; }
+.vpn-category-buying__sample li::marker { font-weight: 700; }
+
+@media (min-width: 960px) {
+    .vpn-category-buying__sample ol {
+        align-self: stretch;
+        background: #fff;
+        border: 1px solid var(--vpn-guide-line);
+        border-radius: .65rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        justify-content: center;
+        padding: 1.25rem 1.25rem 1.25rem 2.5rem;
+    }
+
+    .vpn-category-buying__sample li p { margin-bottom: 0; }
+}
+
+.vpn-category-buying__reference { margin-top: 1rem !important; }
+.vpn-category-buying__resources { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; padding-left: 1.15rem; margin: 1rem 0 0; }
+.vpn-category-buying__resources a { color: var(--vpn-guide-link); font-weight: 700; text-underline-offset: .2em; }
+.vpn-category-buying__order { background: #eef4f3; }
+.vpn-category-buying__timing { background: #fff; }
+.vpn-category-buying__timing dl { margin: 0 0 .8rem; }
+.vpn-category-buying__timing dl div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: .75rem;
+    padding: .4rem 0;
+    border-bottom: 1px solid var(--vpn-guide-line);
+}
+.vpn-category-buying__timing dd { margin: 0; font-weight: 700; text-align: right; }
+.vpn-category-buying__timing p { margin-bottom: 0; font-size: .92rem; }
+.vpn-category-buying__cta { display: inline-flex; gap: .75rem; max-width: 100%; margin-top: 1.25rem; }
+.vpn-category-buying__faq details { border-bottom: 1px solid var(--vpn-guide-line); }
+.vpn-category-buying__faq summary {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    font-weight: 700;
+    gap: 1rem;
+    justify-content: space-between;
+    list-style: none;
+    min-height: 48px;
+    padding: .9rem .25rem .9rem 0;
+}
+.vpn-category-buying__faq summary::-webkit-details-marker { display: none; }
+.vpn-category-buying__faq summary::after {
+    border: solid var(--vpn-guide-link);
+    border-width: 0 2px 2px 0;
+    content: '';
+    flex: 0 0 8px;
+    height: 8px;
+    transform: rotate(45deg);
+}
+.vpn-category-buying__faq details[open] summary::after { transform: rotate(225deg); }
+.vpn-category-buying__faq details p { max-width: 75ch; padding: 0 1.5rem .3rem 0; }
+
+@media (min-width: 768px) and (max-width: 959px) {
+    .vpn-category-buying-archive .vpn-factory-gallery--featured .vpn-factory-gallery__card--overview:first-child {
+        grid-column: auto;
+    }
+}
+
+body:has(.vpn-category-buying-archive) .vpn-chat-greeting { display: none !important; }
+body:has(.vpn-category-buying-archive) .vpn-chat-launch.vpn-chat-attention::before,
+body:has(.vpn-category-buying-archive) .vpn-chat-launch.vpn-chat-attention .vpn-chat-launch-chat { animation: none; }
+
+@media (max-width: 767px) {
+    .vpn-category-buying-archive .vpn-category-buying-catalog-section .custom-product-grid { --catalog-columns: 2; }
+
+    body:has(.vpn-category-buying-archive) .main-header .header-search:not(.is-mobile-open) {
+        transition: none !important;
+        visibility: hidden !important;
+    }
+
+    .vpn-category-buying-archive .product-category-landing-hero .product-archive-breadcrumb {
+        align-items: center;
+        gap: 0 .35rem !important;
+        margin-bottom: 12px !important;
+    }
+
+    .vpn-category-buying-archive .product-category-landing-hero .product-archive-breadcrumb :is(a, span) {
+        background: transparent;
+        border: 0;
+        color: var(--vpn-guide-muted);
+        min-height: 32px;
+        overflow: visible;
+        padding: 5px 0 !important;
+        white-space: normal;
+    }
+
+    .vpn-category-buying-archive .product-category-landing-hero .product-archive-breadcrumb a::after {
+        color: var(--vpn-guide-muted);
+        content: "/";
+        margin-inline-start: .35rem;
+    }
+
+    .vpn-category-buying-archive .product-category-landing-hero .product-archive-breadcrumb span[aria-current] {
+        color: var(--vpn-guide-ink);
+    }
+
+    .vpn-category-buying-archive .product-category-hero-grid { row-gap: 24px !important; }
+    .vpn-category-buying-archive .product-category-hero-image { max-width: 360px; }
+    .vpn-category-buying-archive .vpn-factory-gallery--featured .vpn-factory-gallery__card--overview:nth-child(2) {
+        grid-column: 1 / -1;
+    }
+
+    .vpn-category-buying__options,
+    .vpn-category-buying__sample,
+    .vpn-category-buying__order-grid { grid-template-columns: 1fr; }
+
+    body:has(.vpn-category-buying-archive) .vpn-chat-launch[data-open="false"],
+    body:has(.vpn-category-buying-archive) .vpn-chat-launch:not([data-open]) {
+        height: 48px;
+        min-height: 48px;
+        width: 48px;
+    }
+
+    body:has(.vpn-category-buying-archive) .vpn-chat-launch-chat { width: 24px; height: 24px; }
+    body:has(.vpn-category-buying-archive) .vpn-chat-launch-chat svg { width: 15px; height: 15px; }
+    body:has(.vpn-category-buying-archive) .vpn-chat-launch .vpn-chat-presence { width: 10px; height: 10px; }
+}
+
+@media (max-width: 359px) {
+    .vpn-category-buying-archive { --vpn-guide-gutter: 16px; }
+    .vpn-category-buying-archive .vpn-category-buying-catalog-section .custom-product-grid { --catalog-columns: 1; }
+}

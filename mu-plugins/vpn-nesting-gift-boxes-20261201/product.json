@@ -1,0 +1,65 @@
+{
+  "category": {
+    "name": "Custom Nesting Gift Boxes",
+    "slug": "custom-nesting-gift-boxes",
+    "title": "Wholesale Custom Nesting Gift Boxes | Vietnam",
+    "description": "Explore five print options for a custom 5-piece nesting gift box set made in Vietnam, with lift-off lids, private-label artwork and bulk retail packing.",
+    "keyword": "custom nesting gift boxes, wholesale nesting gift boxes",
+    "intro": "VPN Packaging makes custom nesting gift boxes in Ho Chi Minh City, Vietnam for retail chains, gift-wrap distributors and importers. The set includes five square rigid boxes with individual lift-off lids. Choose from five print styles and request a quote by number of complete sets."
+  },
+  "product": {
+    "name": "Custom Nesting Gift Box Set",
+    "slug": "custom-nesting-gift-box-set",
+    "title": "Custom Nesting Gift Box Set | Made in Vietnam",
+    "description": "Source private-label nesting gift box sets from Vietnam for retail chains. Specify your five-box assortment, retail labeling and master-carton pack.",
+    "keyword": "custom nesting gift box set, 5 piece nesting gift box set",
+    "intro": "VPN Packaging manufactures custom nesting gift box sets in Ho Chi Minh City, Vietnam for retail chains and their import partners. Each set contains five square rigid boxes with lift-off lids. Choose a seasonal print or supply private-label artwork, then confirm the retail pack and master carton for your order.",
+    "specifications": {
+      "Set Contents": "5 empty rigid gift boxes in graduated sizes, each with a separate lift-off lid",
+      "Box Type": "Square two-piece rigid nesting boxes",
+      "Industrial Use": "Private-label retail, gift-wrap distribution and seasonal assortments",
+      "Print Options": "Botanical Leaf, Blue Snowflake, Woodland Pine, Meadow Floral, Christmas Holly & Berry",
+      "Size": "Five custom sizes. Confirm outside and usable inside dimensions on a complete sample.",
+      "Place of Origin": "Vietnam",
+      "Paper Type": "Rigid paperboard with printed paper wraps, subject to sample approval",
+      "Pricing and MOQ": "Quoted per complete five-box set. Confirm quantity by design."
+    }
+  },
+  "images": [
+    {
+      "key": "botanical-leaf",
+      "source": "01-bo-la-xanh.webp",
+      "title": "Botanical Leaf Nesting Gift Box Set",
+      "alt": "Five sage and cream square gift boxes stacked by size with olive, fern and eucalyptus prints",
+      "sha256": "4be9e278f8b294c8b54d5e4448fbe81d045996c10b8d186cc6d0027cf931493b"
+    },
+    {
+      "key": "blue-snowflake",
+      "source": "02-bo-bong-tuyet-xanh.webp",
+      "title": "Blue Snowflake Nesting Gift Box Set",
+      "alt": "Five stacked square gift boxes with blue and ivory snowflake prints and individual lift-off lids",
+      "sha256": "de3f687920971e3ebb0ce676c9c44bf20db46b0d6f7aac7efbed9ebadbe0937b"
+    },
+    {
+      "key": "woodland-pine",
+      "source": "03-bo-rung-thong.webp",
+      "title": "Woodland Pine Nesting Gift Box Set",
+      "alt": "Five square nesting gift boxes stacked with forest green trees, pinecones and kraft-tone botanical prints",
+      "sha256": "2dc7504d8eae49bc93ddc1d77e880e0d9d76cee8ced162eaaa72810d59aeb244"
+    },
+    {
+      "key": "meadow-floral",
+      "source": "04-bo-hoa-dong-noi.webp",
+      "title": "Meadow Floral Nesting Gift Box Set",
+      "alt": "Five pastel square gift boxes in pink, ivory and lavender with small meadow flower prints",
+      "sha256": "a5c138d8c345b530451399beb638ff55eef98a40d72fb6f191ca2b5222353a8b"
+    },
+    {
+      "key": "christmas-holly-berry",
+      "source": "05-bo-la-va-qua-do.webp",
+      "title": "Christmas Holly & Berry Nesting Gift Box Set",
+      "alt": "Five stacked rigid gift boxes with burgundy, evergreen and cream holly and red berry designs",
+      "sha256": "ba5bc87067fd51e57e804984dc118418648c7724ff8a5a2d615f5ca4552291ce"
+    }
+  ]
+}
