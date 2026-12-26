@@ -103,6 +103,12 @@ function custom_box_render_factory_gallery(string $quote_url = ''): void {
     if (!$context) {
         return;
     }
+    $selected = array_intersect_key(custom_box_factory_gallery_catalog(), array_flip($context['images']));
+    $ids = array_filter(array_map('absint', array_column($selected, 'media_id')));
+    if ($ids) {
+        _prime_post_caches(array_unique($ids), false, true);
+    }
+
     $images = array_filter(array_map('custom_box_factory_gallery_image', $context['images']));
     if (!$images) {
         return;

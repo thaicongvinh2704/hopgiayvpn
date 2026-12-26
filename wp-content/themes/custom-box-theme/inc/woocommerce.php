@@ -11,6 +11,26 @@ function custom_box_woocommerce_setup() {
 }
 add_action('after_setup_theme', 'custom_box_woocommerce_setup');
 
+// Rank Math builds product schema in wp_head, before the gallery template runs.
+// Prime the stored IDs as a hint only. WooCommerce still resolves the actual
+// gallery, including filtered images, in both the schema and the template.
+function custom_box_prime_product_schema_images(): void {
+    if (!is_singular('product') || !defined('RANK_MATH_VERSION')) {
+        return;
+    }
+
+    $product_id = get_queried_object_id();
+    $gallery = get_post_meta($product_id, '_product_image_gallery', true);
+    if (!is_string($gallery) || $gallery === '') {
+        return;
+    }
+
+    $ids = wp_parse_id_list($gallery);
+    $ids[] = (int) get_post_thumbnail_id($product_id);
+    _prime_post_caches(array_unique(array_filter($ids)), false, true);
+}
+add_action('wp_head', 'custom_box_prime_product_schema_images', 0);
+
 function custom_box_remove_default_product_purchase_ui() {
     if (!class_exists('WooCommerce')) {
         return;

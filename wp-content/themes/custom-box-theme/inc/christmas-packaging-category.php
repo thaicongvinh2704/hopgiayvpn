@@ -284,6 +284,7 @@ function custom_box_christmas_packaging_schema_entities(): array {
     ));
     $items = array();
     $position = (($paged - 1) * 12) + 1;
+    update_post_thumbnail_cache($products);
     foreach ($products->posts as $product_post) {
         $item = array('@type' => 'ListItem', 'position' => $position++, 'url' => get_permalink($product_post), 'name' => get_the_title($product_post));
         $image = get_the_post_thumbnail_url($product_post, 'large');

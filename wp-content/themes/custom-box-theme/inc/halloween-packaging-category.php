@@ -417,6 +417,7 @@ function custom_box_halloween_packaging_schema_entities(): array {
     $items = array();
     $position = (($paged - 1) * 12) + 1;
 
+    update_post_thumbnail_cache($products);
     foreach ($products->posts as $product_post) {
         $item = array(
             '@type'    => 'ListItem',
