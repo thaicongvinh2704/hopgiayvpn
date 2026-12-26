@@ -302,6 +302,13 @@ add_action('template_redirect', static function (): void {
         return;
     }
     $id = $post->ID;
+    // These three profiles already quote inline. Use the release ID, as local IDs differ.
+    if (!in_array($copy['id'], [8143, 8144, 7982], true)) {
+        add_action('wp_enqueue_scripts', static function (): void {
+            $file = 'vpn-product-buying-details/quote.js';
+            wp_enqueue_script('vpn-product-brief', plugins_url($file, __FILE__), [], filemtime(__DIR__ . '/' . $file), true);
+        }, 110);
+    }
     $main = static fn() => is_main_query() && in_the_loop() && get_the_ID() === $id;
     add_filter('woocommerce_short_description', static fn($html) =>
         $main() && is_string($html) ? intro($html, $copy) : $html, 1200);
