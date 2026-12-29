@@ -594,12 +594,34 @@ body.home #home-packaging-category-cards {
     gap: 20px !important;
 }
 
-body.home #home-packaging-category-cards.has-toggle:not(.expanded) .is-additional-category {
-    display: none !important;
+/* Keep the same image and label layout for priority, expanded and no-JS cards. */
+body.home #home-packaging-category-cards .home-packaging-category-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: 12px;
+    scroll-margin-top: 100px;
 }
 
-body.home #home-packaging-category-cards.expanded .is-additional-category {
-    display: flex !important;
+body.home #home-packaging-category-cards .home-packaging-category-image {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 450 / 570;
+}
+
+body.home #home-packaging-category-cards .home-packaging-category-title {
+    flex: 1;
+    min-height: 68px;
+    font-size: clamp(15px, 1.45vw, 17px) !important;
+    font-weight: 650;
+    line-height: 1.35 !important;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    color: var(--navy);
+}
+
+body.home #home-packaging-category-cards.has-toggle:not(.expanded) .is-additional-category {
+    display: none !important;
 }
 
 .more-cats:not([hidden]),.home-bag-controls button {
@@ -620,7 +642,7 @@ body.home #home-packaging-category-cards.expanded .is-additional-category {
     margin: 24px auto 0;
 }
 
-body.home .home-packaging-category-title,body.home .featured-paper-bag-title {
+body.home .featured-paper-bag-title {
     font-size: 17px !important;
     line-height: 1.4 !important;
 }
@@ -1056,60 +1078,15 @@ body.home .quote-fieldset {
         max-width: 27ch;
         text-align: left;
     }
-    body.home main #home-packaging-category-cards {
-        gap: 12px !important;
-    }
-    body.home main #home-packaging-category-cards .home-packaging-category-card {
-        display: flex !important;
-        flex-direction: column !important;
-        padding: 0 !important;
-        gap: 0;
-        border: 1px solid var(--edge) !important;
-        border-radius: 12px !important;
-        box-shadow: none !important;
-        overflow: hidden;
-        min-width: 0 !important;
-        min-height: 0 !important;
-        align-items: stretch !important;
-        justify-content: start !important;
-        background: #fff;
-    }
-    body.home main #home-packaging-category-cards.has-toggle:not(.expanded) .is-additional-category {
+    body.home #home-packaging-category-cards.has-toggle:not(.expanded) .is-priority-category:nth-child(n+7) {
         display: none !important;
     }
-    body.home main #home-packaging-category-cards .home-packaging-category-image {
-        display: block !important;
-        aspect-ratio: 1.2 !important;
-        width: 100% !important;
-        min-height: 0 !important;
-        height: auto !important;
-        border-radius: 0 !important;
-    }
-    body.home main #home-packaging-category-cards .home-packaging-category-image img {
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-        object-position: center 44% !important;
-        border-radius: 0 !important;
-    }
-    body.home main #home-packaging-category-cards .home-packaging-category-title {
+    body.home #home-packaging-category-cards .home-packaging-category-title {
+        padding: 10px 8px !important;
         font-size: 15px !important;
-        line-height: 1.28 !important;
-        font-weight: 600 !important;
-        display: flex !important;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-        flex: 1;
-        text-align: left !important;
-        padding: 9px 11px !important;
-        color: var(--navy) !important;
-        min-height: 46px !important;
-    }
-    body.home #home-packaging-category-cards .home-packaging-category-title:after {
-        content: "\f105";
-        font: 900 13px "Font Awesome 6 Free";
-        color: var(--blue);
+        min-height: 60px;
+        justify-content: center;
+        text-align: center;
     }
     body.home #packaging-categories .more-cats:not([hidden]) {
         width: 100%;
@@ -1179,7 +1156,7 @@ body.home .quote-fieldset {
     }
 }
 
-@media(min-width:570px) and (max-width:767px) {
+@media(min-width:500px) and (max-width:767px) {
     body.home main #home-packaging-category-cards {
         grid-template-columns: repeat(3,minmax(0,1fr)) !important;
     }
@@ -1192,40 +1169,6 @@ body.home .quote-fieldset {
     body.home .header-row .category-jump {
         font-size: 14px !important;
         padding: 0 3px !important;
-    }
-    body.home main #home-packaging-category-cards .home-packaging-category-title {
-        font-size: 14px !important;
-        padding-inline: 8px !important;
-    }
-}
-
-@media(min-width:365px) and (max-width:767px) {
-    body.home main #home-packaging-category-cards {
-        grid-template-columns: repeat(3,minmax(0,1fr)) !important;
-        gap: 10px !important;
-    }
-    body.home main #home-packaging-category-cards .home-packaging-category-image {
-        aspect-ratio: 450/570 !important;
-    }
-    body.home main #home-packaging-category-cards .home-packaging-category-title {
-        font-size: 14px !important;
-        text-align: center !important;
-        justify-content: center !important;
-        line-height: 1.3 !important;
-        text-wrap: balance;
-        padding: 8px 4px !important;
-    }
-    body.home #home-packaging-category-cards .home-packaging-category-title:after {
-        content: none;
-    }
-}
-
-@media(max-width:767px) {
-    body.home main #home-packaging-category-cards.has-toggle:not(.expanded) .is-priority-category:nth-child(n+7) {
-        display: none !important;
-    }
-    body.home main #home-packaging-category-cards .home-packaging-category-image {
-        aspect-ratio: 450/570 !important;
     }
 }
 
@@ -1258,9 +1201,6 @@ body.home .quote-fieldset {
     }
     body.home #faq .faq-question {
         font-weight: 600 !important;
-    }
-    body.home .is-additional-category .home-packaging-category-title {
-        overflow-wrap: anywhere;
     }
     body.home #packaging-categories a:focus-visible {
         outline-offset: 1px;
@@ -1295,24 +1235,6 @@ body.home .quote-fieldset {
     }
     body.home main #home-packaging-categories-title {
         font-size: 21px !important;
-    }
-}
-
-@media(min-width:355px) and (max-width:364px) {
-    body.home main #home-packaging-category-cards {
-        grid-template-columns: repeat(3,minmax(0,1fr)) !important;
-        gap: 8px !important;
-    }
-    body.home main #home-packaging-category-cards .home-packaging-category-title {
-        font-size: 14px !important;
-        text-align: center !important;
-        justify-content: center !important;
-        line-height: 1.3 !important;
-        text-wrap: balance;
-        padding: 8px 3px !important;
-    }
-    body.home #home-packaging-category-cards .home-packaging-category-title:after {
-        content: none;
     }
 }
 
@@ -1548,10 +1470,6 @@ body.home .home-bag-controls button:disabled {
 
 body.home :is(.home-bag-controls,.more-cats,[data-hero-controls])[hidden] {
     display: none !important;
-}
-
-body.home #home-packaging-category-cards:not(.has-toggle) .is-additional-category {
-    display: flex !important;
 }
 
 body.home main #quote .quote-security-fieldset {
