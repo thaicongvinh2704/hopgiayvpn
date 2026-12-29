@@ -63,9 +63,11 @@ function vpn_buyer_seo_apply_20261130(): void {
     add_filter('rank_math/frontend/title', static function () use ($page) {
         return $page['title'];
     }, PHP_INT_MAX);
+    // On the grocery bag page the reviewed product profile supplies the final description.
+    $description_priority = $path === '/product/custom-brown-kraft-grocery-bags/' ? 1000 : PHP_INT_MAX;
     add_filter('rank_math/frontend/description', static function () use ($page) {
         return $page['description'];
-    }, PHP_INT_MAX);
+    }, $description_priority);
 
     if ('/products/folding-carton-boxes/' === $path) {
         add_action('get_template_part_template-parts/woocommerce/folding-cartons-vietnam-guide', static function () use ($page) {

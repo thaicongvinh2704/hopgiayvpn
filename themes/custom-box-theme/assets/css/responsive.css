@@ -4942,7 +4942,7 @@ html {
         padding: 0;
     }
 
-    .quote-fieldset > legend {
+    .quote-fieldset > legend:not(.screen-reader-text) {
         color: var(--mobile-ux-ink);
         float: none;
         font-size: 1.125rem;

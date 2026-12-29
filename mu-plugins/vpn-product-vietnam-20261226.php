@@ -3550,6 +3550,7 @@ function profiles(): array {
         ],
         'custom-tea-paper-tube-packaging' => [
             'id' => 1225,
+            'use_display_name' => true,
             'title' => 'Custom Tea Paper Tube Packaging from Vietnam | VPN',
             'meta' => 'Custom paper tea tubes from Vietnam for a sealed pouch or wrapped sachets. Check the widest pack seam, usable height and lid clearance on a filled sample.',
             'intro' => 'A round paper tea tube holds a sealed pouch or a stack of wrapped sachets. Send the filled pack’s widest measurement and height to our team in Vietnam.',
@@ -3713,7 +3714,9 @@ add_action('template_redirect', static function (): void {
                 $graph[$key]['name'] = $copy['title'];
                 $graph[$key]['description'] = $copy['meta'];
             } elseif (in_array('Product', $type, true)) {
-                $graph[$key]['name'] = $post->post_title;
+                $graph[$key]['name'] = !empty($copy['use_display_name'])
+                    ? get_the_title($post)
+                    : $post->post_title;
                 $graph[$key]['description'] = $copy['intro'];
             }
         }
