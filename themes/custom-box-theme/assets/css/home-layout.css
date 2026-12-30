@@ -1629,10 +1629,17 @@ body.home #faq .faq-question[aria-expanded="true"] .faq-toggle:after {
     content: "−";
 }
 
+body.home #faq .faq-item.active .faq-answer {
+    background: #f4f9fc !important;
+    border-top: 1px solid #d7e5ef;
+    color: #1d394b !important;
+    padding: 16px 18px !important;
+}
+
 body.home #faq .faq-answer p {
     font-size: 15.5px !important;
     line-height: 1.65 !important;
-    color: #ffffff !important;
+    color: #1d394b !important;
     margin: 0;
 }
 
@@ -1882,5 +1889,278 @@ body.home #packaging-quote-paths .home-packaging-category-card:last-child:hover 
         gap: 5px !important;
         padding: 0 4px !important;
         white-space: nowrap;
+    }
+}
+
+/* ===== VISUAL POLISH PASS (PURE CSS, ZERO LAYOUT/SEO CHANGES) ===== */
+
+/* A. Refined Header hierarchy & calmer top bar */
+body.home .top-bar {
+    background: #102e42 !important;
+}
+
+body.home .main-nav {
+    border-bottom: 1px solid #e3edf3;
+    box-shadow: 0 2px 10px rgba(19, 57, 82, 0.04);
+}
+
+@media (min-width: 1101px) {
+    body.home .main-header .header-right .btn-catalog {
+        background: #ffffff !important;
+        border: 1px solid #d3e2eb !important;
+        color: #133952 !important;
+        box-shadow: none !important;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    body.home .main-header .header-right .btn-catalog:hover {
+        background: #f3f7fa !important;
+        border-color: #9ec2d8 !important;
+    }
+
+    body.home .main-header .header-right .btn-quote {
+        background: #eef6fb !important;
+        border: 1px solid #9ec2d8 !important;
+        color: #133952 !important;
+        font-weight: 650;
+        box-shadow: none !important;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    body.home .main-header .header-right .btn-quote:hover {
+        background: #e1eff8 !important;
+        border-color: #1c6291 !important;
+    }
+
+    body.home .main-header .header-right .header-phone-btn {
+        background: #1c6291 !important;
+        border: 1px solid #1c6291 !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 12px rgba(28, 98, 145, 0.18);
+        transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body.home .main-header .header-right .header-phone-btn:hover {
+        background: #133952 !important;
+        border-color: #133952 !important;
+        transform: translateY(-1px);
+    }
+
+    body.home .main-header .header-right .header-chat-btn {
+        height: 40px;
+        border: 1px solid #d3e2eb !important;
+        box-shadow: none !important;
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    body.home .main-header .header-right .header-chat-btn:hover {
+        border-color: #9ec2d8 !important;
+        transform: translateY(-1px);
+    }
+}
+
+/* B. Studio Hero depth, refined eyebrow & crisp button elevation */
+body.home .hero {
+    background: linear-gradient(135deg, #ffffff 0%, #f5f9fc 55%, #ebf3f8 100%) !important;
+    border-bottom: 1px solid #e1ebf2;
+}
+
+body.home .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff !important;
+    border: 1px solid #cfe0ec !important;
+    color: var(--blue) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase;
+    padding: 6px 14px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 2px 8px rgba(19, 57, 82, 0.05);
+}
+
+body.home .hero .home-hero-slideshow img {
+    filter: drop-shadow(0 16px 26px rgba(19, 57, 82, 0.14));
+}
+
+body.home main .btn-primary {
+    background: var(--blue) !important;
+    border: 1px solid var(--blue) !important;
+    box-shadow: 0 6px 16px rgba(28, 98, 145, 0.2);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.home main .btn-primary:hover {
+    background: var(--navy) !important;
+    border-color: var(--navy) !important;
+    box-shadow: 0 8px 20px rgba(19, 57, 82, 0.24);
+    transform: translateY(-1px);
+}
+
+body.home main .btn-outline {
+    background: #ffffff !important;
+    border: 1.5px solid #9ec2d8 !important;
+    color: var(--navy) !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+body.home main .btn-outline:hover {
+    background: #eef6fb !important;
+    border-color: var(--blue) !important;
+    transform: translateY(-1px);
+}
+
+/* C. Monochrome museum-grade Client Brand Strip with soft edge fade */
+body.home .home-client-brands {
+    background: #ffffff !important;
+    border-top: 0 !important;
+    border-bottom: 1px solid #e3edf3 !important;
+}
+
+body.home .brand-slider {
+    background: transparent !important;
+    border: 0 !important;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+body.home .brand-logo-item img {
+    background: transparent !important;
+    filter: grayscale(100%);
+    opacity: 0.68 !important;
+    transition: filter 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+
+body.home .brand-logo-item:hover img {
+    filter: grayscale(0%);
+    opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.home .brand-slider {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+/* D. Unified card design tokens & refined hover elevation */
+body.home main .compact-box,
+body.home #quote .quote-form-box,
+body.home .home-order-guide__example,
+body.home .home-supplier-comparison__criterion {
+    border-radius: 14px !important;
+    border: 1px solid #dce7ef !important;
+    box-shadow: 0 2px 10px rgba(19, 57, 82, 0.04) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+body.home main .compact-box:hover {
+    border-color: #9ec2d8 !important;
+    box-shadow: 0 10px 24px rgba(19, 57, 82, 0.08) !important;
+}
+
+body.home #home-packaging-category-cards .home-packaging-category-card,
+body.home .featured-paper-bag-card,
+body.home #packaging-quote-paths .home-packaging-category-card {
+    border-radius: 10px !important;
+    border: 1px solid #dce7ef !important;
+    box-shadow: 0 2px 8px rgba(19, 57, 82, 0.03);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+body.home #home-packaging-category-cards .home-packaging-category-card:hover,
+body.home .featured-paper-bag-card:hover,
+body.home #packaging-quote-paths .home-packaging-category-card:not(:last-child):hover {
+    border-color: #9ec2d8 !important;
+    box-shadow: 0 10px 24px rgba(19, 57, 82, 0.09) !important;
+    transform: translateY(-2px);
+}
+
+/* E. Alternating section rhythm & crisp 01/02/03 step cards in How to Order */
+body.home .home-factory-tour {
+    background: #f4f8fb !important;
+    border-bottom: 1px solid #e3edf3;
+}
+
+body.home .home-order-guide {
+    background: #ffffff !important;
+    border-top: 0 !important;
+    border-bottom: 1px solid #e3edf3;
+}
+
+body.home .home-order-guide__steps {
+    list-style: none !important;
+    padding-left: 0 !important;
+    gap: 18px !important;
+}
+
+body.home .home-order-guide__steps > li {
+    background: #f8fbfd;
+    border: 1px solid #dce7ef !important;
+    border-radius: 14px;
+    padding: 14px 20px !important;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(19, 57, 82, 0.03);
+}
+
+body.home .home-order-guide__steps summary:before {
+    content: "0" counter(step);
+    background: #e6f2fa;
+    color: var(--blue);
+    border-radius: 999px;
+    width: auto;
+    min-width: 38px;
+    height: 32px;
+    padding: 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+body.home .home-order-guide__example {
+    background: #f4f8fb !important;
+}
+
+body.home .home-supplier-comparison {
+    background: #f4f8fb !important;
+    border-bottom: 1px solid #e3edf3;
+}
+
+body.home .home-supplier-comparison__criterion {
+    background: #ffffff !important;
+}
+
+body.home #quote {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e3edf3;
+}
+
+body.home #faq {
+    background: #f4f8fb !important;
+    border-bottom: 1px solid #e3edf3;
+}
+
+body.home #packaging-categories {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e3edf3;
+}
+
+body.home #packaging-quote-paths {
+    background: #f4f8fb !important;
+    border-bottom: 1px solid #e3edf3;
+}
+
+body.home .featured-paper-bags-section {
+    background: #ffffff !important;
+}
+
+/* F. Brand-harmonized chat launcher framing on desktop */
+@media (min-width: 768px) {
+    body.home #vpn-chat-launch:not([data-open="true"]) {
+        right: 20px !important;
+        bottom: 20px !important;
+        border: 2px solid #ffffff !important;
+        box-shadow: 0 8px 22px rgba(19, 57, 82, 0.18) !important;
     }
 }
