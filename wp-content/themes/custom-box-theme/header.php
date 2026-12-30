@@ -177,7 +177,7 @@ $header_brand_name = $header_is_paper_bag_landing ? 'VPN Paper Box' : (get_blogi
                     </button>
                     <div class="header-wechat-popover-head">
                         <span class="header-wechat-badge" aria-hidden="true"><i class="fab fa-viber"></i></span>
-                        <h3 id="header-viber-title"><?php esc_html_e('Contact us on Viber', 'custom-box-theme'); ?></h3>
+                        <p class="header-wechat-title" id="header-viber-title"><?php esc_html_e('Contact us on Viber', 'custom-box-theme'); ?></p>
                     </div>
                     <p class="header-wechat-text"><?php esc_html_e('Search this phone number in Viber:', 'custom-box-theme'); ?></p>
                     <div class="header-wechat-phone">+84 933 102 653</div>
@@ -191,7 +191,7 @@ $header_brand_name = $header_is_paper_bag_landing ? 'VPN Paper Box' : (get_blogi
                     </button>
                     <div class="header-wechat-popover-head">
                         <span class="header-wechat-badge" aria-hidden="true"><i class="fab fa-weixin"></i></span>
-                        <h3 id="header-wechat-title"><?php esc_html_e('Contact us on WeChat', 'custom-box-theme'); ?></h3>
+                        <p class="header-wechat-title" id="header-wechat-title"><?php esc_html_e('Contact us on WeChat', 'custom-box-theme'); ?></p>
                     </div>
                     <p class="header-wechat-text"><?php esc_html_e('Search this phone number in WeChat:', 'custom-box-theme'); ?></p>
                     <div class="header-wechat-phone">+84 933 102 653</div>
@@ -427,7 +427,36 @@ $header_brand_name = $header_is_paper_bag_landing ? 'VPN Paper Box' : (get_blogi
             }
             setOpen(true);
             activeContact = contact;
+            if (closeButton) {
+                closeButton.focus({ preventScroll: true });
+            }
         }
+
+        popover.addEventListener('keydown', function(event) {
+            if ('Escape' === event.key && contact.isOpen()) {
+                event.preventDefault();
+                closePopover(true);
+                return;
+            }
+            if ('Tab' !== event.key || !contact.isOpen()) {
+                return;
+            }
+            var focusables = Array.prototype.slice.call(
+                popover.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+            );
+            if (!focusables.length) {
+                return;
+            }
+            var first = focusables[0];
+            var last = focusables[focusables.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
 
         var contact = {
             close: closePopover,
@@ -517,8 +546,9 @@ $header_brand_name = $header_is_paper_bag_landing ? 'VPN Paper Box' : (get_blogi
 
     document.addEventListener('keydown', function(event) {
         if ('Escape' === event.key && activeContact) {
+            event.preventDefault();
             activeContact.close(true);
         }
-    });
+    }, true);
 })();
 </script>
