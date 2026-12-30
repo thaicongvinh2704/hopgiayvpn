@@ -218,19 +218,21 @@ body.home [data-hero-select] {
 }
 
 body.home .brand-slider {
-    overflow-x: auto !important;
+    overflow: hidden;
 }
 
 body.home .brand-track {
     opacity: 1 !important;
     visibility: visible !important;
-    animation: none !important;
-    transform: none !important;
     display: flex !important;
+    width: max-content;
+    animation: scrollBrand 30s linear infinite;
+    will-change: transform;
 }
 
-body.home .brand-logo-group[aria-hidden="true"] {
-    display: none !important;
+body.home .brand-slider:hover .brand-track,
+body.home .brand-slider:focus-within .brand-track {
+    animation-play-state: paused;
 }
 
 body.home .brand-logo-item img {
@@ -825,6 +827,20 @@ body.home .about-cta :is(p,h2) {
         transition: none !important;
         animation: none !important;
         scroll-behavior: auto !important;
+    }
+
+    body.home .brand-slider {
+        overflow-x: auto !important;
+        scrollbar-width: thin !important;
+    }
+
+    body.home .brand-track {
+        animation: none !important;
+        transform: none !important;
+    }
+
+    body.home .brand-logo-group[aria-hidden="true"] {
+        display: none !important;
     }
 }
 
