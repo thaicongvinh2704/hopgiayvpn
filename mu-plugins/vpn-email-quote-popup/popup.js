@@ -27,7 +27,7 @@ function vpnStartEmailPopup() {
     persist();
   } catch (_) { dialog.dataset.vepStatus = 'storage_unavailable'; return; } // No persistent storage: do not repeat the invitation on every page.
   const chatActive = () => sessionStorage.getItem('vpn-chat-active') === '1' || !!document.querySelector('#vpn-chat-panel:not([hidden])');
-  const otherModalVisible = () => [...document.querySelectorAll('dialog[open], [aria-modal="true"]:not([hidden])')].some(element => element.getClientRects().length && getComputedStyle(element).visibility !== 'hidden' && element.getAttribute('aria-hidden') !== 'true');
+  const otherModalVisible = () => [...document.querySelectorAll('dialog[open], [aria-modal="true"]:not([hidden]), [role="dialog"]:not([hidden])')].some(element => element !== dialog && element.getClientRects().length && getComputedStyle(element).visibility !== 'hidden' && element.getAttribute('aria-hidden') !== 'true');
   const blockedReason = () => {
     if (preview) {
       if (previewShown) return 'preview_complete';

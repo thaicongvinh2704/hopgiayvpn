@@ -439,7 +439,7 @@ html {
     display: flex;
     gap: 10px;
     margin-bottom: 10px;
-    padding-right: 28px;
+    padding-right: 40px;
     position: relative;
 }
 
@@ -459,9 +459,11 @@ html {
     font-size: 18px;
 }
 
-.header-wechat-popover h3 {
+.header-wechat-popover h3,
+.header-wechat-popover .header-wechat-title {
     color: #123243;
     font-size: 16px;
+    font-weight: 700;
     line-height: 1.3;
     margin: 0;
 }
@@ -471,16 +473,22 @@ html {
     background: transparent;
     border: 0;
     border-radius: 50%;
-    color: #6c7d89;
+    color: #50606b;
     cursor: pointer;
     display: inline-flex;
-    height: 28px;
+    height: 36px;
     justify-content: center;
     padding: 0;
     position: absolute;
-    right: 10px;
-    top: 10px;
-    width: 28px;
+    right: 8px;
+    top: 8px;
+    width: 36px;
+    z-index: 2;
+}
+
+.header-wechat-close:focus-visible {
+    outline: 2px solid #2A6A92;
+    outline-offset: 2px;
 }
 
 .header-wechat-close:hover {
